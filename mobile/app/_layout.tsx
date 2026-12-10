@@ -13,6 +13,7 @@ import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { colors } from "@/constants/colors";
+import { flushPendingAttempts } from "@/services/attempts";
 import { useAuthStore } from "@/store/useAuthStore";
 
 void SplashScreen.preventAutoHideAsync();
@@ -34,6 +35,12 @@ export default function RootLayout() {
     const unsubscribe = startAuthListener();
     return unsubscribe;
   }, [startAuthListener]);
+
+  useEffect(() => {
+    if (user?.uid) {
+      void flushPendingAttempts(user.uid);
+    }
+  }, [user?.uid]);
 
   const isReady =
     (fontsLoaded || Boolean(fontError)) &&

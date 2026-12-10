@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { Switch, Text, View } from "react-native";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PlaceholderScreen } from "@/components/ui/PlaceholderScreen";
+import { colors } from "@/constants/colors";
 import { API_URL, DISCLAIMER } from "@/constants/config";
 import { getHealth } from "@/services/api";
+import {
+  getSaveRecordingsPreference,
+  setSaveRecordingsPreference,
+} from "@/services/storage";
 import type { HealthStatus } from "@/types";
 
 const HEALTH_CHECK_TIMEOUT_MS = 45000;
@@ -17,6 +22,21 @@ export default function SettingsScreen() {
   const [checking, setChecking] = useState(true);
   const [wakingUp, setWakingUp] = useState(false);
   const [checkCount, setCheckCount] = useState(0);
+  const [saveRecordings, setSaveRecordings] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    getSaveRecordingsPreference()
+      .then((enabled) => {
+        if (!cancelled) {
+          setSaveRecordings(enabled);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,12 +81,38 @@ export default function SettingsScreen() {
     setCheckCount((count) => count + 1);
   }
 
+  function handleToggleSaveRecordings(nextValue: boolean) {
+    setSaveRecordings(nextValue);
+    void setSaveRecordingsPreference(nextValue);
+  }
+
   return (
     <PlaceholderScreen
       title="Settings"
-      description="Server connection status and app details."
+      description="Practice privacy, server status, and app details."
       showBack
     >
+      <Card variant="outline" className="gap-3">
+        <View className="flex-row items-center justify-between gap-3">
+          <View className="flex-1 gap-1">
+            <Text className="font-poppins-semibold text-base text-ink">
+              Save my recordings
+            </Text>
+            <Text className="font-poppins text-xs leading-5 text-muted">
+              Keep audio clips on this device after practice. Recordings are
+              never uploaded anywhere except for scoring.
+            </Text>
+          </View>
+          <Switch
+            value={saveRecordings}
+            onValueChange={handleToggleSaveRecordings}
+            trackColor={{ false: colors.grey, true: colors.phonix.mint }}
+            thumbColor={saveRecordings ? colors.phonix.DEFAULT : colors.muted}
+            accessibilityLabel="Save my recordings"
+          />
+        </View>
+      </Card>
+
       <Card variant="outline" className="gap-4">
         <View className="flex-row items-center justify-between gap-3">
           <Text className="font-poppins-semibold text-base text-ink">

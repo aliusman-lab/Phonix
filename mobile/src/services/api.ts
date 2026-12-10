@@ -64,14 +64,37 @@ export const apiClient = createAxios({
 
 function toFriendlyApiError(error: unknown): Error {
   if (isAxiosError<RawApiErrorResponse>(error)) {
+    if (error.code === "ECONNABORTED") {
+      return new Error(
+        "The request timed out. The server may still be waking up—please tap Retry.",
+      );
+    }
+
     const serverMessage = error.response?.data?.error?.message;
     if (serverMessage) {
       return new Error(serverMessage);
     }
+
     if (!error.response) {
       return new Error(NETWORK_ERROR_MESSAGE);
     }
-    return new Error(`Server returned an unexpected error (${error.response.status}).`);
+
+    const status = error.response.status;
+    if (status === 404) {
+      return new Error("This word was not found on the server.");
+    }
+    if (status === 413) {
+      return new Error(
+        "Audio file is too large. Please keep recordings under 5 seconds.",
+      );
+    }
+    if (status === 400 || status === 415) {
+      return new Error(
+        "Audio could not be processed. Please record again.",
+      );
+    }
+
+    return new Error(`Server returned an unexpected error (${status}).`);
   }
 
   if (error instanceof Error && error.message) {
@@ -141,6 +164,7 @@ export async function getWords(params?: {
 export async function scoreAttempt(
   audioUri: string,
   wordId: string,
+  options?: { timeoutMs?: number },
 ): Promise<ScoreResult> {
   try {
     const formData = new FormData();
@@ -149,6 +173,7 @@ export async function scoreAttempt(
     formData.append("word_id", wordId);
 
     const response = await apiClient.post<RawScoreResponse>("/score", formData, {
+      timeout: options?.timeoutMs ?? 45000,
       headers: {
         "Content-Type": "multipart/form-data",
       },

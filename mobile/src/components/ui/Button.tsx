@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ActivityIndicator, Pressable, Text } from "react-native";
 import type { PressableProps } from "react-native";
 import { colors } from "@/constants/colors";
@@ -7,6 +8,7 @@ export type ButtonSize = "small" | "medium" | "large";
 
 type ButtonProps = Omit<PressableProps, "children" | "disabled"> & {
   label: string;
+  icon?: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
@@ -39,6 +41,7 @@ const textSizeClasses: Record<ButtonSize, string> = {
 
 export function Button({
   label,
+  icon,
   variant = "primary",
   size = "medium",
   loading = false,
@@ -53,7 +56,7 @@ export function Button({
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       disabled={isDisabled}
-      className={`w-full flex-row items-center justify-center rounded-2xl ${variantClasses[variant]} ${sizeClasses[size]} ${isDisabled ? "opacity-50" : ""} ${className ?? ""}`}
+      className={`w-full flex-row items-center justify-center gap-2 rounded-2xl ${variantClasses[variant]} ${sizeClasses[size]} ${isDisabled ? "opacity-50" : ""} ${className ?? ""}`}
       {...props}
     >
       {loading ? (
@@ -61,11 +64,14 @@ export function Button({
           color={variant === "primary" ? colors.white : colors.phonix.dark}
         />
       ) : (
-        <Text
-          className={`text-center font-poppins-semibold ${textSizeClasses[size]} ${labelClasses[variant]}`}
-        >
-          {label}
-        </Text>
+        <>
+          {icon}
+          <Text
+            className={`text-center font-poppins-semibold ${textSizeClasses[size]} ${labelClasses[variant]}`}
+          >
+            {label}
+          </Text>
+        </>
       )}
     </Pressable>
   );

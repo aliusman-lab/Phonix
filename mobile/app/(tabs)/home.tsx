@@ -1,9 +1,12 @@
 import { router } from "expo-router";
+import { Mic } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Screen } from "@/components/ui/Screen";
+import { colors } from "@/constants/colors";
 import { useAuth } from "@/hooks/useAuth";
+import { pickNextWord } from "@/utils/practice";
 
 function getFirstName(fullName: string): string {
   const trimmed = fullName.trim();
@@ -20,6 +23,11 @@ export default function HomeScreen() {
   const isSupervisorRole =
     profile?.role === "parent" || profile?.role === "therapist";
 
+  function handleStartPractice() {
+    const word = pickNextWord();
+    router.push(`/practice/${word.id}`);
+  }
+
   return (
     <Screen>
       <View className="gap-2">
@@ -27,9 +35,27 @@ export default function HomeScreen() {
           Hi, {firstName}
         </Text>
         <Text className="font-poppins text-base leading-6 text-muted">
-          Your daily pronunciation practice will live here.
+          Ready for a quick pronunciation session?
         </Text>
       </View>
+
+      <Card variant="outline" className="gap-4 border-phonix bg-white">
+        <View className="flex-row items-center gap-3">
+          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-phonix-mint">
+            <Mic color={colors.phonix.dark} size={24} />
+          </View>
+          <View className="flex-1 gap-0.5">
+            <Text className="font-poppins-bold text-lg text-ink">
+              Start practice
+            </Text>
+            <Text className="font-poppins text-sm text-muted">
+              Listen, speak into your mic, and get instant feedback.
+            </Text>
+          </View>
+        </View>
+
+        <Button label="Start practice" onPress={handleStartPractice} />
+      </Card>
 
       {isSupervisorRole ? (
         <Card variant="mint">
@@ -43,12 +69,6 @@ export default function HomeScreen() {
           </Text>
         </Card>
       ) : null}
-
-      {/* TODO(phase-4): Replace the demo practice destination with assigned words. */}
-      <Button
-        label="Try a practice word"
-        onPress={() => router.push("/practice/hello")}
-      />
     </Screen>
   );
 }
