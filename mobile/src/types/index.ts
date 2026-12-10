@@ -30,30 +30,61 @@ export type SoundId =
   | "k"
   | "g";
 
-export type WordLevel = "beginner" | "intermediate" | "advanced";
+export type WordLevel = "easy" | "medium" | "hard";
 
 export type Word = {
   id: string;
-  text: string;
-  soundId: SoundId;
+  word: string;
+  sound: SoundId;
   level: WordLevel;
-  phonetic?: string;
+  phonemes: string[];
+  commonMistake: string;
+  targetPhonemes: string[];
+};
+
+export type WordListResult = {
+  words: Word[];
+  total: number;
 };
 
 export type ScoreLabel = "correct" | "close" | "try_again";
 
+export type MistakeType = "substitution" | "deletion" | "insertion";
+
 export type Mistake = {
-  soundId: SoundId;
   expected: string;
-  heard: string;
-  feedback?: string;
+  spoken: string;
+  type: MistakeType;
+  tip: string;
 };
 
 export type ScoreResult = {
-  label: ScoreLabel;
+  word: string;
+  transcript: string;
+  targetPhonemes: string[];
+  spokenPhonemes: string[];
   score: number;
-  feedback: string;
+  label: ScoreLabel;
   mistakes: Mistake[];
+  processingMs: number;
+  mock: boolean;
+};
+
+export type HealthStatus = {
+  status: string;
+  version: string;
+  modelsLoaded: boolean;
+  wordsLoaded: number;
+};
+
+export type SoundTip = {
+  title: string;
+  instruction: string;
+};
+
+export type TipsCatalog = {
+  sounds: Record<SoundId, SoundTip>;
+  confusions: Record<string, string>;
 };
 
 export type Attempt = {

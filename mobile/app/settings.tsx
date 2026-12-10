@@ -1,16 +1,128 @@
-import { Text } from "react-native";
+import { useEffect, useState } from "react";
+import { Text, View } from "react-native";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PlaceholderScreen } from "@/components/ui/PlaceholderScreen";
-import { DISCLAIMER } from "@/constants/config";
+import { API_URL, DISCLAIMER } from "@/constants/config";
+import { getHealth } from "@/services/api";
+import type { HealthStatus } from "@/types";
+
+const HEALTH_CHECK_TIMEOUT_MS = 45000;
+const WAKING_UP_THRESHOLD_MS = 3000;
 
 export default function SettingsScreen() {
+  const [health, setHealth] = useState<HealthStatus | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [checking, setChecking] = useState(true);
+  const [wakingUp, setWakingUp] = useState(false);
+  const [checkCount, setCheckCount] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    const wakeTimer = setTimeout(() => {
+      if (!cancelled) {
+        setWakingUp(true);
+      }
+    }, WAKING_UP_THRESHOLD_MS);
+
+    getHealth({ timeoutMs: HEALTH_CHECK_TIMEOUT_MS })
+      .then((result) => {
+        if (cancelled) return;
+        setHealth(result);
+        setErrorMessage(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setHealth(null);
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : "Cannot reach the server. Check your internet and server address.",
+        );
+      })
+      .finally(() => {
+        clearTimeout(wakeTimer);
+        if (!cancelled) {
+          setWakingUp(false);
+          setChecking(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(wakeTimer);
+    };
+  }, [checkCount]);
+
+  function handleCheckAgain() {
+    setChecking(true);
+    setWakingUp(false);
+    setCheckCount((count) => count + 1);
+  }
+
   return (
     <PlaceholderScreen
       title="Settings"
-      description="Account preferences and app settings will be available here."
+      description="Server connection status and app details."
       showBack
     >
-      {/* TODO(phase-2): Add settings controls once account preferences are defined. */}
+      <Card variant="outline" className="gap-4">
+        <View className="flex-row items-center justify-between gap-3">
+          <Text className="font-poppins-semibold text-base text-ink">
+            Server status
+          </Text>
+          {checking ? (
+            <Badge label="Checking..." />
+          ) : health ? (
+            <Badge label="Online" variant="correct" />
+          ) : (
+            <Badge label="Offline" variant="error" />
+          )}
+        </View>
+
+        <View className="gap-1">
+          <Text className="font-poppins-medium text-xs uppercase text-muted">
+            API URL
+          </Text>
+          <Text className="font-poppins text-sm text-ink">{API_URL}</Text>
+        </View>
+
+        {checking && wakingUp ? (
+          <Text className="font-poppins text-sm leading-5 text-phonix-dark">
+            Server is waking up. Free hosting can take up to 30–45 seconds on
+            the first request...
+          </Text>
+        ) : null}
+
+        {!checking && health ? (
+          <View className="gap-1 border-t border-grey pt-3">
+            <Text className="font-poppins text-sm text-ink">
+              Version {health.version} · {health.wordsLoaded} words loaded
+            </Text>
+            <Text className="font-poppins text-xs text-muted">
+              Scoring engine:{" "}
+              {health.modelsLoaded ? "AI models ready" : "Mock mode (Phase 3)"}
+            </Text>
+          </View>
+        ) : null}
+
+        {!checking && errorMessage ? (
+          <Text className="font-poppins text-sm leading-5 text-error">
+            {errorMessage}
+          </Text>
+        ) : null}
+
+        <Button
+          label="Check again"
+          variant="secondary"
+          size="small"
+          onPress={handleCheckAgain}
+          loading={checking}
+        />
+      </Card>
+
+      {/* TODO(phase-9): Add notification preferences and account actions in Settings. */}
       <Card variant="outline">
         <Text className="font-poppins text-xs leading-5 text-muted">
           {DISCLAIMER}

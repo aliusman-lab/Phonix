@@ -1,0 +1,61 @@
+{
+  "sounds": {
+    "th": {
+      "title": "The TH sound",
+      "instruction": "Rest the very tip of your tongue gently between your front teeth and let air flow out smoothly without stopping it."
+    },
+    "r": {
+      "title": "The R sound",
+      "instruction": "Curl the tip of your tongue slightly up toward the roof of your mouth without touching it, and round your lips a little."
+    },
+    "s": {
+      "title": "The S sound",
+      "instruction": "Keep your teeth close together, lift your tongue tip near the ridge behind your top teeth, and blow a thin stream of air."
+    },
+    "sh": {
+      "title": "The SH sound",
+      "instruction": "Push your lips forward into a soft circle, pull your tongue slightly back, and blow a wide, quiet stream of air."
+    },
+    "ch": {
+      "title": "The CH sound",
+      "instruction": "Press your tongue firmly against the roof of your mouth right behind your top teeth, then release a quick burst of air."
+    },
+    "v": {
+      "title": "The V sound",
+      "instruction": "Touch your top front teeth lightly onto your bottom lip, keep your lips relaxed, and turn your voice on as you blow air."
+    },
+    "w": {
+      "title": "The W sound",
+      "instruction": "Make a small tight circle with both lips like you are blowing out a candle, without touching your teeth to your lip."
+    },
+    "k": {
+      "title": "The K sound",
+      "instruction": "Lift the back of your tongue up to touch the soft back roof of your mouth, then pop it open with a puff of air and no voice."
+    },
+    "g": {
+      "title": "The G sound",
+      "instruction": "Touch the back of your tongue to the soft back roof of your mouth like K, but turn your voice on in your throat as it releases."
+    }
+  },
+  "confusions": {
+    "TH>T": "Instead of tapping behind your teeth like T, place your tongue tip gently between your teeth and keep the air flowing.",
+    "TH>S": "Your tongue stayed behind your teeth like S. Slide the tip slightly forward between your teeth for a softer TH.",
+    "TH>F": "Use your tongue tip between your teeth instead of biting your bottom lip—F uses the lip, while TH uses the tongue.",
+    "DH>D": "For the voiced TH sound, let your tongue peek gently between your teeth and hum smoothly instead of tapping like D.",
+    "DH>Z": "Slide your tongue tip slightly forward between your teeth while humming, rather than buzzing behind your teeth like Z.",
+    "V>W": "This sounded closer to W. Gently rest your top teeth on your bottom lip and buzz instead of rounding both lips.",
+    "W>V": "Keep your top teeth off your bottom lip and make a small round circle with both lips for W.",
+    "R>W": "Try not to round your lips too tightly like W; lift the tip of your tongue up inside your mouth without touching the roof.",
+    "R>L": "Keep the tip of your tongue floating inside your mouth instead of touching the ridge behind your top teeth like L.",
+    "ER>AH": "Lift the middle and tip of your tongue slightly up inside your mouth to give the vowel a clear R colour.",
+    "S>TH": "Pull your tongue tip back behind your top teeth so air hisses cleanly instead of slipping between your teeth.",
+    "S>SH": "Flatten your lips slightly and bring your tongue tip forward toward your front teeth for a crisp S.",
+    "SH>S": "Round your lips forward and pull your tongue slightly back to make a softer, wider SH sound.",
+    "CH>SH": "Start CH with a quick stop by pressing your tongue to the roof of your mouth before letting the air burst out.",
+    "CH>T": "After the quick stop at the roof of your mouth, let a soft SH puff follow right away to make CH.",
+    "K>G": "Keep your throat quiet without humming—K is a crisp, voiceless puff from the back of your tongue.",
+    "K>T": "Lift the back of your tongue toward the back of your mouth instead of tapping the front tip like T.",
+    "G>K": "Turn your voice on gently in your throat as the back of your tongue releases so G does not sound like K.",
+    "G>D": "Raise the back of your tongue instead of the tip behind your teeth to make a clear G sound."
+  }
+}

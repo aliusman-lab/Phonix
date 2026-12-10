@@ -1,0 +1,2106 @@
+[
+  {
+    "id": "think_01",
+    "word": "think",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "TH",
+      "IH",
+      "NG",
+      "K"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "three_01",
+    "word": "three",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "TH",
+      "R",
+      "IY"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "thank_01",
+    "word": "thank",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "TH",
+      "AE",
+      "NG",
+      "K"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "this_01",
+    "word": "this",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "DH",
+      "IH",
+      "S"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "DH"
+    ]
+  },
+  {
+    "id": "that_01",
+    "word": "that",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "DH",
+      "AE",
+      "T"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "DH"
+    ]
+  },
+  {
+    "id": "mouth_01",
+    "word": "mouth",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "M",
+      "AW",
+      "TH"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "bath_01",
+    "word": "bath",
+    "sound": "th",
+    "level": "easy",
+    "phonemes": [
+      "B",
+      "AE",
+      "TH"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "tooth_01",
+    "word": "tooth",
+    "sound": "th",
+    "level": "medium",
+    "phonemes": [
+      "T",
+      "UW",
+      "TH"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "mother_01",
+    "word": "mother",
+    "sound": "th",
+    "level": "medium",
+    "phonemes": [
+      "M",
+      "AH",
+      "DH",
+      "ER"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "DH"
+    ]
+  },
+  {
+    "id": "brother_01",
+    "word": "brother",
+    "sound": "th",
+    "level": "medium",
+    "phonemes": [
+      "B",
+      "R",
+      "AH",
+      "DH",
+      "ER"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "DH"
+    ]
+  },
+  {
+    "id": "weather_01",
+    "word": "weather",
+    "sound": "th",
+    "level": "medium",
+    "phonemes": [
+      "W",
+      "EH",
+      "DH",
+      "ER"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "DH"
+    ]
+  },
+  {
+    "id": "birthday_01",
+    "word": "birthday",
+    "sound": "th",
+    "level": "medium",
+    "phonemes": [
+      "B",
+      "ER",
+      "TH",
+      "D",
+      "EY"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "healthy_01",
+    "word": "healthy",
+    "sound": "th",
+    "level": "hard",
+    "phonemes": [
+      "HH",
+      "EH",
+      "L",
+      "TH",
+      "IY"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "strength_01",
+    "word": "strength",
+    "sound": "th",
+    "level": "hard",
+    "phonemes": [
+      "S",
+      "T",
+      "R",
+      "EH",
+      "NG",
+      "K",
+      "TH"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "thrill_01",
+    "word": "thrill",
+    "sound": "th",
+    "level": "hard",
+    "phonemes": [
+      "TH",
+      "R",
+      "IH",
+      "L"
+    ],
+    "commonMistake": "T, D, or S instead of TH",
+    "targetPhonemes": [
+      "TH"
+    ]
+  },
+  {
+    "id": "red_01",
+    "word": "red",
+    "sound": "r",
+    "level": "easy",
+    "phonemes": [
+      "R",
+      "EH",
+      "D"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "rain_01",
+    "word": "rain",
+    "sound": "r",
+    "level": "easy",
+    "phonemes": [
+      "R",
+      "EY",
+      "N"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "run_01",
+    "word": "run",
+    "sound": "r",
+    "level": "easy",
+    "phonemes": [
+      "R",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "rice_01",
+    "word": "rice",
+    "sound": "r",
+    "level": "easy",
+    "phonemes": [
+      "R",
+      "AY",
+      "S"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "read_01",
+    "word": "read",
+    "sound": "r",
+    "level": "easy",
+    "phonemes": [
+      "R",
+      "EH",
+      "D"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "green_01",
+    "word": "green",
+    "sound": "r",
+    "level": "medium",
+    "phonemes": [
+      "G",
+      "R",
+      "IY",
+      "N"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "bread_01",
+    "word": "bread",
+    "sound": "r",
+    "level": "medium",
+    "phonemes": [
+      "B",
+      "R",
+      "EH",
+      "D"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "river_01",
+    "word": "river",
+    "sound": "r",
+    "level": "medium",
+    "phonemes": [
+      "R",
+      "IH",
+      "V",
+      "ER"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R",
+      "ER"
+    ]
+  },
+  {
+    "id": "carrot_01",
+    "word": "carrot",
+    "sound": "r",
+    "level": "medium",
+    "phonemes": [
+      "K",
+      "AE",
+      "R",
+      "AH",
+      "T"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "sorry_01",
+    "word": "sorry",
+    "sound": "r",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "AA",
+      "R",
+      "IY"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "parrot_01",
+    "word": "parrot",
+    "sound": "r",
+    "level": "hard",
+    "phonemes": [
+      "P",
+      "EH",
+      "R",
+      "AH",
+      "T"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "library_01",
+    "word": "library",
+    "sound": "r",
+    "level": "hard",
+    "phonemes": [
+      "L",
+      "AY",
+      "B",
+      "R",
+      "EH",
+      "R",
+      "IY"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R",
+      "R"
+    ]
+  },
+  {
+    "id": "umbrella_01",
+    "word": "umbrella",
+    "sound": "r",
+    "level": "hard",
+    "phonemes": [
+      "AH",
+      "M",
+      "B",
+      "R",
+      "EH",
+      "L",
+      "AH"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "R"
+    ]
+  },
+  {
+    "id": "squirrel_01",
+    "word": "squirrel",
+    "sound": "r",
+    "level": "hard",
+    "phonemes": [
+      "S",
+      "K",
+      "W",
+      "ER",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "W or L instead of R",
+    "targetPhonemes": [
+      "ER"
+    ]
+  },
+  {
+    "id": "sun_01",
+    "word": "sun",
+    "sound": "s",
+    "level": "easy",
+    "phonemes": [
+      "S",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "sit_01",
+    "word": "sit",
+    "sound": "s",
+    "level": "easy",
+    "phonemes": [
+      "S",
+      "IH",
+      "T"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "bus_01",
+    "word": "bus",
+    "sound": "s",
+    "level": "easy",
+    "phonemes": [
+      "B",
+      "AH",
+      "S"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "sock_01",
+    "word": "sock",
+    "sound": "s",
+    "level": "easy",
+    "phonemes": [
+      "S",
+      "AA",
+      "K"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "soup_01",
+    "word": "soup",
+    "sound": "s",
+    "level": "easy",
+    "phonemes": [
+      "S",
+      "UW",
+      "P"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "smile_01",
+    "word": "smile",
+    "sound": "s",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "M",
+      "AY",
+      "L"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "sister_01",
+    "word": "sister",
+    "sound": "s",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "IH",
+      "S",
+      "T",
+      "ER"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S",
+      "S"
+    ]
+  },
+  {
+    "id": "school_01",
+    "word": "school",
+    "sound": "s",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "K",
+      "UW",
+      "L"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "pencil_01",
+    "word": "pencil",
+    "sound": "s",
+    "level": "medium",
+    "phonemes": [
+      "P",
+      "EH",
+      "N",
+      "S",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "listen_01",
+    "word": "listen",
+    "sound": "s",
+    "level": "medium",
+    "phonemes": [
+      "L",
+      "IH",
+      "S",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "bicycle_01",
+    "word": "bicycle",
+    "sound": "s",
+    "level": "hard",
+    "phonemes": [
+      "B",
+      "AY",
+      "S",
+      "IH",
+      "K",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "science_01",
+    "word": "science",
+    "sound": "s",
+    "level": "hard",
+    "phonemes": [
+      "S",
+      "AY",
+      "AH",
+      "N",
+      "S"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S",
+      "S"
+    ]
+  },
+  {
+    "id": "hospital_01",
+    "word": "hospital",
+    "sound": "s",
+    "level": "hard",
+    "phonemes": [
+      "HH",
+      "AA",
+      "S",
+      "P",
+      "IH",
+      "T",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "astronaut_01",
+    "word": "astronaut",
+    "sound": "s",
+    "level": "hard",
+    "phonemes": [
+      "AE",
+      "S",
+      "T",
+      "R",
+      "AH",
+      "N",
+      "AA",
+      "T"
+    ],
+    "commonMistake": "TH or SH instead of S",
+    "targetPhonemes": [
+      "S"
+    ]
+  },
+  {
+    "id": "shoe_01",
+    "word": "shoe",
+    "sound": "sh",
+    "level": "easy",
+    "phonemes": [
+      "SH",
+      "UW"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "ship_01",
+    "word": "ship",
+    "sound": "sh",
+    "level": "easy",
+    "phonemes": [
+      "SH",
+      "IH",
+      "P"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "shop_01",
+    "word": "shop",
+    "sound": "sh",
+    "level": "easy",
+    "phonemes": [
+      "SH",
+      "AA",
+      "P"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "fish_01",
+    "word": "fish",
+    "sound": "sh",
+    "level": "easy",
+    "phonemes": [
+      "F",
+      "IH",
+      "SH"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "wash_01",
+    "word": "wash",
+    "sound": "sh",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "AA",
+      "SH"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "brush_01",
+    "word": "brush",
+    "sound": "sh",
+    "level": "medium",
+    "phonemes": [
+      "B",
+      "R",
+      "AH",
+      "SH"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "shine_01",
+    "word": "shine",
+    "sound": "sh",
+    "level": "medium",
+    "phonemes": [
+      "SH",
+      "AY",
+      "N"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "shadow_01",
+    "word": "shadow",
+    "sound": "sh",
+    "level": "medium",
+    "phonemes": [
+      "SH",
+      "AE",
+      "D",
+      "OW"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "ocean_01",
+    "word": "ocean",
+    "sound": "sh",
+    "level": "medium",
+    "phonemes": [
+      "OW",
+      "SH",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "station_01",
+    "word": "station",
+    "sound": "sh",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "T",
+      "EY",
+      "SH",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "mushroom_01",
+    "word": "mushroom",
+    "sound": "sh",
+    "level": "hard",
+    "phonemes": [
+      "M",
+      "AH",
+      "SH",
+      "R",
+      "UW",
+      "M"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "sunshine_01",
+    "word": "sunshine",
+    "sound": "sh",
+    "level": "hard",
+    "phonemes": [
+      "S",
+      "AH",
+      "N",
+      "SH",
+      "AY",
+      "N"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "flashlight_01",
+    "word": "flashlight",
+    "sound": "sh",
+    "level": "hard",
+    "phonemes": [
+      "F",
+      "L",
+      "AE",
+      "SH",
+      "L",
+      "AY",
+      "T"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "dictionary_01",
+    "word": "dictionary",
+    "sound": "sh",
+    "level": "hard",
+    "phonemes": [
+      "D",
+      "IH",
+      "K",
+      "SH",
+      "AH",
+      "N",
+      "EH",
+      "R",
+      "IY"
+    ],
+    "commonMistake": "S instead of SH",
+    "targetPhonemes": [
+      "SH"
+    ]
+  },
+  {
+    "id": "chair_01",
+    "word": "chair",
+    "sound": "ch",
+    "level": "easy",
+    "phonemes": [
+      "CH",
+      "EH",
+      "R"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "cheese_01",
+    "word": "cheese",
+    "sound": "ch",
+    "level": "easy",
+    "phonemes": [
+      "CH",
+      "IY",
+      "Z"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "child_01",
+    "word": "child",
+    "sound": "ch",
+    "level": "easy",
+    "phonemes": [
+      "CH",
+      "AY",
+      "L",
+      "D"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "lunch_01",
+    "word": "lunch",
+    "sound": "ch",
+    "level": "easy",
+    "phonemes": [
+      "L",
+      "AH",
+      "N",
+      "CH"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "watch_01",
+    "word": "watch",
+    "sound": "ch",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "AA",
+      "CH"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "beach_01",
+    "word": "beach",
+    "sound": "ch",
+    "level": "medium",
+    "phonemes": [
+      "B",
+      "IY",
+      "CH"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "march_01",
+    "word": "march",
+    "sound": "ch",
+    "level": "medium",
+    "phonemes": [
+      "M",
+      "AA",
+      "R",
+      "CH"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "teacher_01",
+    "word": "teacher",
+    "sound": "ch",
+    "level": "medium",
+    "phonemes": [
+      "T",
+      "IY",
+      "CH",
+      "ER"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "chicken_01",
+    "word": "chicken",
+    "sound": "ch",
+    "level": "medium",
+    "phonemes": [
+      "CH",
+      "IH",
+      "K",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "kitchen_01",
+    "word": "kitchen",
+    "sound": "ch",
+    "level": "medium",
+    "phonemes": [
+      "K",
+      "IH",
+      "CH",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "chocolate_01",
+    "word": "chocolate",
+    "sound": "ch",
+    "level": "hard",
+    "phonemes": [
+      "CH",
+      "AO",
+      "K",
+      "L",
+      "AH",
+      "T"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "picture_01",
+    "word": "picture",
+    "sound": "ch",
+    "level": "hard",
+    "phonemes": [
+      "P",
+      "IH",
+      "K",
+      "CH",
+      "ER"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "adventure_01",
+    "word": "adventure",
+    "sound": "ch",
+    "level": "hard",
+    "phonemes": [
+      "AE",
+      "D",
+      "V",
+      "EH",
+      "N",
+      "CH",
+      "ER"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "challenge_01",
+    "word": "challenge",
+    "sound": "ch",
+    "level": "hard",
+    "phonemes": [
+      "CH",
+      "AE",
+      "L",
+      "AH",
+      "N",
+      "JH"
+    ],
+    "commonMistake": "SH or T instead of CH",
+    "targetPhonemes": [
+      "CH"
+    ]
+  },
+  {
+    "id": "van_01",
+    "word": "van",
+    "sound": "v",
+    "level": "easy",
+    "phonemes": [
+      "V",
+      "AE",
+      "N"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "very_01",
+    "word": "very",
+    "sound": "v",
+    "level": "easy",
+    "phonemes": [
+      "V",
+      "EH",
+      "R",
+      "IY"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "love_01",
+    "word": "love",
+    "sound": "v",
+    "level": "easy",
+    "phonemes": [
+      "L",
+      "AH",
+      "V"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "five_01",
+    "word": "five",
+    "sound": "v",
+    "level": "easy",
+    "phonemes": [
+      "F",
+      "AY",
+      "V"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "wave_01",
+    "word": "wave",
+    "sound": "v",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "EY",
+      "V"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "voice_01",
+    "word": "voice",
+    "sound": "v",
+    "level": "medium",
+    "phonemes": [
+      "V",
+      "OY",
+      "S"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "visit_01",
+    "word": "visit",
+    "sound": "v",
+    "level": "medium",
+    "phonemes": [
+      "V",
+      "IH",
+      "Z",
+      "AH",
+      "T"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "seven_01",
+    "word": "seven",
+    "sound": "v",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "EH",
+      "V",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "glove_01",
+    "word": "glove",
+    "sound": "v",
+    "level": "medium",
+    "phonemes": [
+      "G",
+      "L",
+      "AH",
+      "V"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "heavy_01",
+    "word": "heavy",
+    "sound": "v",
+    "level": "medium",
+    "phonemes": [
+      "HH",
+      "EH",
+      "V",
+      "IY"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "evening_01",
+    "word": "evening",
+    "sound": "v",
+    "level": "hard",
+    "phonemes": [
+      "IY",
+      "V",
+      "N",
+      "IH",
+      "NG"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "travel_01",
+    "word": "travel",
+    "sound": "v",
+    "level": "hard",
+    "phonemes": [
+      "T",
+      "R",
+      "AE",
+      "V",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "favorite_01",
+    "word": "favorite",
+    "sound": "v",
+    "level": "hard",
+    "phonemes": [
+      "F",
+      "EY",
+      "V",
+      "ER",
+      "IH",
+      "T"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "vegetable_01",
+    "word": "vegetable",
+    "sound": "v",
+    "level": "hard",
+    "phonemes": [
+      "V",
+      "EH",
+      "JH",
+      "T",
+      "AH",
+      "B",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "W instead of V",
+    "targetPhonemes": [
+      "V"
+    ]
+  },
+  {
+    "id": "water_01",
+    "word": "water",
+    "sound": "w",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "AO",
+      "T",
+      "ER"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "walk_01",
+    "word": "walk",
+    "sound": "w",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "AO",
+      "K"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "warm_01",
+    "word": "warm",
+    "sound": "w",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "AO",
+      "R",
+      "M"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "wind_01",
+    "word": "wind",
+    "sound": "w",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "AY",
+      "N",
+      "D"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "wood_01",
+    "word": "wood",
+    "sound": "w",
+    "level": "easy",
+    "phonemes": [
+      "W",
+      "UH",
+      "D"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "away_01",
+    "word": "away",
+    "sound": "w",
+    "level": "easy",
+    "phonemes": [
+      "AH",
+      "W",
+      "EY"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "window_01",
+    "word": "window",
+    "sound": "w",
+    "level": "medium",
+    "phonemes": [
+      "W",
+      "IH",
+      "N",
+      "D",
+      "OW"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "winter_01",
+    "word": "winter",
+    "sound": "w",
+    "level": "medium",
+    "phonemes": [
+      "W",
+      "IH",
+      "N",
+      "T",
+      "ER"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "welcome_01",
+    "word": "welcome",
+    "sound": "w",
+    "level": "medium",
+    "phonemes": [
+      "W",
+      "EH",
+      "L",
+      "K",
+      "AH",
+      "M"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "sweater_01",
+    "word": "sweater",
+    "sound": "w",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "W",
+      "EH",
+      "T",
+      "ER"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "sweet_01",
+    "word": "sweet",
+    "sound": "w",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "W",
+      "IY",
+      "T"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "swim_01",
+    "word": "swim",
+    "sound": "w",
+    "level": "medium",
+    "phonemes": [
+      "S",
+      "W",
+      "IH",
+      "M"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "whisper_01",
+    "word": "whisper",
+    "sound": "w",
+    "level": "hard",
+    "phonemes": [
+      "W",
+      "IH",
+      "S",
+      "P",
+      "ER"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "wonderful_01",
+    "word": "wonderful",
+    "sound": "w",
+    "level": "hard",
+    "phonemes": [
+      "W",
+      "AH",
+      "N",
+      "D",
+      "ER",
+      "F",
+      "AH",
+      "L"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "sandwich_01",
+    "word": "sandwich",
+    "sound": "w",
+    "level": "hard",
+    "phonemes": [
+      "S",
+      "AE",
+      "N",
+      "D",
+      "W",
+      "IH",
+      "CH"
+    ],
+    "commonMistake": "V instead of W",
+    "targetPhonemes": [
+      "W"
+    ]
+  },
+  {
+    "id": "cat_01",
+    "word": "cat",
+    "sound": "k",
+    "level": "easy",
+    "phonemes": [
+      "K",
+      "AE",
+      "T"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "key_01",
+    "word": "key",
+    "sound": "k",
+    "level": "easy",
+    "phonemes": [
+      "K",
+      "IY"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "cup_01",
+    "word": "cup",
+    "sound": "k",
+    "level": "easy",
+    "phonemes": [
+      "K",
+      "AH",
+      "P"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "book_01",
+    "word": "book",
+    "sound": "k",
+    "level": "easy",
+    "phonemes": [
+      "B",
+      "UH",
+      "K"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "cake_01",
+    "word": "cake",
+    "sound": "k",
+    "level": "easy",
+    "phonemes": [
+      "K",
+      "EY",
+      "K"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K",
+      "K"
+    ]
+  },
+  {
+    "id": "milk_01",
+    "word": "milk",
+    "sound": "k",
+    "level": "medium",
+    "phonemes": [
+      "M",
+      "IH",
+      "L",
+      "K"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "kite_01",
+    "word": "kite",
+    "sound": "k",
+    "level": "medium",
+    "phonemes": [
+      "K",
+      "AY",
+      "T"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "clock_01",
+    "word": "clock",
+    "sound": "k",
+    "level": "medium",
+    "phonemes": [
+      "K",
+      "L",
+      "AA",
+      "K"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K",
+      "K"
+    ]
+  },
+  {
+    "id": "music_01",
+    "word": "music",
+    "sound": "k",
+    "level": "medium",
+    "phonemes": [
+      "M",
+      "Y",
+      "UW",
+      "Z",
+      "IH",
+      "K"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "monkey_01",
+    "word": "monkey",
+    "sound": "k",
+    "level": "medium",
+    "phonemes": [
+      "M",
+      "AH",
+      "NG",
+      "K",
+      "IY"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "jacket_01",
+    "word": "jacket",
+    "sound": "k",
+    "level": "hard",
+    "phonemes": [
+      "JH",
+      "AE",
+      "K",
+      "AH",
+      "T"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "doctor_01",
+    "word": "doctor",
+    "sound": "k",
+    "level": "hard",
+    "phonemes": [
+      "D",
+      "AA",
+      "K",
+      "T",
+      "ER"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "backpack_01",
+    "word": "backpack",
+    "sound": "k",
+    "level": "hard",
+    "phonemes": [
+      "B",
+      "AE",
+      "K",
+      "P",
+      "AE",
+      "K"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K",
+      "K"
+    ]
+  },
+  {
+    "id": "breakfast_01",
+    "word": "breakfast",
+    "sound": "k",
+    "level": "hard",
+    "phonemes": [
+      "B",
+      "R",
+      "EH",
+      "K",
+      "F",
+      "AH",
+      "S",
+      "T"
+    ],
+    "commonMistake": "G or T instead of K",
+    "targetPhonemes": [
+      "K"
+    ]
+  },
+  {
+    "id": "go_01",
+    "word": "go",
+    "sound": "g",
+    "level": "easy",
+    "phonemes": [
+      "G",
+      "OW"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "girl_01",
+    "word": "girl",
+    "sound": "g",
+    "level": "easy",
+    "phonemes": [
+      "G",
+      "ER",
+      "L"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "game_01",
+    "word": "game",
+    "sound": "g",
+    "level": "easy",
+    "phonemes": [
+      "G",
+      "EY",
+      "M"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "bag_01",
+    "word": "bag",
+    "sound": "g",
+    "level": "easy",
+    "phonemes": [
+      "B",
+      "AE",
+      "G"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "dog_01",
+    "word": "dog",
+    "sound": "g",
+    "level": "easy",
+    "phonemes": [
+      "D",
+      "AO",
+      "G"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "egg_01",
+    "word": "egg",
+    "sound": "g",
+    "level": "easy",
+    "phonemes": [
+      "EH",
+      "G"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "gold_01",
+    "word": "gold",
+    "sound": "g",
+    "level": "medium",
+    "phonemes": [
+      "G",
+      "OW",
+      "L",
+      "D"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "grape_01",
+    "word": "grape",
+    "sound": "g",
+    "level": "medium",
+    "phonemes": [
+      "G",
+      "R",
+      "EY",
+      "P"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "tiger_01",
+    "word": "tiger",
+    "sound": "g",
+    "level": "medium",
+    "phonemes": [
+      "T",
+      "AY",
+      "G",
+      "ER"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "garden_01",
+    "word": "garden",
+    "sound": "g",
+    "level": "medium",
+    "phonemes": [
+      "G",
+      "AA",
+      "R",
+      "D",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "finger_01",
+    "word": "finger",
+    "sound": "g",
+    "level": "hard",
+    "phonemes": [
+      "F",
+      "IH",
+      "NG",
+      "G",
+      "ER"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "dragon_01",
+    "word": "dragon",
+    "sound": "g",
+    "level": "hard",
+    "phonemes": [
+      "D",
+      "R",
+      "AE",
+      "G",
+      "AH",
+      "N"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "hungry_01",
+    "word": "hungry",
+    "sound": "g",
+    "level": "hard",
+    "phonemes": [
+      "HH",
+      "AH",
+      "NG",
+      "G",
+      "R",
+      "IY"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  },
+  {
+    "id": "guitar_01",
+    "word": "guitar",
+    "sound": "g",
+    "level": "hard",
+    "phonemes": [
+      "G",
+      "IH",
+      "T",
+      "AA",
+      "R"
+    ],
+    "commonMistake": "K or D instead of G",
+    "targetPhonemes": [
+      "G"
+    ]
+  }
+]

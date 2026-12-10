@@ -1,0 +1,73 @@
+"""Pydantic v2 request and response schemas for the Phonix API."""
+
+from typing import Literal
+from pydantic import BaseModel, Field
+
+SoundId = Literal["th", "r", "s", "sh", "ch", "v", "w", "k", "g"]
+WordLevel = Literal["easy", "medium", "hard"]
+ScoreLabel = Literal["correct", "close", "try_again"]
+MistakeType = Literal["substitution", "deletion", "insertion"]
+
+
+class Word(BaseModel):
+    """Single pronunciation practice word entry."""
+
+    id: str
+    word: str
+    sound: SoundId
+    level: WordLevel
+    phonemes: list[str]
+    commonMistake: str
+    targetPhonemes: list[str]
+
+
+class WordList(BaseModel):
+    """Filtered list of words with total count."""
+
+    words: list[Word]
+    total: int
+
+
+class Mistake(BaseModel):
+    """Single phoneme-level pronunciation mistake and feedback tip."""
+
+    expected: str
+    spoken: str
+    type: MistakeType
+    tip: str
+
+
+class ScoreResponse(BaseModel):
+    """Pronunciation scoring response returned by POST /score."""
+
+    word: str
+    transcript: str
+    target_phonemes: list[str]
+    spoken_phonemes: list[str]
+    score: int = Field(ge=0, le=100)
+    label: ScoreLabel
+    mistakes: list[Mistake]
+    processing_ms: int = Field(ge=0)
+    mock: bool
+
+
+class ErrorDetail(BaseModel):
+    """Structured API error payload."""
+
+    code: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    """Consistent error envelope returned by all API error handlers."""
+
+    error: ErrorDetail
+
+
+class HealthResponse(BaseModel):
+    """Health check status payload."""
+
+    status: str
+    version: str
+    models_loaded: bool
+    words_loaded: int

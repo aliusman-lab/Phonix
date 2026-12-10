@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+.env
+test_recordings/
+*.pyc
+.pytest_cache/

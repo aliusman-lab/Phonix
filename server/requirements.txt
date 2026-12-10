@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic
+pydantic-settings
+nltk
+pytest
+httpx
+
+# TODO(phase-5): add torch, transformers, faster-whisper, librosa, soundfile, rapidfuzz

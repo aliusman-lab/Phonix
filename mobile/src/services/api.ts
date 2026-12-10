@@ -1,0 +1,160 @@
+import { create as createAxios, isAxiosError } from "axios";
+import { API_URL } from "@/constants/config";
+import type {
+  HealthStatus,
+  Mistake,
+  ScoreLabel,
+  ScoreResult,
+  SoundId,
+  WordLevel,
+  WordListResult,
+} from "@/types";
+
+type RawHealthResponse = {
+  status: string;
+  version: string;
+  models_loaded: boolean;
+  words_loaded: number;
+};
+
+type RawScoreResponse = {
+  word: string;
+  transcript: string;
+  target_phonemes: string[];
+  spoken_phonemes: string[];
+  score: number;
+  label: ScoreLabel;
+  mistakes: Mistake[];
+  processing_ms: number;
+  mock: boolean;
+};
+
+type RawApiErrorResponse = {
+  error?: {
+    code?: string;
+    message?: string;
+  };
+};
+
+type ReactNativeFilePart = {
+  uri: string;
+  name: string;
+  type: string;
+};
+
+const NETWORK_ERROR_MESSAGE =
+  "Cannot reach the server. Check your internet and server address.";
+
+const EXTENSION_MIME_MAP: Record<string, string> = {
+  wav: "audio/wav",
+  m4a: "audio/m4a",
+  mp4: "audio/mp4",
+  aac: "audio/aac",
+  "3gp": "audio/3gpp",
+  caf: "audio/x-caf",
+  webm: "audio/webm",
+  ogg: "audio/ogg",
+  mp3: "audio/mpeg",
+};
+
+export const apiClient = createAxios({
+  baseURL: API_URL,
+  timeout: 15000,
+});
+
+function toFriendlyApiError(error: unknown): Error {
+  if (isAxiosError<RawApiErrorResponse>(error)) {
+    const serverMessage = error.response?.data?.error?.message;
+    if (serverMessage) {
+      return new Error(serverMessage);
+    }
+    if (!error.response) {
+      return new Error(NETWORK_ERROR_MESSAGE);
+    }
+    return new Error(`Server returned an unexpected error (${error.response.status}).`);
+  }
+
+  if (error instanceof Error && error.message) {
+    return error;
+  }
+
+  return new Error(NETWORK_ERROR_MESSAGE);
+}
+
+function mapScoreResponse(raw: RawScoreResponse): ScoreResult {
+  return {
+    word: raw.word,
+    transcript: raw.transcript,
+    targetPhonemes: raw.target_phonemes,
+    spokenPhonemes: raw.spoken_phonemes,
+    score: raw.score,
+    label: raw.label,
+    mistakes: raw.mistakes,
+    processingMs: raw.processing_ms,
+    mock: raw.mock,
+  };
+}
+
+function buildAudioFilePart(audioUri: string): ReactNativeFilePart {
+  const cleanUri = audioUri.split("?")[0] ?? audioUri;
+  const ext = cleanUri.split(".").pop()?.toLowerCase() ?? "m4a";
+  const safeExt = ext in EXTENSION_MIME_MAP ? ext : "m4a";
+  return {
+    uri: audioUri,
+    name: `recording.${safeExt}`,
+    type: EXTENSION_MIME_MAP[safeExt],
+  };
+}
+
+export async function getHealth(options?: {
+  timeoutMs?: number;
+}): Promise<HealthStatus> {
+  try {
+    const response = await apiClient.get<RawHealthResponse>("/health", {
+      timeout: options?.timeoutMs ?? 15000,
+    });
+    return {
+      status: response.data.status,
+      version: response.data.version,
+      modelsLoaded: response.data.models_loaded,
+      wordsLoaded: response.data.words_loaded,
+    };
+  } catch (error) {
+    throw toFriendlyApiError(error);
+  }
+}
+
+export async function getWords(params?: {
+  sound?: SoundId;
+  level?: WordLevel;
+}): Promise<WordListResult> {
+  try {
+    const response = await apiClient.get<WordListResult>("/words", {
+      params,
+    });
+    return response.data;
+  } catch (error) {
+    throw toFriendlyApiError(error);
+  }
+}
+
+export async function scoreAttempt(
+  audioUri: string,
+  wordId: string,
+): Promise<ScoreResult> {
+  try {
+    const formData = new FormData();
+    const audioFile = buildAudioFilePart(audioUri);
+    formData.append("audio", audioFile as unknown as Blob);
+    formData.append("word_id", wordId);
+
+    const response = await apiClient.post<RawScoreResponse>("/score", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return mapScoreResponse(response.data);
+  } catch (error) {
+    throw toFriendlyApiError(error);
+  }
+}
