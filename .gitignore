@@ -37,6 +37,11 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# Local privacy-sensitive audio and evaluation artifacts
+/server/debug_uploads/
+/server/reports/
+/server/test_recordings/
+
 # generated native folders
 /ios
 /android

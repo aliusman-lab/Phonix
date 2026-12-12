@@ -7,7 +7,7 @@ import {
   Square,
   Volume2,
 } from "lucide-react-native";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MistakeItem } from "@/components/practice/MistakeItem";
 import { ResultCard } from "@/components/practice/ResultCard";
@@ -26,6 +26,7 @@ import { usePracticeStore } from "@/store/usePracticeStore";
 import { pickNextWord } from "@/utils/practice";
 
 export default function ResultScreen() {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const { attemptId } = useLocalSearchParams<{
     attemptId?: string | string[];
   }>();
@@ -149,6 +150,56 @@ export default function ResultScreen() {
             update.
           </Text>
         </Card>
+      ) : null}
+
+      {lastResult.warnings.length > 0 ? (
+        <Card variant="outline" className="gap-2 p-4">
+          {lastResult.warnings.map((warning) => {
+            const messages: Record<string, string> = {
+              no_speech:
+                "We could not hear you. Move closer and try again in a quiet place.",
+              too_quiet: "The recording was quiet. Move closer and try again.",
+              clipped: "Too loud, hold the phone a little further away.",
+              too_short: "The recording was too short. Say the whole word clearly.",
+            };
+            return (
+              <Text key={warning} className="font-poppins text-sm leading-5 text-ink">
+                {messages[warning] ?? warning}
+              </Text>
+            );
+          })}
+        </Card>
+      ) : null}
+
+      {!lastResult.mock ? (
+        <View className="gap-2">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={detailsOpen ? "Hide details" : "Show details"}
+            onPress={() => setDetailsOpen((open) => !open)}
+            className="min-h-12 justify-center rounded-2xl border border-grey px-4 active:bg-grey"
+          >
+            <Text className="font-poppins-medium text-sm text-ink">
+              {detailsOpen ? "Hide details" : "Details"}
+            </Text>
+          </Pressable>
+          {detailsOpen ? (
+            <Card variant="outline" className="gap-3 p-4">
+              <Text className="font-poppins text-sm text-ink">
+                We heard: {lastResult.transcript || "Nothing clear"}
+              </Text>
+              <Text className="font-poppins text-sm text-ink">
+                Expected sounds: {lastResult.details.expectedIpa.join(" ") || "-"}
+              </Text>
+              <Text className="font-poppins text-sm text-ink">
+                Heard sounds: {lastResult.details.spokenIpa.join(" ") || "-"}
+              </Text>
+              <Text className="font-poppins text-sm text-ink">
+                Score: {lastResult.score}/100
+              </Text>
+            </Card>
+          ) : null}
+        </View>
       ) : null}
 
       {attemptSaveNotice ? (

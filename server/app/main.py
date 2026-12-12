@@ -14,6 +14,8 @@ from app.models.schemas import ErrorDetail, ErrorResponse
 from app.services.phonemes import load_phoneme_map
 from app.services.tips import load_tips
 from app.services.words import load_words
+from app.core.model_loader import load_models
+from app.services.audio import verify_ffmpeg
 
 settings = get_settings()
 
@@ -31,6 +33,17 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         loaded_words = load_words()
         load_tips()
         loaded_map = load_phoneme_map()
+        verify_ffmpeg()
+        if get_settings().SCORING_MODE == "real":
+            load_models()
+            logger.info("Startup complete: real AI models are loaded and warm.")
+        else:
+            logger.warning("SCORING_MODE=mock: emergency mock scoring enabled.")
+        if get_settings().SAVE_DEBUG_AUDIO:
+            logger.warning(
+                "AUDIO PRIVACY WARNING: SAVE_DEBUG_AUDIO=true. "
+                "Original uploads will be stored in server/debug_uploads/."
+            )
         logger.info(
             "Startup complete: %d words and %d phonemes loaded.",
             len(loaded_words),
@@ -45,7 +58,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="Phonix API",
-    version="0.1.0",
+    version="0.2.0",
     lifespan=lifespan,
 )
 

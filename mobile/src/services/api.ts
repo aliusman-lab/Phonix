@@ -15,6 +15,7 @@ type RawHealthResponse = {
   version: string;
   models_loaded: boolean;
   words_loaded: number;
+  scoring_mode: "real" | "mock";
 };
 
 type RawScoreResponse = {
@@ -27,6 +28,14 @@ type RawScoreResponse = {
   mistakes: Mistake[];
   processing_ms: number;
   mock: boolean;
+  warnings?: string[];
+  details?: {
+    audio_duration_ms?: number;
+    transcript_confidence?: number;
+    timings_ms?: Record<string, number>;
+    expected_ipa?: string[];
+    spoken_ipa?: string[];
+  };
 };
 
 type RawApiErrorResponse = {
@@ -71,6 +80,14 @@ function toFriendlyApiError(error: unknown): Error {
     }
 
     const serverMessage = error.response?.data?.error?.message;
+    if (error.response?.status === 503) {
+      return new Error(
+        "The server is busy, try again in a moment.",
+      );
+    }
+    if (error.response?.status === 425) {
+      return new Error("Server is loading models, please wait.");
+    }
     if (serverMessage) {
       return new Error(serverMessage);
     }
@@ -115,6 +132,14 @@ function mapScoreResponse(raw: RawScoreResponse): ScoreResult {
     mistakes: raw.mistakes,
     processingMs: raw.processing_ms,
     mock: raw.mock,
+    warnings: raw.warnings ?? [],
+    details: {
+      audioDurationMs: raw.details?.audio_duration_ms ?? 0,
+      transcriptConfidence: raw.details?.transcript_confidence ?? 0,
+      timingsMs: raw.details?.timings_ms ?? {},
+      expectedIpa: raw.details?.expected_ipa ?? [],
+      spokenIpa: raw.details?.spoken_ipa ?? [],
+    },
   };
 }
 
@@ -141,6 +166,7 @@ export async function getHealth(options?: {
       version: response.data.version,
       modelsLoaded: response.data.models_loaded,
       wordsLoaded: response.data.words_loaded,
+      scoringMode: response.data.scoring_mode,
     };
   } catch (error) {
     throw toFriendlyApiError(error);
@@ -173,7 +199,7 @@ export async function scoreAttempt(
     formData.append("word_id", wordId);
 
     const response = await apiClient.post<RawScoreResponse>("/score", formData, {
-      timeout: options?.timeoutMs ?? 45000,
+      timeout: options?.timeoutMs ?? 30000,
       headers: {
         "Content-Type": "multipart/form-data",
       },

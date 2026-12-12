@@ -37,6 +37,16 @@ class Mistake(BaseModel):
     tip: str
 
 
+class ScoreDetails(BaseModel):
+    """Optional stage-level details exposed for debugging and the mobile Details panel."""
+
+    audio_duration_ms: int = 0
+    transcript_confidence: float = 0.0
+    timings_ms: dict[str, int] = Field(default_factory=dict)
+    expected_ipa: list[str] = Field(default_factory=list)
+    spoken_ipa: list[str] = Field(default_factory=list)
+
+
 class ScoreResponse(BaseModel):
     """Pronunciation scoring response returned by POST /score."""
 
@@ -49,6 +59,8 @@ class ScoreResponse(BaseModel):
     mistakes: list[Mistake]
     processing_ms: int = Field(ge=0)
     mock: bool
+    warnings: list[str] = Field(default_factory=list)
+    details: ScoreDetails = Field(default_factory=ScoreDetails)
 
 
 class ErrorDetail(BaseModel):
@@ -70,4 +82,7 @@ class HealthResponse(BaseModel):
     status: str
     version: str
     models_loaded: bool
+    scoring_mode: str = "mock"
+    whisper_model: str = ""
+    phoneme_model: str = ""
     words_loaded: int

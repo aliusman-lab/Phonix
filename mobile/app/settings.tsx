@@ -148,7 +148,11 @@ export default function SettingsScreen() {
             </Text>
             <Text className="font-poppins text-xs text-muted">
               Scoring engine:{" "}
-              {health.modelsLoaded ? "AI models ready" : "Mock mode (Phase 3)"}
+              {health.scoringMode === "mock"
+                ? "Emergency mock mode"
+                : health.modelsLoaded
+                  ? "AI models ready"
+                  : "Server is loading models, please wait"}
             </Text>
           </View>
         ) : null}

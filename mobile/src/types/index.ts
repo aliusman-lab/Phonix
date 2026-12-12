@@ -68,6 +68,14 @@ export type ScoreResult = {
   mistakes: Mistake[];
   processingMs: number;
   mock: boolean;
+  warnings: string[];
+  details: {
+    audioDurationMs: number;
+    transcriptConfidence: number;
+    timingsMs: Record<string, number>;
+    expectedIpa: string[];
+    spokenIpa: string[];
+  };
 };
 
 export type HealthStatus = {
@@ -75,6 +83,7 @@ export type HealthStatus = {
   version: string;
   modelsLoaded: boolean;
   wordsLoaded: number;
+  scoringMode: "real" | "mock";
 };
 
 export type SoundTip = {
