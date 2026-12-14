@@ -1,0 +1,113 @@
+[
+  {
+    "id": "first_word",
+    "title": "First Word",
+    "description": "Complete your first pronunciation attempt.",
+    "icon": "Sparkles"
+  },
+  {
+    "id": "ten_correct",
+    "title": "10 Correct",
+    "description": "Score Correct on 10 words.",
+    "icon": "CheckCircle2"
+  },
+  {
+    "id": "fifty_correct",
+    "title": "50 Correct",
+    "description": "Score Correct on 50 words.",
+    "icon": "Award"
+  },
+  {
+    "id": "streak_3",
+    "title": "3-Day Streak",
+    "description": "Practise 3 days in a row.",
+    "icon": "Flame"
+  },
+  {
+    "id": "streak_7",
+    "title": "7-Day Streak",
+    "description": "Practise 7 days in a row.",
+    "icon": "Flame"
+  },
+  {
+    "id": "streak_30",
+    "title": "30-Day Streak",
+    "description": "Practise 30 days in a row.",
+    "icon": "Crown"
+  },
+  {
+    "id": "goal_reached",
+    "title": "Daily Goal",
+    "description": "Reach your daily practice goal.",
+    "icon": "Target"
+  },
+  {
+    "id": "perfect_session",
+    "title": "Perfect Session",
+    "description": "Get 10 Correct words in one session.",
+    "icon": "Trophy"
+  },
+  {
+    "id": "sound_master_th",
+    "title": "TH Master",
+    "description": "20+ TH attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "th"
+  },
+  {
+    "id": "sound_master_r",
+    "title": "R Master",
+    "description": "20+ R attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "r"
+  },
+  {
+    "id": "sound_master_s",
+    "title": "S Master",
+    "description": "20+ S attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "s"
+  },
+  {
+    "id": "sound_master_sh",
+    "title": "SH Master",
+    "description": "20+ SH attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "sh"
+  },
+  {
+    "id": "sound_master_ch",
+    "title": "CH Master",
+    "description": "20+ CH attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "ch"
+  },
+  {
+    "id": "sound_master_v",
+    "title": "V Master",
+    "description": "20+ V attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "v"
+  },
+  {
+    "id": "sound_master_w",
+    "title": "W Master",
+    "description": "20+ W attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "w"
+  },
+  {
+    "id": "sound_master_k",
+    "title": "K Master",
+    "description": "20+ K attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "k"
+  },
+  {
+    "id": "sound_master_g",
+    "title": "G Master",
+    "description": "20+ G attempts with 80%+ accuracy.",
+    "icon": "Medal",
+    "soundId": "g"
+  }
+]

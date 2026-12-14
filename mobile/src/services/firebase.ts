@@ -6,7 +6,11 @@ import {
   initializeAuth,
   type Auth,
 } from "firebase/auth";
-import { getFirestore, type Firestore } from "firebase/firestore";
+import {
+  getFirestore,
+  initializeFirestore,
+  type Firestore,
+} from "firebase/firestore";
 import { Platform } from "react-native";
 
 const envValues = {
@@ -60,6 +64,18 @@ if (Platform.OS === "web") {
   }
 }
 
-const db: Firestore = getFirestore(app);
+let db: Firestore;
+
+if (Platform.OS === "web") {
+  db = getFirestore(app);
+} else {
+  try {
+    db = initializeFirestore(app, {
+      experimentalForceLongPolling: true,
+    });
+  } catch {
+    db = getFirestore(app);
+  }
+}
 
 export { app, auth, db };

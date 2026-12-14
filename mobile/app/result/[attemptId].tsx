@@ -8,7 +8,7 @@ import {
   Volume2,
 } from "lucide-react-native";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Alert, Pressable, Text, View } from "react-native";
 import { MistakeItem } from "@/components/practice/MistakeItem";
 import { ResultCard } from "@/components/practice/ResultCard";
 import { Badge } from "@/components/ui/Badge";
@@ -23,6 +23,8 @@ import {
   useSpeech,
 } from "@/services/audio";
 import { usePracticeStore } from "@/store/usePracticeStore";
+import { useSessionStore } from "@/store/useSessionStore";
+import { getLocalWordById } from "@/utils/words";
 import { pickNextWord } from "@/utils/practice";
 
 export default function ResultScreen() {
@@ -41,6 +43,9 @@ export default function ResultScreen() {
   );
   const resetPractice = usePracticeStore((state) => state.resetPractice);
   const moveToWord = usePracticeStore((state) => state.moveToWord);
+  const sessionId = useSessionStore((state) => state.sessionId);
+  const advanceQueue = useSessionStore((state) => state.advanceQueue);
+  const endSession = useSessionStore((state) => state.endSession);
 
   const { isSpeaking, speakWord } = useSpeech();
   const { isPlaying, play, stop: stopPlayback } = usePlayer();
@@ -104,15 +109,51 @@ export default function ResultScreen() {
   async function handleNextWord() {
     if (!currentWord) return;
     await cleanupRecording();
+    if (sessionId) {
+      const { hasNext, nextWordId } = advanceQueue();
+      if (!hasNext || !nextWordId) {
+        resetPractice();
+        router.replace("/session-summary");
+        return;
+      }
+      const nextWord = getLocalWordById(nextWordId);
+      if (!nextWord) {
+        Alert.alert("Word unavailable", "This session word is not in the local word list.");
+        return;
+      }
+      moveToWord(nextWord);
+      router.replace(`/practice/${nextWord.id}`);
+      return;
+    }
+
     const nextWord = pickNextWord(currentWord.id);
     moveToWord(nextWord);
     router.replace(`/practice/${nextWord.id}`);
   }
 
   async function handleDone() {
-    await cleanupRecording();
-    resetPractice();
-    router.replace("/(tabs)/home");
+    const session = useSessionStore.getState();
+    const leave = async () => {
+      await cleanupRecording();
+      resetPractice();
+      if (session.sessionId) {
+        endSession();
+      }
+      router.replace("/(tabs)/home");
+    };
+
+    if (session.sessionId) {
+      Alert.alert(
+        "Leave this session?",
+        "Your completed attempts are already saved. Leaving will end this session.",
+        [
+          { text: "Stay", style: "cancel" },
+          { text: "Leave", onPress: () => void leave() },
+        ],
+      );
+      return;
+    }
+    await leave();
   }
 
   function handlePlayMine() {
@@ -152,7 +193,7 @@ export default function ResultScreen() {
         </Card>
       ) : null}
 
-      {lastResult.warnings.length > 0 ? (
+      {lastResult.warnings && lastResult.warnings.length > 0 ? (
         <Card variant="outline" className="gap-2 p-4">
           {lastResult.warnings.map((warning) => {
             const messages: Record<string, string> = {
@@ -189,10 +230,10 @@ export default function ResultScreen() {
                 We heard: {lastResult.transcript || "Nothing clear"}
               </Text>
               <Text className="font-poppins text-sm text-ink">
-                Expected sounds: {lastResult.details.expectedIpa.join(" ") || "-"}
+                Expected sounds: {lastResult.details?.expectedIpa.join(" ") || "-"}
               </Text>
               <Text className="font-poppins text-sm text-ink">
-                Heard sounds: {lastResult.details.spokenIpa.join(" ") || "-"}
+                Heard sounds: {lastResult.details?.spokenIpa.join(" ") || "-"}
               </Text>
               <Text className="font-poppins text-sm text-ink">
                 Score: {lastResult.score}/100

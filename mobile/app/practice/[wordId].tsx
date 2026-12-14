@@ -1,7 +1,11 @@
-import { router, useLocalSearchParams } from "expo-router";
+import {
+  router,
+  useLocalSearchParams,
+  usePreventRemove,
+} from "expo-router";
 import { ArrowLeft, Play, Square, Volume2 } from "lucide-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, Text, View } from "react-native";
 import { LevelBars } from "@/components/practice/LevelBars";
 import { MicButton, type MicButtonVisualState } from "@/components/practice/MicButton";
 import { Badge } from "@/components/ui/Badge";
@@ -13,16 +17,20 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePlayer } from "@/hooks/usePlayer";
 import { MAX_RECORDING_MS, useRecorder } from "@/hooks/useRecorder";
 import { scoreAttempt } from "@/services/api";
-import { flushPendingAttempts, saveAttempt } from "@/services/attempts";
+import { flushPendingAttempts } from "@/services/attempts";
 import {
   deleteRecordingIfNotSaved,
   stopSpeaking,
   useSpeech,
 } from "@/services/audio";
+import { recordAttempt } from "@/services/progress";
 import {
   createLocalAttemptId,
   usePracticeStore,
 } from "@/store/usePracticeStore";
+import { useProgressStore } from "@/store/useProgressStore";
+import { useSessionStore } from "@/store/useSessionStore";
+import { pointsFor } from "@/utils/game";
 import { formatWordPhonemes } from "@/utils/phonemes";
 import { pickNextWord } from "@/utils/practice";
 import { getLocalWordById } from "@/utils/words";
@@ -45,7 +53,13 @@ export default function PracticeScreen() {
     [rawWordId],
   );
 
-  const { user } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
+  const progress = useProgressStore((state) => state.progress);
+  const sessionId = useSessionStore((state) => state.sessionId);
+  const wordQueue = useSessionStore((state) => state.wordQueue);
+  const sessionIndex = useSessionStore((state) => state.index);
+  const recordWordResult = useSessionStore((state) => state.recordWordResult);
+  const endSession = useSessionStore((state) => state.endSession);
   const { isSpeaking, speakWord } = useSpeech();
   const { isPlaying, play, stop: stopPlayback } = usePlayer();
   const recorder = useRecorder();
@@ -62,12 +76,38 @@ export default function PracticeScreen() {
     (state) => state.setAttemptSaveNotice,
   );
   const resetPractice = usePracticeStore((state) => state.resetPractice);
+  const [allowSessionExit, setAllowSessionExit] = useState(false);
 
   const [slowUploadNotice, setSlowUploadNotice] = useState(false);
 
   const navigatingToResultRef = useRef(false);
   const latestUriRef = useRef<string | null>(null);
   const latestStatusRef = useRef(status);
+
+  usePreventRemove(
+    Boolean(
+      sessionId &&
+        status !== "done" &&
+        status !== "uploading" &&
+        !allowSessionExit,
+    ),
+    ({ repeat }) => {
+      Alert.alert(
+        "Leave this session?",
+        "Your completed attempts are already saved. You can continue this session from Home.",
+        [
+          { text: "Stay", style: "cancel" },
+          {
+            text: "Leave",
+            onPress: () => {
+              setAllowSessionExit(true);
+              repeat();
+            },
+          },
+        ],
+      );
+    },
+  );
 
   useEffect(() => {
     latestUriRef.current = recordingUri;
@@ -178,18 +218,45 @@ export default function PracticeScreen() {
       const attemptId = createLocalAttemptId();
       completeScoring(attemptId, result);
 
-      if (user?.uid) {
-        void saveAttempt({
-          localId: attemptId,
+      if (user?.uid && profile) {
+        void recordAttempt({
+          attemptId,
           uid: user.uid,
           word,
           result,
-        }).then((outcome) => {
-          setAttemptSaveNotice(outcome.notice);
-        });
+          currentProgress: progress,
+          currentUser: profile,
+        })
+          .then((outcome) => {
+            setAttemptSaveNotice(outcome.notice);
+            if (sessionId) {
+              recordWordResult(
+                {
+                  wordId: word.id,
+                  word: word.word,
+                  targetSound: word.sound,
+                  score: result.score,
+                  label: result.label,
+                  pointsEarned: result.mock ? 0 : pointsFor(result.label),
+                },
+                outcome.newBadgeIds,
+              );
+            }
+            if (outcome.saved) {
+              void refreshProfile();
+            }
+          })
+          .catch((saveError: unknown) => {
+            setAttemptSaveNotice(
+              saveError instanceof Error
+                ? saveError.message
+                : "This attempt could not be saved.",
+            );
+          });
       }
 
       navigatingToResultRef.current = true;
+      setAllowSessionExit(true);
       router.replace(`/result/${attemptId}`);
     } catch (err) {
       setStatus("error");
@@ -206,6 +273,24 @@ export default function PracticeScreen() {
 
   function handleBack() {
     if (isUploading) return;
+    if (sessionId) {
+      Alert.alert(
+        "Leave session?",
+        "Your completed words are already saved.",
+        [
+          { text: "Stay", style: "cancel" },
+          {
+            text: "Leave",
+            style: "destructive",
+            onPress: () => {
+              endSession();
+              router.back();
+            },
+          },
+        ],
+      );
+      return;
+    }
     router.back();
   }
 
@@ -226,6 +311,9 @@ export default function PracticeScreen() {
         </Pressable>
 
         <View className="flex-row items-center gap-2">
+          {sessionId && wordQueue.length > 0 ? (
+            <Badge label={`${sessionIndex + 1}/${wordQueue.length}`} />
+          ) : null}
           <Badge label={word.sound.toUpperCase()} />
           <Badge label={word.level} variant="close" />
         </View>

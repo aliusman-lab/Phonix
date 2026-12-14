@@ -15,6 +15,7 @@ type PracticeState = {
   status: PracticeStatus;
   lastResult: ScoreResult | null;
   lastAttemptId: string | null;
+  lastPointsEarned: number;
   error: string | null;
   attemptSaveNotice: string | null;
   setWord: (word: Word | null) => void;
@@ -22,6 +23,7 @@ type PracticeState = {
   setRecordingUri: (uri: string | null) => void;
   setError: (error: string | null) => void;
   completeScoring: (attemptId: string, result: ScoreResult) => void;
+  setLastPointsEarned: (points: number) => void;
   setAttemptSaveNotice: (notice: string | null) => void;
   moveToWord: (word: Word) => void;
   resetPractice: () => void;
@@ -38,6 +40,7 @@ export const usePracticeStore = create<PracticeState>((set) => ({
   status: "idle",
   lastResult: null,
   lastAttemptId: null,
+  lastPointsEarned: 0,
   error: null,
   attemptSaveNotice: null,
 
@@ -54,6 +57,7 @@ export const usePracticeStore = create<PracticeState>((set) => ({
       error: null,
     }),
 
+  setLastPointsEarned: (lastPointsEarned) => set({ lastPointsEarned }),
   setAttemptSaveNotice: (attemptSaveNotice) => set({ attemptSaveNotice }),
 
   moveToWord: (word) =>
@@ -63,6 +67,7 @@ export const usePracticeStore = create<PracticeState>((set) => ({
       status: "idle",
       lastResult: null,
       lastAttemptId: null,
+      lastPointsEarned: 0,
       error: null,
       attemptSaveNotice: null,
     }),
@@ -73,6 +78,7 @@ export const usePracticeStore = create<PracticeState>((set) => ({
       status: "idle",
       lastResult: null,
       lastAttemptId: null,
+      lastPointsEarned: 0,
       error: null,
       attemptSaveNotice: null,
     }),

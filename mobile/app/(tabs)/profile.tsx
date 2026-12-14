@@ -100,8 +100,8 @@ export default function ProfileScreen() {
       ) : null}
 
       <View className="gap-3">
-        {/* TODO(phase-8): Wire role-based access and learner linking to the dashboard. */}
-        {/* TODO(phase-9): Add notification preferences and account actions in Settings. */}
+        {/* TODO(phase-7): Wire role-based access and learner linking to the dashboard. */}
+        {/* TODO(phase-7): Add notification preferences in Settings. */}
         <Button
           label="Settings"
           onPress={() => router.push("/settings")}

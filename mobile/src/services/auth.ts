@@ -11,11 +11,16 @@ import {
 import {
   doc,
   getDoc,
+  onSnapshot,
   serverTimestamp,
   setDoc,
   Timestamp,
 } from "firebase/firestore";
 import { auth, db } from "@/services/firebase";
+import {
+  loadCachedUserProfile,
+  saveCachedUserProfile,
+} from "@/services/storage";
 import type { UserProfile, UserRole } from "@/types";
 
 const ALLOWED_ROLES: readonly UserRole[] = ["learner", "parent", "therapist"];
@@ -73,7 +78,7 @@ function isUserRole(value: unknown): value is UserRole {
   );
 }
 
-function parseCreatedAt(value: unknown): string | null {
+function parseTimestampString(value: unknown): string | null {
   if (value instanceof Timestamp) {
     return value.toDate().toISOString();
   }
@@ -83,7 +88,21 @@ function parseCreatedAt(value: unknown): string | null {
   return null;
 }
 
-function parseProfileData(
+function parseBadgesMap(value: unknown): Record<string, string> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return {};
+  }
+  const result: Record<string, string> = {};
+  for (const [key, rawVal] of Object.entries(value as Record<string, unknown>)) {
+    const parsed = parseTimestampString(rawVal);
+    if (parsed) {
+      result[key] = parsed;
+    }
+  }
+  return result;
+}
+
+export function parseProfileData(
   uid: string,
   data: Record<string, unknown>,
 ): UserProfile | null {
@@ -95,6 +114,10 @@ function parseProfileData(
     return null;
   }
 
+  const streak = typeof data.streak === "number" ? data.streak : 0;
+  const bestStreak =
+    typeof data.bestStreak === "number" ? data.bestStreak : streak;
+
   return {
     uid: typeof data.uid === "string" ? data.uid : uid,
     name,
@@ -102,22 +125,82 @@ function parseProfileData(
     role,
     level: typeof data.level === "number" ? data.level : 1,
     points: typeof data.points === "number" ? data.points : 0,
-    streak: typeof data.streak === "number" ? data.streak : 0,
+    streak,
+    bestStreak,
     lastPracticeDate:
       typeof data.lastPracticeDate === "string" ? data.lastPracticeDate : null,
-    createdAt: parseCreatedAt(data.createdAt),
+    dailyGoal: typeof data.dailyGoal === "number" ? data.dailyGoal : 10,
+    badges: parseBadgesMap(data.badges),
+    createdAt: parseTimestampString(data.createdAt),
   };
 }
 
 export async function fetchUserProfile(
   uid: string,
 ): Promise<UserProfile | null> {
-  const snapshot = await getDoc(doc(db, "users", uid));
-  if (!snapshot.exists()) {
-    return null;
-  }
+  try {
+    const snapshot = await getDoc(doc(db, "users", uid));
+    if (!snapshot.exists()) {
+      return await loadCachedUserProfile(uid);
+    }
 
-  return parseProfileData(uid, snapshot.data() as Record<string, unknown>);
+    const parsed = parseProfileData(
+      uid,
+      snapshot.data() as Record<string, unknown>,
+    );
+    if (parsed) {
+      await saveCachedUserProfile(uid, parsed);
+    }
+    return parsed;
+  } catch (error) {
+    const cached = await loadCachedUserProfile(uid);
+    if (cached) {
+      return cached;
+    }
+    throw error;
+  }
+}
+
+export function subscribeUserProfile(
+  uid: string,
+  onProfile: (profile: UserProfile | null) => void,
+  onError?: (error: Error) => void,
+): () => void {
+  let active = true;
+
+  void loadCachedUserProfile(uid).then((cached) => {
+    if (active && cached) {
+      onProfile(cached);
+    }
+  });
+
+  const unsubscribe = onSnapshot(
+    doc(db, "users", uid),
+    (snapshot) => {
+      if (!active) return;
+      if (!snapshot.exists()) {
+        onProfile(null);
+        return;
+      }
+      const parsed = parseProfileData(
+        uid,
+        snapshot.data() as Record<string, unknown>,
+      );
+      if (parsed) {
+        void saveCachedUserProfile(uid, parsed);
+      }
+      onProfile(parsed);
+    },
+    (err) => {
+      if (!active) return;
+      onError?.(err);
+    },
+  );
+
+  return () => {
+    active = false;
+    unsubscribe();
+  };
 }
 
 async function writeProfileWithRetry(
@@ -135,7 +218,10 @@ async function writeProfileWithRetry(
     level: 1,
     points: 0,
     streak: 0,
+    bestStreak: 0,
     lastPracticeDate: null,
+    dailyGoal: 10,
+    badges: {},
     createdAt: serverTimestamp(),
   };
 
@@ -146,7 +232,7 @@ async function writeProfileWithRetry(
     await setDoc(userRef, payload);
   }
 
-  return {
+  const profile: UserProfile = {
     uid,
     name,
     email,
@@ -154,9 +240,14 @@ async function writeProfileWithRetry(
     level: 1,
     points: 0,
     streak: 0,
+    bestStreak: 0,
     lastPracticeDate: null,
+    dailyGoal: 10,
+    badges: {},
     createdAt: new Date().toISOString(),
   };
+  await saveCachedUserProfile(uid, profile);
+  return profile;
 }
 
 export async function signUp(

@@ -10,11 +10,13 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, AppState, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { colors } from "@/constants/colors";
 import { flushPendingAttempts } from "@/services/attempts";
+import { flushPendingProgressWrites } from "@/services/progress";
 import { useAuthStore } from "@/store/useAuthStore";
+import { useProgressStore } from "@/store/useProgressStore";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -27,6 +29,7 @@ export default function RootLayout() {
   });
 
   const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
   const initializing = useAuthStore((state) => state.initializing);
   const hasOnboarded = useAuthStore((state) => state.hasOnboarded);
   const startAuthListener = useAuthStore((state) => state.startAuthListener);
@@ -37,10 +40,28 @@ export default function RootLayout() {
   }, [startAuthListener]);
 
   useEffect(() => {
-    if (user?.uid) {
-      void flushPendingAttempts(user.uid);
+    if (!user?.uid) {
+      useProgressStore.getState().clear();
+      return;
     }
-  }, [user?.uid]);
+
+    const unsubProgress = useProgressStore.getState().startListener(user.uid);
+    void flushPendingAttempts(user.uid);
+    if (profile) {
+      void flushPendingProgressWrites(user.uid, profile);
+    }
+
+    const sub = AppState.addEventListener("change", (nextState) => {
+      if (nextState === "active" && user?.uid && profile) {
+        void flushPendingProgressWrites(user.uid, profile);
+      }
+    });
+
+    return () => {
+      unsubProgress();
+      sub.remove();
+    };
+  }, [profile, user?.uid]);
 
   const isReady =
     (fontsLoaded || Boolean(fontError)) &&
@@ -92,6 +113,7 @@ export default function RootLayout() {
           <Stack.Screen name="lesson/[soundId]" />
           <Stack.Screen name="practice/[wordId]" />
           <Stack.Screen name="result/[attemptId]" />
+          <Stack.Screen name="session-summary" />
           <Stack.Screen name="dashboard/index" />
           <Stack.Screen name="dashboard/sounds" />
           <Stack.Screen name="settings" />

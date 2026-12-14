@@ -1,28 +1,37 @@
 import { useEffect, useState } from "react";
-import { Switch, Text, View } from "react-native";
+import { Alert, Pressable, Switch, Text, View } from "react-native";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PlaceholderScreen } from "@/components/ui/PlaceholderScreen";
 import { colors } from "@/constants/colors";
 import { API_URL, DISCLAIMER } from "@/constants/config";
+import { useAuth } from "@/hooks/useAuth";
 import { getHealth } from "@/services/api";
+import { resetUserProgress, updateDailyGoal } from "@/services/progress";
 import {
   getSaveRecordingsPreference,
   setSaveRecordingsPreference,
 } from "@/services/storage";
+import { useProgressStore } from "@/store/useProgressStore";
 import type { HealthStatus } from "@/types";
 
 const HEALTH_CHECK_TIMEOUT_MS = 45000;
 const WAKING_UP_THRESHOLD_MS = 3000;
+const DAILY_GOAL_OPTIONS = [5, 10, 15, 20] as const;
 
 export default function SettingsScreen() {
+  const { user, profile, refreshProfile } = useAuth();
+  const clearProgressStore = useProgressStore((state) => state.clear);
+
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [checking, setChecking] = useState(true);
   const [wakingUp, setWakingUp] = useState(false);
   const [checkCount, setCheckCount] = useState(0);
   const [saveRecordings, setSaveRecordings] = useState(false);
+  const [dailyGoal, setDailyGoal] = useState<number>(profile?.dailyGoal ?? 10);
+  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,12 +95,99 @@ export default function SettingsScreen() {
     void setSaveRecordingsPreference(nextValue);
   }
 
+  async function handleSelectGoal(goal: number) {
+    setDailyGoal(goal);
+    if (user?.uid) {
+      await updateDailyGoal(user.uid, goal).catch(() => undefined);
+      await refreshProfile().catch(() => undefined);
+    }
+  }
+
+  function handleResetProgress() {
+    if (!user?.uid) return;
+    Alert.alert(
+      "Reset my progress?",
+      "This will clear your points, streak, badges, and sound progress counters. Your past attempt history stays in Firestore.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Continue",
+          style: "destructive",
+          onPress: () => {
+            Alert.alert(
+              "Are you completely sure?",
+              "Your level, streak, and badges will be reset to zero.",
+              [
+                { text: "Keep progress", style: "cancel" },
+                {
+                  text: "Reset now",
+                  style: "destructive",
+                  onPress: () => {
+                    void performReset();
+                  },
+                },
+              ],
+            );
+          },
+        },
+      ],
+    );
+  }
+
+  async function performReset() {
+    if (!user?.uid) return;
+    setResetting(true);
+    try {
+      await resetUserProgress(user.uid);
+      clearProgressStore();
+      await refreshProfile();
+      Alert.alert("Progress reset", "Your points, streak, and counters are now reset.");
+    } catch {
+      Alert.alert(
+        "Reset failed",
+        "Could not reset progress right now. Check your connection and try again.",
+      );
+    } finally {
+      setResetting(false);
+    }
+  }
+
   return (
     <PlaceholderScreen
       title="Settings"
-      description="Practice privacy, server status, and app details."
+      description="Daily goal, privacy, server status, and progress."
       showBack
     >
+      <Card variant="outline" className="gap-3">
+        <Text className="font-poppins-semibold text-base text-ink">
+          Daily goal (words per day)
+        </Text>
+        <View className="flex-row gap-2">
+          {DAILY_GOAL_OPTIONS.map((goal) => {
+            const selected = dailyGoal === goal;
+            return (
+              <Pressable
+                key={goal}
+                onPress={() => void handleSelectGoal(goal)}
+                className={`min-h-12 flex-1 items-center justify-center rounded-2xl border ${
+                  selected
+                    ? "border-phonix bg-phonix-mint"
+                    : "border-grey bg-white"
+                }`}
+              >
+                <Text
+                  className={`font-poppins-semibold text-sm ${
+                    selected ? "text-phonix-dark" : "text-ink"
+                  }`}
+                >
+                  {goal}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </Card>
+
       <Card variant="outline" className="gap-3">
         <View className="flex-row items-center justify-between gap-3">
           <View className="flex-1 gap-1">
@@ -148,11 +244,7 @@ export default function SettingsScreen() {
             </Text>
             <Text className="font-poppins text-xs text-muted">
               Scoring engine:{" "}
-              {health.scoringMode === "mock"
-                ? "Emergency mock mode"
-                : health.modelsLoaded
-                  ? "AI models ready"
-                  : "Server is loading models, please wait"}
+              {health.modelsLoaded ? "AI models ready" : "Mock mode"}
             </Text>
           </View>
         ) : null}
@@ -172,7 +264,24 @@ export default function SettingsScreen() {
         />
       </Card>
 
-      {/* TODO(phase-9): Add notification preferences and account actions in Settings. */}
+      <Card variant="outline" className="gap-3">
+        <Text className="font-poppins-semibold text-base text-error">
+          Reset my progress
+        </Text>
+        <Text className="font-poppins text-xs leading-5 text-muted">
+          Clears your points, streak, badges, and sound counters. Your past
+          attempt history stays saved.
+        </Text>
+        <Button
+          label="Reset my progress"
+          variant="secondary"
+          size="small"
+          onPress={handleResetProgress}
+          loading={resetting}
+        />
+      </Card>
+
+      {/* TODO(phase-9): Add notification preferences in Settings. */}
       <Card variant="outline">
         <Text className="font-poppins text-xs leading-5 text-muted">
           {DISCLAIMER}

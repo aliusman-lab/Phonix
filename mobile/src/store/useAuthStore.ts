@@ -8,14 +8,27 @@ import {
   signIn as signInService,
   signOutUser as signOutService,
   signUp as signUpService,
+  subscribeUserProfile,
 } from "@/services/auth";
 import { auth } from "@/services/firebase";
+import {
+  loadCachedUserProfile,
+  saveCachedUserProfile,
+} from "@/services/storage";
 import type { UserProfile, UserRole } from "@/types";
 
 const ONBOARDED_KEY = "phonix:hasOnboarded";
 
 let authUnsubscribe: (() => void) | null = null;
+let profileUnsubscribe: (() => void) | null = null;
 let listenerRefCount = 0;
+
+function stopProfileListener() {
+  if (profileUnsubscribe) {
+    profileUnsubscribe();
+    profileUnsubscribe = null;
+  }
+}
 
 type AuthState = {
   user: User | null;
@@ -35,6 +48,7 @@ type AuthState = {
   logout: () => Promise<void>;
   sendResetEmail: (email: string) => Promise<void>;
   refreshProfile: () => Promise<void>;
+  setProfileLocal: (profile: UserProfile) => void;
   completeOnboarding: () => Promise<void>;
   clearError: () => void;
 };
@@ -69,6 +83,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           return;
         }
 
+        stopProfileListener();
+
         if (!firebaseUser) {
           set({
             user: null,
@@ -79,35 +95,50 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           return;
         }
 
-        try {
-          const profile = await fetchUserProfile(firebaseUser.uid);
-          if (get().isSigningUp) {
-            return;
-          }
+        const cachedProfile = await loadCachedUserProfile(firebaseUser.uid);
+        if (cachedProfile && !get().isSigningUp) {
           set({
             user: firebaseUser,
-            profile,
+            profile: cachedProfile,
             initializing: false,
-            error: profile
-              ? null
-              : "Your profile could not be found. Please try again.",
-          });
-        } catch (err) {
-          set({
-            user: firebaseUser,
-            profile: null,
-            initializing: false,
-            error: mapAuthError(err),
+            error: null,
           });
         }
+
+        profileUnsubscribe = subscribeUserProfile(
+          firebaseUser.uid,
+          (liveProfile) => {
+            if (get().isSigningUp) return;
+            set({
+              user: firebaseUser,
+              profile: liveProfile ?? get().profile,
+              initializing: false,
+              error:
+                liveProfile || get().profile
+                  ? null
+                  : "Your profile could not be found. Please try again.",
+            });
+          },
+          (err) => {
+            if (get().isSigningUp) return;
+            set({
+              user: firebaseUser,
+              initializing: false,
+              error: get().profile ? null : mapAuthError(err),
+            });
+          },
+        );
       });
     }
 
     return () => {
       listenerRefCount = Math.max(0, listenerRefCount - 1);
-      if (listenerRefCount === 0 && authUnsubscribe) {
-        authUnsubscribe();
-        authUnsubscribe = null;
+      if (listenerRefCount === 0) {
+        stopProfileListener();
+        if (authUnsubscribe) {
+          authUnsubscribe();
+          authUnsubscribe = null;
+        }
       }
     };
   },
@@ -127,6 +158,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         initializing: false,
         isSigningUp: false,
         error: null,
+      });
+      stopProfileListener();
+      profileUnsubscribe = subscribeUserProfile(user.uid, (liveProfile) => {
+        if (liveProfile) {
+          set({ profile: liveProfile });
+        }
       });
     } catch (err) {
       const message = mapAuthError(err);
@@ -156,6 +193,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   logout: async () => {
     set({ error: null });
     try {
+      stopProfileListener();
       await signOutService();
       set({ user: null, profile: null, error: null });
     } catch (err) {
@@ -194,6 +232,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
+  setProfileLocal: (profile) => {
+    set({ profile });
+    void saveCachedUserProfile(profile.uid, profile);
+  },
+
   completeOnboarding: async () => {
     try {
       await AsyncStorage.setItem(ONBOARDED_KEY, "true");
@@ -218,6 +261,7 @@ export function useAuth() {
   const logout = useAuthStore((state) => state.logout);
   const sendResetEmail = useAuthStore((state) => state.sendResetEmail);
   const refreshProfile = useAuthStore((state) => state.refreshProfile);
+  const setProfileLocal = useAuthStore((state) => state.setProfileLocal);
   const completeOnboarding = useAuthStore((state) => state.completeOnboarding);
   const clearError = useAuthStore((state) => state.clearError);
 
@@ -233,6 +277,7 @@ export function useAuth() {
     logout,
     sendResetEmail,
     refreshProfile,
+    setProfileLocal,
     completeOnboarding,
     clearError,
   };

@@ -5,6 +5,7 @@ import {
   savePendingAttempts,
   type QueuedAttempt,
 } from "@/services/storage";
+import { getLocalDateString } from "@/utils/game";
 import type { ScoreResult, Word } from "@/types";
 
 export type SaveAttemptInput = {
@@ -49,6 +50,7 @@ export async function saveAttempt({
     const existing = await loadPendingAttempts();
     const nextItem: QueuedAttempt = {
       localId,
+      attemptId: localId,
       uid,
       wordId: word.id,
       word: word.word,
@@ -57,6 +59,7 @@ export async function saveAttempt({
       label: result.label,
       mistakenPhonemes,
       mock: result.mock,
+      localDate: getLocalDateString(),
       queuedAt: new Date().toISOString(),
     };
     const deduped = existing.filter((item) => item.localId !== localId);

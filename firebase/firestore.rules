@@ -25,16 +25,28 @@ service cloud.firestore {
       return role in ["learner", "parent", "therapist"];
     }
 
+    // Checks the stable public profile fields and numeric game counters.
+    function hasValidGameFields(data) {
+      return data.points is number
+        && data.streak is number
+        && data.bestStreak is number
+        && data.level is number;
+    }
+
     // User profile documents: readable by the owner or an approved linked
     // parent/therapist; writable only by the owner with a valid role and matching uid.
     match /users/{uid} {
       allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
       allow create: if isOwner(uid)
         && request.resource.data.uid == uid
-        && isValidRole(request.resource.data.role);
+        && isValidRole(request.resource.data.role)
+        && hasValidGameFields(request.resource.data);
       allow update: if isOwner(uid)
-        && request.resource.data.uid == uid
-        && isValidRole(request.resource.data.role);
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.role == resource.data.role
+        && isValidRole(request.resource.data.role)
+        && hasValidGameFields(request.resource.data);
       allow delete: if isOwner(uid);
     }
 
@@ -53,7 +65,10 @@ service cloud.firestore {
     // parent/therapist; writable only by the owner.
     match /progress/{uid} {
       allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
-      allow write: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasAll(["totals", "sounds", "words", "daily", "updatedAt"])
+        && request.resource.data.keys().hasOnly(["totals", "sounds", "words", "daily", "updatedAt"]);
+      allow delete: if false;
     }
 
     // Parent/therapist-to-learner links, keyed as "{parentUid}_{learnerUid}".
