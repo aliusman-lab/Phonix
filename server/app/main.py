@@ -3,19 +3,20 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 import logging
+import socket
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.api.routes import health, score, words
 from app.config import get_settings
+from app.core.model_loader import load_models
 from app.errors import ApiError
 from app.models.schemas import ErrorDetail, ErrorResponse
+from app.services.audio import verify_ffmpeg
 from app.services.phonemes import load_phoneme_map
 from app.services.tips import load_tips
 from app.services.words import load_words
-from app.core.model_loader import load_models
-from app.services.audio import verify_ffmpeg
 
 settings = get_settings()
 
@@ -24,6 +25,28 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger("phonix.api")
+
+
+def _get_lan_urls(port: int = 8000) -> list[str]:
+    """Return phone-reachable LAN URLs for this machine."""
+    ips: set[str] = set()
+    try:
+        hostname = socket.gethostname()
+        for info in socket.getaddrinfo(hostname, None, socket.AF_INET):
+            ip = str(info[4][0])
+            if not ip.startswith("127.") and not ip.startswith("169.254."):
+                ips.add(ip)
+    except OSError:
+        pass
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("8.8.8.8", 80))
+            ip = str(s.getsockname()[0])
+            if not ip.startswith("127."):
+                ips.add(ip)
+    except OSError:
+        pass
+    return [f"http://{ip}:{port}" for ip in sorted(ips)]
 
 
 @asynccontextmanager
@@ -49,6 +72,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             len(loaded_words),
             len(loaded_map),
         )
+        for url in _get_lan_urls():
+            logger.info("Phone URL: %s (Docs: %s/docs)", url, url)
     except Exception as exc:
         logger.error("Failed to load required startup data: %s", exc)
         raise RuntimeError(f"Phonix API failed to start: {exc}") from exc

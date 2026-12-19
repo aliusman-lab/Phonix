@@ -78,6 +78,7 @@ function pickWeightedIndex(weights: number[], randomFn: () => number): number {
 export type BuildSessionParams = {
   mode: "adaptive" | "lesson";
   soundId?: SoundId;
+  focusSound?: SoundId | null;
   progress: UserProgress | null;
   userLevel?: number;
   size?: number;
@@ -88,6 +89,7 @@ export type BuildSessionParams = {
 export function buildSession({
   mode,
   soundId,
+  focusSound,
   progress,
   userLevel = 1,
   size = 10,
@@ -120,6 +122,9 @@ export function buildSession({
         mode === "adaptive"
           ? getSoundWeight(word.sound, progress)
           : 1;
+      if (mode === "adaptive" && focusSound && word.sound === focusSound) {
+        weight *= 1.5;
+      }
       const wordStats = progress?.words[word.id];
       if (wordStats && wordStats.lastLabel !== "correct") {
         weight *= 1.8;

@@ -80,14 +80,16 @@ export default function ProfileScreen() {
           <Badge label={roleLabel} />
         </View>
 
-        <View className="flex-row items-center justify-between border-t border-soft/40 pt-3">
-          <AppText variant="caption" className="text-ink">
-            Current level
-          </AppText>
-          <AppText variant="sub" className="text-primary">
-            Level {level}
-          </AppText>
-        </View>
+        {profile?.role === "learner" ? (
+          <View className="flex-row items-center justify-between border-t border-soft/40 pt-3">
+            <AppText variant="caption" className="text-ink">
+              Current level
+            </AppText>
+            <AppText variant="sub" className="text-primary">
+              Level {level}
+            </AppText>
+          </View>
+        ) : null}
       </Card>
 
       {error && !profile ? (
@@ -103,17 +105,23 @@ export default function ProfileScreen() {
       ) : null}
 
       <View className="gap-3">
-        {/* TODO(phase-7): Wire role-based access and learner linking to the dashboard. */}
-        {/* TODO(phase-7): Add notification preferences in Settings. */}
         <Button
           label="Settings"
           onPress={() => router.push("/settings")}
           variant="secondary"
         />
-        <Button
-          label="Parent / therapist dashboard"
-          onPress={() => router.push("/dashboard")}
-        />
+        {profile?.role === "learner" ? (
+          <Button
+            label="Share with parent or therapist"
+            onPress={() => router.push("/share-code")}
+          />
+        ) : null}
+        {profile?.role === "parent" || profile?.role === "therapist" ? (
+          <Button
+            label="Open Learners"
+            onPress={() => router.push("/(tabs)/learners")}
+          />
+        ) : null}
         <Button
           label="Log out"
           variant="ghost"

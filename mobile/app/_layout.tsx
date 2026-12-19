@@ -94,6 +94,9 @@ export default function RootLayout() {
   }
 
   const isAuthenticated = Boolean(user);
+  const isSupervisor =
+    profile?.role === "parent" || profile?.role === "therapist";
+  const authedHome = isSupervisor ? "/(tabs)/learners" : "/(tabs)/home";
   const unauthenticatedRedirect = hasOnboarded
     ? "/(auth)/login"
     : "/(auth)/onboarding";
@@ -111,7 +114,7 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" />
 
-        <Stack.Protected guard={!isAuthenticated} redirectTo="/(tabs)/home">
+        <Stack.Protected guard={!isAuthenticated} redirectTo={authedHome}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
 
@@ -120,13 +123,30 @@ export default function RootLayout() {
           redirectTo={unauthenticatedRedirect}
         >
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="settings" />
+        </Stack.Protected>
+
+        <Stack.Protected
+          guard={isAuthenticated && !isSupervisor}
+          redirectTo="/(tabs)/learners"
+        >
           <Stack.Screen name="lesson/[soundId]" />
           <Stack.Screen name="practice/[wordId]" />
           <Stack.Screen name="result/[attemptId]" />
           <Stack.Screen name="session-summary" />
+          <Stack.Screen name="share-code" />
+        </Stack.Protected>
+
+        <Stack.Protected
+          guard={isAuthenticated && isSupervisor}
+          redirectTo="/(tabs)/home"
+        >
           <Stack.Screen name="dashboard/index" />
           <Stack.Screen name="dashboard/sounds" />
-          <Stack.Screen name="settings" />
+          <Stack.Screen
+            name="add-learner"
+            options={{ presentation: "modal" }}
+          />
         </Stack.Protected>
       </Stack>
     </GestureHandlerRootView>

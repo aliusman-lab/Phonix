@@ -158,16 +158,27 @@ export default function HomeScreen() {
         </Card>
       ) : null}
 
+      {!isSupervisorRole ? (
+        <Button
+          label="Share with parent or therapist"
+          variant="secondary"
+          onPress={() => router.push("/share-code")}
+        />
+      ) : null}
+
       {isSupervisorRole ? (
-        <Card variant="outline">
-          {/* TODO(phase-8): Route parent and therapist roles to dedicated dashboard views. */}
+        <Card variant="outline" className="gap-3">
           <AppText variant="sub" className="text-primary">
-            Family &amp; therapist dashboard coming soon
+            {profile?.role === "therapist"
+              ? "Therapist workspace"
+              : "Parent workspace"}
           </AppText>
-          <AppText className="mt-1 text-base leading-6 text-ink">
-            For now, every role starts here so you can try the learner practice
-            flow.
-          </AppText>
+          <Button
+            label="Open Learners"
+            variant="secondary"
+            size="small"
+            onPress={() => router.push("/(tabs)/learners")}
+          />
         </Card>
       ) : null}
     </Screen>

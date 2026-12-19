@@ -20,12 +20,18 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid)).data.status == "approved";
     }
 
+    // Returns true when the signed-in user is an approved linked therapist.
+    function isApprovedLinkedTherapist(learnerUid) {
+      return isApprovedLinkedParent(learnerUid)
+        && get(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid)).data.parentRole == "therapist";
+    }
+
     // Validates that a user's role is one of the three supported Phonix roles.
     function isValidRole(role) {
       return role in ["learner", "parent", "therapist"];
     }
 
-    // Checks the stable public profile fields and numeric game counters.
+    // Checks numeric game counters on user documents.
     function hasValidGameFields(data) {
       return data.points is number
         && data.streak is number
@@ -33,8 +39,8 @@ service cloud.firestore {
         && data.level is number;
     }
 
-    // User profile documents: readable by the owner or an approved linked
-    // parent/therapist; writable only by the owner with a valid role and matching uid.
+    // User profile documents: readable by owner or approved linked parent/therapist.
+    // role, uid, and email are immutable after creation.
     match /users/{uid} {
       allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
       allow create: if isOwner(uid)
@@ -45,13 +51,11 @@ service cloud.firestore {
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.email == resource.data.email
         && request.resource.data.role == resource.data.role
-        && isValidRole(request.resource.data.role)
         && hasValidGameFields(request.resource.data);
       allow delete: if isOwner(uid);
     }
 
-    // Pronunciation attempt records: learners can create attempts only under
-    // their own uid; readable by the learner or an approved linked parent/therapist.
+    // Attempts: created only by the learner; readable by owner or approved linked parent/therapist.
     match /attempts/{attemptId} {
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid;
@@ -61,8 +65,8 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Learner progress summaries: readable by the owner or an approved linked
-    // parent/therapist; writable only by the owner.
+    // Progress summaries: readable by owner or approved linked parent/therapist;
+    // writable only by the owner with expected top-level keys.
     match /progress/{uid} {
       allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
       allow create, update: if isOwner(uid)
@@ -71,27 +75,37 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Parent/therapist-to-learner links, keyed as "{parentUid}_{learnerUid}".
-    // Only the parent in the ID may create a link, either party may read or delete it,
-    // and only the learner may update (approve/reject) the link.
+    // Invite codes: single-document get allowed for signed-in users, NO list queries.
+    // Only the owning learner can create or delete their invite code.
+    match /inviteCodes/{code} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.learnerUid == request.auth.uid
+        && code.size() == 6;
+      allow delete: if isSignedIn()
+        && resource.data.learnerUid == request.auth.uid;
+      allow update: if false;
+    }
+
+    // Links keyed as "{parentUid}_{learnerUid}".
+    // Parent/therapist creates pending link; learner approves/rejects; either party can delete.
     match /links/{linkId} {
       allow create: if isSignedIn()
         && request.resource.data.parentUid == request.auth.uid
         && request.resource.data.learnerUid is string
         && request.resource.data.learnerUid != request.auth.uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.parentRole in ["parent", "therapist"]
         && linkId == request.resource.data.parentUid + "_" + request.resource.data.learnerUid;
 
       allow read: if isSignedIn()
-        && ((resource != null
-            && (resource.data.parentUid == request.auth.uid
-              || resource.data.learnerUid == request.auth.uid))
-          || linkId.matches("^" + request.auth.uid + "_[^_]+$")
-          || linkId.matches("^[^_]+_" + request.auth.uid + "$"));
+        && (resource.data.parentUid == request.auth.uid
+          || resource.data.learnerUid == request.auth.uid);
 
       allow update: if isSignedIn()
         && resource.data.learnerUid == request.auth.uid
-        && request.resource.data.parentUid == resource.data.parentUid
-        && request.resource.data.learnerUid == resource.data.learnerUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])
         && request.resource.data.status in ["approved", "rejected"];
 
       allow delete: if isSignedIn()
@@ -99,7 +113,24 @@ service cloud.firestore {
           || resource.data.learnerUid == request.auth.uid);
     }
 
-    // Deny access to all other collections and documents by default.
+    // Therapist-suggested focus sound: readable by learner and approved therapists;
+    // writable only by approved therapists.
+    match /focus/{learnerUid} {
+      allow read: if isOwner(learnerUid) || isApprovedLinkedTherapist(learnerUid);
+      allow create, update: if isApprovedLinkedTherapist(learnerUid)
+        && request.resource.data.soundId in ["th", "r", "s", "sh", "ch", "v", "w", "k", "g"];
+      allow delete: if isOwner(learnerUid) || isApprovedLinkedTherapist(learnerUid);
+    }
+
+    // Private therapist coach notes keyed as "{learnerUid}_{therapistUid}".
+    match /coachNotes/{noteId} {
+      allow read, create, update, delete: if isSignedIn()
+        && noteId.matches("^[^_]+_" + request.auth.uid + "$")
+        && (resource == null || resource.data.therapistUid == request.auth.uid)
+        && (request.resource == null || request.resource.data.therapistUid == request.auth.uid);
+    }
+
+    // Deny access to all other collections by default.
     match /{document=**} {
       allow read, write: if false;
     }
