@@ -9,7 +9,8 @@ import {
   Target,
   Trophy,
 } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { colors } from "@/constants/colors";
 import type { BadgeDefinition } from "@/types";
 
@@ -36,30 +37,31 @@ export function BadgeCard({ badge, earnedAt }: BadgeCardProps) {
   return (
     <View
       className={`flex-1 rounded-2xl border p-4 ${
-        earned ? "border-phonix bg-phonix-mint" : "border-grey bg-grey"
+        earned
+          ? "border-primary/40 bg-primary/[0.02]"
+          : "border-soft/40 bg-transparent"
       }`}
     >
       <View className="mb-2 flex-row items-center justify-between">
         <View
           className={`h-10 w-10 items-center justify-center rounded-xl ${
-            earned ? "bg-phonix" : "bg-white"
+            earned ? "bg-primary" : "bg-primary/10"
           }`}
         >
-          <Icon color={earned ? colors.white : colors.muted} size={20} />
+          <Icon color={earned ? colors.onPrimary : colors.ink} size={20} />
         </View>
-        {!earned ? <Lock color={colors.muted} size={16} /> : null}
+        {!earned ? <Lock color={colors.ink} size={16} /> : null}
       </View>
 
-      <Text
-        className={`font-poppins-semibold text-sm ${
-          earned ? "text-phonix-dark" : "text-ink"
-        }`}
+      <AppText
+        variant="sub"
+        className={earned ? "text-primary" : "text-ink"}
       >
         {badge.title}
-      </Text>
-      <Text className="mt-1 font-poppins text-xs leading-4 text-muted">
+      </AppText>
+      <AppText variant="caption" className="mt-1 text-ink">
         {badge.description}
-      </Text>
+      </AppText>
     </View>
   );
 }

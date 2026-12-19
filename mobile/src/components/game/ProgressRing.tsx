@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import Svg, { Circle } from "react-native-svg";
 import { colors } from "@/constants/colors";
 
@@ -28,7 +29,7 @@ export function ProgressRing({
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke={colors.grey}
+          stroke={colors.soft}
           strokeWidth={strokeWidth}
           fill="none"
         />
@@ -36,7 +37,7 @@ export function ProgressRing({
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke={colors.phonix.DEFAULT}
+          stroke={colors.primary}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
@@ -46,9 +47,9 @@ export function ProgressRing({
           origin={`${size / 2}, ${size / 2}`}
         />
       </Svg>
-      <Text className="absolute font-poppins-semibold text-xs text-ink">
+      <AppText variant="caption" className="absolute text-ink">
         {clamped}%
-      </Text>
+      </AppText>
     </View>
   );
 }

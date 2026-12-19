@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Alert, Pressable, Switch, Text, View } from "react-native";
+import { Alert, Pressable, Switch, View } from "react-native";
+import { Wifi, WifiOff } from "lucide-react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -159,9 +161,9 @@ export default function SettingsScreen() {
       showBack
     >
       <Card variant="outline" className="gap-3">
-        <Text className="font-poppins-semibold text-base text-ink">
+        <AppText variant="sub" className="text-ink">
           Daily goal (words per day)
-        </Text>
+        </AppText>
         <View className="flex-row gap-2">
           {DAILY_GOAL_OPTIONS.map((goal) => {
             const selected = dailyGoal === goal;
@@ -171,17 +173,18 @@ export default function SettingsScreen() {
                 onPress={() => void handleSelectGoal(goal)}
                 className={`min-h-12 flex-1 items-center justify-center rounded-2xl border ${
                   selected
-                    ? "border-phonix bg-phonix-mint"
-                    : "border-grey bg-white"
+                    ? "border-primary/40 bg-primary/[0.02]"
+                    : "border-soft/40 bg-bg"
                 }`}
               >
-                <Text
-                  className={`font-poppins-semibold text-sm ${
-                    selected ? "text-phonix-dark" : "text-ink"
+                <AppText
+                  variant="caption"
+                  className={`${
+                    selected ? "text-primary" : "text-ink"
                   }`}
                 >
                   {goal}
-                </Text>
+                </AppText>
               </Pressable>
             );
           })}
@@ -191,19 +194,19 @@ export default function SettingsScreen() {
       <Card variant="outline" className="gap-3">
         <View className="flex-row items-center justify-between gap-3">
           <View className="flex-1 gap-1">
-            <Text className="font-poppins-semibold text-base text-ink">
+            <AppText variant="sub" className="text-ink">
               Save my recordings
-            </Text>
-            <Text className="font-poppins text-xs leading-5 text-muted">
+            </AppText>
+            <AppText className="text-base leading-6 text-ink">
               Keep audio clips on this device after practice. Recordings are
               never uploaded anywhere except for scoring.
-            </Text>
+            </AppText>
           </View>
           <Switch
             value={saveRecordings}
             onValueChange={handleToggleSaveRecordings}
-            trackColor={{ false: colors.grey, true: colors.phonix.mint }}
-            thumbColor={saveRecordings ? colors.phonix.DEFAULT : colors.muted}
+            trackColor={{ false: colors.soft, true: colors.primary }}
+            thumbColor={saveRecordings ? colors.onPrimary : colors.ink}
             accessibilityLabel="Save my recordings"
           />
         </View>
@@ -211,48 +214,53 @@ export default function SettingsScreen() {
 
       <Card variant="outline" className="gap-4">
         <View className="flex-row items-center justify-between gap-3">
-          <Text className="font-poppins-semibold text-base text-ink">
+          <AppText variant="sub" className="text-ink">
             Server status
-          </Text>
+          </AppText>
           {checking ? (
             <Badge label="Checking..." />
           ) : health ? (
-            <Badge label="Online" variant="correct" />
+            <Badge
+              label="Online"
+              icon={<Wifi color={colors.primary} size={18} />}
+            />
           ) : (
-            <Badge label="Offline" variant="error" />
+            <Badge
+              label="Offline"
+              icon={<WifiOff color={colors.primary} size={18} />}
+            />
           )}
         </View>
 
         <View className="gap-1">
-          <Text className="font-poppins-medium text-xs uppercase text-muted">
-            API URL
-          </Text>
-          <Text className="font-poppins text-sm text-ink">{API_URL}</Text>
+          <AppText className="text-base text-ink">
+            API endpoint: {API_URL}
+          </AppText>
         </View>
 
         {checking && wakingUp ? (
-          <Text className="font-poppins text-sm leading-5 text-phonix-dark">
+          <AppText className="text-base leading-6 text-primary">
             Server is waking up. Free hosting can take up to 30–45 seconds on
             the first request...
-          </Text>
+          </AppText>
         ) : null}
 
         {!checking && health ? (
-          <View className="gap-1 border-t border-grey pt-3">
-            <Text className="font-poppins text-sm text-ink">
-              Version {health.version} · {health.wordsLoaded} words loaded
-            </Text>
-            <Text className="font-poppins text-xs text-muted">
+          <View className="gap-1 border-t border-soft/40 pt-3">
+            <AppText className="text-base text-ink">
+              Version {health.version} | {health.wordsLoaded} words loaded
+            </AppText>
+            <AppText variant="caption" className="text-ink">
               Scoring engine:{" "}
               {health.modelsLoaded ? "AI models ready" : "Mock mode"}
-            </Text>
+            </AppText>
           </View>
         ) : null}
 
         {!checking && errorMessage ? (
-          <Text className="font-poppins text-sm leading-5 text-error">
+          <AppText className="text-base leading-6 text-ink">
             {errorMessage}
-          </Text>
+          </AppText>
         ) : null}
 
         <Button
@@ -265,13 +273,13 @@ export default function SettingsScreen() {
       </Card>
 
       <Card variant="outline" className="gap-3">
-        <Text className="font-poppins-semibold text-base text-error">
+        <AppText variant="sub" className="text-ink">
           Reset my progress
-        </Text>
-        <Text className="font-poppins text-xs leading-5 text-muted">
+        </AppText>
+        <AppText className="text-base leading-6 text-ink">
           Clears your points, streak, badges, and sound counters. Your past
           attempt history stays saved.
-        </Text>
+        </AppText>
         <Button
           label="Reset my progress"
           variant="secondary"
@@ -283,9 +291,9 @@ export default function SettingsScreen() {
 
       {/* TODO(phase-9): Add notification preferences in Settings. */}
       <Card variant="outline">
-        <Text className="font-poppins text-xs leading-5 text-muted">
+        <AppText className="text-base leading-6 text-ink">
           {DISCLAIMER}
-        </Text>
+        </AppText>
       </Card>
     </PlaceholderScreen>
   );

@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Mic, WifiOff } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { StreakBadge } from "@/components/game/StreakBadge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -70,69 +71,69 @@ export default function HomeScreen() {
     <Screen>
       <View className="flex-row items-center justify-between gap-2">
         <View className="flex-1">
-          <Text className="font-poppins-bold text-3xl text-ink">
+          <AppText variant="title" className="text-ink">
             Hi, {firstName}
-          </Text>
-          <Text className="font-poppins text-sm text-muted">
+          </AppText>
+          <AppText variant="body" className="text-ink">
             Ready for your daily practice?
-          </Text>
+          </AppText>
         </View>
         <StreakBadge streak={profile?.streak ?? 0} />
       </View>
 
       {offline ? (
-        <View className="flex-row items-center gap-2 self-start rounded-xl bg-grey px-3 py-1.5">
-          <WifiOff color={colors.muted} size={14} />
-          <Text className="font-poppins text-xs text-muted">
+        <View className="flex-row items-center gap-2 self-start rounded-xl bg-primary/10 px-3 py-1.5">
+          <WifiOff color={colors.ink} size={14} />
+          <AppText variant="caption" className="text-ink">
             Offline — showing cached progress
-          </Text>
+          </AppText>
         </View>
       ) : null}
 
       <Card variant="outline" className="gap-3">
         <View className="flex-row items-center justify-between">
-          <Text className="font-poppins-semibold text-sm text-ink">
+          <AppText variant="sub" className="text-ink">
             Daily goal
-          </Text>
-          <Text className="font-poppins-semibold text-sm text-phonix-dark">
+          </AppText>
+          <AppText variant="sub" className="text-primary">
             {goalInfo.attempts} of {goalInfo.goal} words
-          </Text>
+          </AppText>
         </View>
-        <View className="h-3 w-full overflow-hidden rounded-full bg-grey">
+        <View className="h-3 w-full overflow-hidden rounded-full bg-primary/10">
           <View
             style={{ width: `${Math.round(goalInfo.ratio * 100)}%` }}
-            className="h-full rounded-full bg-phonix"
+            className="h-full rounded-full bg-primary"
           />
         </View>
 
         <View className="flex-row items-center justify-between pt-2">
-          <Text className="font-poppins-semibold text-sm text-ink">
+          <AppText variant="sub" className="text-ink">
             Level {lvlInfo.level}
-          </Text>
-          <Text className="font-poppins text-xs text-muted">
+          </AppText>
+          <AppText variant="caption" className="text-ink">
             {profile?.points ?? 0} / {lvlInfo.nextLevelPoints} pts
-          </Text>
+          </AppText>
         </View>
-        <View className="h-2.5 w-full overflow-hidden rounded-full bg-grey">
+        <View className="h-2.5 w-full overflow-hidden rounded-full bg-primary/10">
           <View
             style={{ width: `${Math.round(lvlInfo.progress * 100)}%` }}
-            className="h-full rounded-full bg-phonix-dark"
+            className="h-full rounded-full bg-primary"
           />
         </View>
       </Card>
 
-      <Card variant="outline" className="gap-4 border-phonix bg-white">
+      <Card variant="outline" className="gap-4 border-primary/40 bg-bg">
         <View className="flex-row items-center gap-3">
-          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-phonix-mint">
-            <Mic color={colors.phonix.dark} size={24} />
+          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
+            <Mic color={colors.primary} size={24} />
           </View>
           <View className="flex-1 gap-0.5">
-            <Text className="font-poppins-bold text-lg text-ink">
+            <AppText variant="sub" className="text-ink">
               Adaptive practice
-            </Text>
-            <Text className="font-poppins text-sm text-muted">
+            </AppText>
+            <AppText className="text-base text-ink">
               10 words tailored to your strongest and weakest sounds.
-            </Text>
+            </AppText>
           </View>
         </View>
 
@@ -141,13 +142,13 @@ export default function HomeScreen() {
 
       {weakestSound ? (
         <Card variant="mint" className="gap-3">
-          <Text className="font-poppins-semibold text-sm text-phonix-dark">
+          <AppText variant="sub" className="text-primary">
             Your weakest sound: {weakestSound.toUpperCase()}
-          </Text>
-          <Text className="font-poppins text-sm text-ink">
+          </AppText>
+          <AppText className="text-base text-ink">
             Current accuracy: {Math.round(lowestAcc * 100)}%. Practise a focused
             lesson to boost it.
-          </Text>
+          </AppText>
           <Button
             label={`Open ${weakestSound.toUpperCase()} lesson`}
             variant="secondary"
@@ -160,13 +161,13 @@ export default function HomeScreen() {
       {isSupervisorRole ? (
         <Card variant="outline">
           {/* TODO(phase-8): Route parent and therapist roles to dedicated dashboard views. */}
-          <Text className="font-poppins-semibold text-sm text-phonix-dark">
+          <AppText variant="sub" className="text-primary">
             Family &amp; therapist dashboard coming soon
-          </Text>
-          <Text className="mt-1 font-poppins text-sm leading-5 text-ink">
+          </AppText>
+          <AppText className="mt-1 text-base leading-6 text-ink">
             For now, every role starts here so you can try the learner practice
             flow.
-          </Text>
+          </AppText>
         </Card>
       ) : null}
     </Screen>

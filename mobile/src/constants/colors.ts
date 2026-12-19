@@ -1,14 +1,10 @@
 export const colors = {
-  phonix: {
-    DEFAULT: "#14B8A6",
-    dark: "#0F766E",
-    mint: "#CCFBF1",
-  },
-  ink: "#111111",
-  grey: "#F3F4F6",
-  muted: "#6B7280",
-  white: "#FFFFFF",
-  correct: "#22C55E",
-  close: "#F59E0B",
-  error: "#EF4444",
+  bg: "#DDF5E8",
+  primary: "#0052CC",
+  ink: "#000000",
+  soft: "#C8E7D8",
+  onPrimary: "#FFFFFF",
+  correct: "#15803D",
+  close: "#B45309",
+  error: "#B91C1C",
 } as const;

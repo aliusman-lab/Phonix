@@ -1,6 +1,7 @@
 import { WifiOff } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AccuracyChart } from "@/components/charts/AccuracyChart";
 import { SoundBars } from "@/components/charts/SoundBars";
@@ -83,7 +84,7 @@ export default function ProgressScreen() {
     .slice(0, 3);
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-bg">
       <ScrollView
         className="flex-1"
         contentContainerClassName="flex-grow gap-5 px-6 py-6"
@@ -91,68 +92,69 @@ export default function ProgressScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => void handleRefresh()}
-            tintColor={colors.phonix.DEFAULT}
+            tintColor={colors.primary}
           />
         }
       >
         <View className="gap-1">
-          <Text className="font-poppins-bold text-3xl text-ink">Progress</Text>
-          <Text className="font-poppins text-base text-muted">
+          <AppText variant="title" className="text-ink">Progress</AppText>
+          <AppText className="text-base text-ink">
             Your pronunciation trends and recent attempts.
-          </Text>
+          </AppText>
         </View>
 
         {offline ? (
-          <View className="flex-row items-center gap-2 self-start rounded-xl bg-grey px-3 py-1.5">
-            <WifiOff color={colors.muted} size={14} />
-            <Text className="font-poppins text-xs text-muted">
+          <View className="flex-row items-center gap-2 self-start rounded-xl bg-primary/10 px-3 py-1.5">
+            <WifiOff color={colors.ink} size={14} />
+            <AppText variant="caption" className="text-ink">
               Offline — showing cached data
-            </Text>
+            </AppText>
           </View>
         ) : null}
 
         <View className="flex-row gap-3">
           <Card variant="outline" className="flex-1 items-center p-3">
-            <Text className="font-poppins-bold text-xl text-ink">
+            <AppText className=" text-xl text-ink">
               {totalAttempts}
-            </Text>
-            <Text className="font-poppins text-xs text-muted">Practised</Text>
+            </AppText>
+            <AppText variant="caption" className="text-ink">Practised</AppText>
           </Card>
           <Card variant="outline" className="flex-1 items-center p-3">
-            <Text className="font-poppins-bold text-xl text-phonix-dark">
+            <AppText className=" text-xl text-primary">
               {overallAccuracy}%
-            </Text>
-            <Text className="font-poppins text-xs text-muted">Accuracy</Text>
+            </AppText>
+            <AppText variant="caption" className="text-ink">Accuracy</AppText>
           </Card>
           <Card variant="outline" className="flex-1 items-center p-3">
-            <Text className="font-poppins-bold text-xl text-ink">
+            <AppText className=" text-xl text-ink">
               {profile?.bestStreak ?? 0}d
-            </Text>
-            <Text className="font-poppins text-xs text-muted">Best streak</Text>
+            </AppText>
+            <AppText variant="caption" className="text-ink">Best streak</AppText>
           </Card>
         </View>
 
         <View className="gap-2">
           <View className="flex-row items-center justify-between">
-            <Text className="font-poppins-semibold text-base text-ink">
+            <AppText variant="sub" className="text-ink">
               Daily accuracy
-            </Text>
+            </AppText>
             <View className="flex-row gap-2">
               {([7, 30] as const).map((d) => (
                 <Pressable
                   key={d}
                   onPress={() => setDays(d)}
-                  className={`rounded-xl px-3 py-1 ${
-                    days === d ? "bg-phonix" : "bg-grey"
+                  className={`min-h-12 min-w-12 items-center justify-center rounded-xl px-3 py-1 ${
+                    days === d ? "bg-primary" : "bg-primary/10"
                   }`}
                 >
-                  <Text
-                    className={`font-poppins-semibold text-xs ${
-                      days === d ? "text-white" : "text-ink"
+                  <AppText
+                    variant="caption"
+                    className={`${
+                      days === d ? "text-onPrimary" : "text-ink"
                     }`}
                   >
                     {d}d
-                  </Text>
+                  </AppText>
                 </Pressable>
               ))}
             </View>
@@ -161,52 +163,55 @@ export default function ProgressScreen() {
         </View>
 
         <View className="gap-2">
-          <Text className="font-poppins-semibold text-base text-ink">
+          <AppText variant="sub" className="text-ink">
             Accuracy by sound
-          </Text>
+          </AppText>
           <SoundBars sounds={progress.sounds} />
         </View>
 
         {rankedSounds.length > 0 ? (
           <View className="flex-row gap-3">
             <Card variant="mint" className="flex-1 gap-2 p-4">
-              <Text className="font-poppins-semibold text-xs uppercase text-phonix-dark">
+              <AppText variant="sub" className="text-primary">
                 Strongest
-              </Text>
+              </AppText>
               {strongest.map((s) => (
-                <Text
+                <AppText
                   key={s.sound}
-                  className="font-poppins-medium text-sm text-ink"
+                  className="text-base text-ink"
                 >
-                  {s.sound.toUpperCase()} · {s.accuracy}%
-                </Text>
+                  {s.sound.toUpperCase()} / {s.accuracy}%
+                </AppText>
               ))}
             </Card>
             <Card variant="outline" className="flex-1 gap-2 p-4">
-              <Text className="font-poppins-semibold text-xs uppercase text-muted">
+              <AppText variant="sub" className="text-ink">
                 Needs work
-              </Text>
+              </AppText>
               {needsWork.map((s) => (
-                <Text
+                <AppText
                   key={s.sound}
-                  className="font-poppins-medium text-sm text-ink"
+                  className="text-base text-ink"
                 >
-                  {s.sound.toUpperCase()} · {s.accuracy}%
-                </Text>
+                  {s.sound.toUpperCase()} / {s.accuracy}%
+                </AppText>
               ))}
             </Card>
           </View>
         ) : null}
 
         <View className="gap-2">
-          <Text className="font-poppins-semibold text-base text-ink">
+          <AppText variant="sub" className="text-ink">
             Recent attempts
-          </Text>
+          </AppText>
           {recentAttempts.length === 0 ? (
-            <Card variant="outline" className="items-center py-6">
-              <Text className="font-poppins text-sm text-muted">
+            <Card variant="outline" className="items-center gap-2 py-6">
+              <AppText variant="display" className="text-center text-ink">
+                Ready when you are
+              </AppText>
+              <AppText className="text-center text-base text-ink">
                 No recent attempts yet.
-              </Text>
+              </AppText>
             </Card>
           ) : (
             recentAttempts.map((item) => (
@@ -216,13 +221,13 @@ export default function ProgressScreen() {
                 className="flex-row items-center justify-between py-3"
               >
                 <View>
-                  <Text className="font-poppins-semibold text-sm text-ink">
+                  <AppText variant="sub" className="text-ink">
                     {item.word ?? item.wordId}
-                  </Text>
-                  <Text className="font-poppins text-xs text-muted">
-                    {item.targetSound?.toUpperCase() ?? ""} ·{" "}
+                  </AppText>
+                  <AppText variant="caption" className="text-ink">
+                    {item.targetSound?.toUpperCase() ?? ""} /{" "}
                     {item.result.score}%
-                  </Text>
+                  </AppText>
                 </View>
                 <Badge
                   label={

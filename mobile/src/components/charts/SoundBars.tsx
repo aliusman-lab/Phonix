@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Card } from "@/components/ui/Card";
 import type { SoundId, SoundProgress } from "@/types";
 import { ALL_SOUNDS } from "@/utils/adaptive";
@@ -19,9 +20,9 @@ export function SoundBars({ sounds }: SoundBarsProps) {
   if (entries.length === 0) {
     return (
       <Card variant="outline" className="items-center py-8">
-        <Text className="font-poppins-medium text-sm text-muted">
+        <AppText className=" text-sm text-ink">
           Practise a few words to see your sound-by-sound accuracy.
-        </Text>
+        </AppText>
       </Card>
     );
   }
@@ -29,27 +30,20 @@ export function SoundBars({ sounds }: SoundBarsProps) {
   return (
     <Card variant="outline" className="gap-3">
       {entries.map((item) => {
-        const barColor =
-          item.accuracy >= 80
-            ? "bg-correct"
-            : item.accuracy >= 55
-              ? "bg-close"
-              : "bg-error";
-
         return (
           <View key={item.sound} className="gap-1">
             <View className="flex-row items-center justify-between">
-              <Text className="font-poppins-semibold text-xs uppercase text-ink">
+              <AppText variant="caption" className="text-ink">
                 {item.sound} ({item.attempts} tries)
-              </Text>
-              <Text className="font-poppins-semibold text-xs text-ink">
+              </AppText>
+              <AppText variant="caption" className="text-ink">
                 {item.accuracy}%
-              </Text>
+              </AppText>
             </View>
-            <View className="h-3 w-full overflow-hidden rounded-full bg-grey">
+            <View className="h-3 w-full overflow-hidden rounded-full bg-primary/10">
               <View
                 style={{ width: `${Math.max(4, item.accuracy)}%` }}
-                className={`h-full rounded-full ${barColor}`}
+                className="h-full rounded-full bg-primary"
               />
             </View>
           </View>

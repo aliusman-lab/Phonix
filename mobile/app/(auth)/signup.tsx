@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { RoleSelector } from "@/components/auth/RoleSelector";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -79,12 +80,12 @@ export default function SignupScreen() {
   return (
     <Screen>
       <View className="gap-2">
-        <Text className="font-poppins-bold text-3xl text-ink">
+        <AppText variant="title" className="text-ink">
           Create your account
-        </Text>
-        <Text className="font-poppins text-base leading-6 text-muted">
+        </AppText>
+        <AppText className=" text-base leading-6 text-ink">
           Set up your profile to start practising with Phonix.
-        </Text>
+        </AppText>
       </View>
 
       <View className="gap-4">
@@ -167,8 +168,8 @@ export default function SignupScreen() {
       </View>
 
       {formError ? (
-        <Card variant="outline" className="border-error bg-red-50 p-4">
-          <Text className="font-poppins text-sm text-error">{formError}</Text>
+        <Card variant="outline" className="border-soft/40 p-4">
+          <AppText className="text-base text-ink">{formError}</AppText>
         </Card>
       ) : null}
 

@@ -1,5 +1,6 @@
 import { GraduationCap, HeartHandshake, Stethoscope } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { colors } from "@/constants/colors";
 import type { UserRole } from "@/types";
 
@@ -40,7 +41,9 @@ type RoleSelectorProps = {
 export function RoleSelector({ value, onChange, error }: RoleSelectorProps) {
   return (
     <View className="gap-2">
-      <Text className="font-poppins-medium text-sm text-ink">I am a...</Text>
+      <AppText variant="sub" className="text-ink">
+        I am a...
+      </AppText>
       <View className="gap-2.5">
         {ROLE_OPTIONS.map((option) => {
           const isSelected = value === option.value;
@@ -54,40 +57,41 @@ export function RoleSelector({ value, onChange, error }: RoleSelectorProps) {
               onPress={() => onChange(option.value)}
               className={`min-h-14 flex-row items-center gap-3.5 rounded-2xl border-2 px-4 py-3 ${
                 isSelected
-                  ? "border-phonix bg-phonix-mint"
+                  ? "border-primary bg-primary/[0.02]"
                   : error
-                    ? "border-error bg-white"
-                    : "border-grey bg-white active:bg-grey"
+                    ? "border-primary bg-bg"
+                    : "border-soft/40 bg-transparent active:bg-primary/10"
               }`}
             >
               <View
                 className={`h-10 w-10 items-center justify-center rounded-xl ${
-                  isSelected ? "bg-phonix" : "bg-grey"
+                  isSelected ? "bg-primary" : "bg-primary/10"
                 }`}
               >
                 <Icon
-                  color={isSelected ? colors.white : colors.ink}
+                  color={isSelected ? colors.onPrimary : colors.ink}
                   size={20}
                 />
               </View>
               <View className="flex-1 gap-0.5">
-                <Text
-                  className={`font-poppins-semibold text-base ${
-                    isSelected ? "text-phonix-dark" : "text-ink"
+                <AppText
+                  variant="sub"
+                  className={`${
+                    isSelected ? "text-primary" : "text-ink"
                   }`}
                 >
                   {option.title}
-                </Text>
-                <Text className="font-poppins text-xs leading-4 text-muted">
+                </AppText>
+                <AppText variant="caption" className="text-ink">
                   {option.description}
-                </Text>
+                </AppText>
               </View>
             </Pressable>
           );
         })}
       </View>
       {error ? (
-        <Text className="font-poppins text-sm text-error">{error}</Text>
+        <AppText variant="caption" className="text-ink">{error}</AppText>
       ) : null}
     </View>
   );

@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { ArrowLeft, Lock } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -55,19 +56,19 @@ export default function LessonScreen() {
       <Pressable
         accessibilityRole="button"
         onPress={() => router.back()}
-        className="min-h-12 flex-row items-center gap-2 self-start rounded-2xl pr-4 active:bg-grey"
+        className="min-h-12 flex-row items-center gap-2 self-start rounded-2xl pr-4 active:bg-primary/10"
       >
         <ArrowLeft color={colors.ink} size={20} />
-        <Text className="font-poppins-medium text-base text-ink">Back</Text>
+        <AppText className=" text-base text-ink">Back</AppText>
       </Pressable>
 
       <View className="gap-2">
-        <Text className="font-poppins-bold text-3xl text-ink">
+        <AppText variant="title" className="text-ink">
           {soundTip?.title ?? `${resolvedSound.toUpperCase()} Sound`}
-        </Text>
-        <Text className="font-poppins text-sm leading-5 text-muted">
+        </AppText>
+        <AppText className=" text-sm leading-5 text-ink">
           {soundTip?.instruction}
-        </Text>
+        </AppText>
       </View>
 
       <Button label="Start lesson" onPress={handleStartLesson} />
@@ -84,22 +85,22 @@ export default function LessonScreen() {
         return (
           <View key={level} className="gap-2.5">
             <View className="flex-row items-center justify-between">
-              <Text className="font-poppins-bold text-lg capitalize text-ink">
+              <AppText variant="sub" className="capitalize text-ink">
                 {level}
-              </Text>
+              </AppText>
               {!lockInfo.unlocked ? (
                 <View className="flex-row items-center gap-1">
-                  <Lock color={colors.muted} size={14} />
-                  <Text className="font-poppins text-xs text-muted">Locked</Text>
+                  <Lock color={colors.ink} size={14} />
+                  <AppText className=" text-xs text-ink">Locked</AppText>
                 </View>
               ) : null}
             </View>
 
             {!lockInfo.unlocked ? (
               <Card variant="default" className="p-4">
-                <Text className="font-poppins text-xs leading-5 text-muted">
+                <AppText className=" text-xs leading-5 text-ink">
                   {lockInfo.reason}
-                </Text>
+                </AppText>
               </Card>
             ) : (
               <View className="gap-2">
@@ -113,26 +114,19 @@ export default function LessonScreen() {
                     >
                       <Card
                         variant="outline"
-                        className="flex-row items-center justify-between py-3.5 active:bg-grey"
+                        className="flex-row items-center justify-between py-3.5 active:bg-primary/10"
                       >
-                        <Text className="font-poppins-semibold text-base text-ink">
+                        <AppText variant="sub" className="text-ink">
                           {word.word}
-                        </Text>
+                        </AppText>
                         {wordStats ? (
                           <Badge
                             label={`Best: ${wordStats.bestScore}%`}
-                            variant={
-                              wordStats.bestScore >= 85
-                                ? "correct"
-                                : wordStats.bestScore >= 60
-                                  ? "close"
-                                  : "default"
-                            }
                           />
                         ) : (
-                          <Text className="font-poppins text-xs text-phonix-dark">
+                          <AppText className=" text-xs text-primary">
                             Practice
-                          </Text>
+                          </AppText>
                         )}
                       </Card>
                     </Pressable>

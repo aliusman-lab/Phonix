@@ -5,7 +5,8 @@ import {
 } from "expo-router";
 import { ArrowLeft, Play, Square, Volume2 } from "lucide-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { LevelBars } from "@/components/practice/LevelBars";
 import { MicButton, type MicButtonVisualState } from "@/components/practice/MicButton";
 import { Badge } from "@/components/ui/Badge";
@@ -302,12 +303,12 @@ export default function PracticeScreen() {
           accessibilityLabel="Go back"
           disabled={isUploading}
           onPress={handleBack}
-          className={`min-h-12 flex-row items-center gap-2 rounded-2xl pr-4 active:bg-grey ${
+          className={`min-h-12 flex-row items-center gap-2 rounded-2xl pr-4 active:bg-primary/10 ${
             isUploading ? "opacity-50" : ""
           }`}
         >
           <ArrowLeft color={colors.ink} size={20} />
-          <Text className="font-poppins-medium text-base text-ink">Back</Text>
+          <AppText className=" text-base text-ink">Back</AppText>
         </Pressable>
 
         <View className="flex-row items-center gap-2">
@@ -315,23 +316,23 @@ export default function PracticeScreen() {
             <Badge label={`${sessionIndex + 1}/${wordQueue.length}`} />
           ) : null}
           <Badge label={word.sound.toUpperCase()} />
-          <Badge label={word.level} variant="close" />
+          <Badge label={word.level} />
         </View>
       </View>
 
       <View className="items-center gap-2 py-4">
-        <Text className="text-center font-poppins-bold text-5xl leading-tight text-ink">
+        <AppText className="text-center text-5xl leading-tight text-ink">
           {word.word}
-        </Text>
-        <Text className="text-center font-poppins-medium text-base text-muted">
+        </AppText>
+        <AppText className="text-center text-base text-ink">
           {formatWordPhonemes(word.phonemes)}
-        </Text>
+        </AppText>
       </View>
 
       <View className="w-48 self-center">
         <Button
           label={isSpeaking ? "Speaking..." : "Listen"}
-          icon={<Volume2 color={colors.phonix.dark} size={18} />}
+          icon={<Volume2 color={colors.primary} size={18} />}
           variant="secondary"
           disabled={isUploading || recorder.isRecording}
           onPress={() => void speakWord(word.word)}
@@ -340,13 +341,13 @@ export default function PracticeScreen() {
 
       {recorder.permissionStatus === "undetermined" ? (
         <Card variant="mint" className="gap-3">
-          <Text className="font-poppins-semibold text-sm text-phonix-dark">
+          <AppText variant="sub" className="text-primary">
             Microphone access needed
-          </Text>
-          <Text className="font-poppins text-sm leading-5 text-ink">
+          </AppText>
+          <AppText className=" text-sm leading-5 text-ink">
             Phonix uses your microphone to hear how you say each word. Audio is
             only sent when you tap Check.
-          </Text>
+          </AppText>
           <Button
             label="Allow microphone"
             size="small"
@@ -357,14 +358,14 @@ export default function PracticeScreen() {
       ) : null}
 
       {recorder.permissionStatus === "denied" ? (
-        <Card variant="outline" className="gap-3 border-error bg-red-50">
-          <Text className="font-poppins-semibold text-sm text-error">
+        <Card variant="outline" className="gap-3 border-soft/40">
+          <AppText variant="sub" className="text-ink">
             Microphone permission is turned off
-          </Text>
-          <Text className="font-poppins text-sm leading-5 text-ink">
+          </AppText>
+          <AppText className=" text-sm leading-5 text-ink">
             Enable microphone access in your device settings so Phonix can hear
             your pronunciation.
-          </Text>
+          </AppText>
           <Button
             label="Open settings"
             size="small"
@@ -382,12 +383,12 @@ export default function PracticeScreen() {
       ) : null}
 
       <Card variant="outline" className="items-center gap-4 py-6">
-        <Text
+        <AppText
           style={{ fontVariant: ["tabular-nums"] }}
-          className="font-poppins-semibold text-base text-ink"
+          className=" text-base text-ink"
         >
           {formatTimer(recorder.elapsedMs)} / {formatTimer(MAX_RECORDING_MS)}
-        </Text>
+        </AppText>
 
         <LevelBars level={recorder.level} active={recorder.isRecording} />
 
@@ -398,23 +399,23 @@ export default function PracticeScreen() {
         />
 
         {activeError ? (
-          <Text className="text-center font-poppins text-sm text-error">
+          <AppText className="text-center text-base text-ink">
             {activeError}
-          </Text>
+          </AppText>
         ) : null}
       </Card>
 
       {isUploading ? (
         <Card variant="mint" className="items-center gap-3 py-5">
-          <ActivityIndicator size="large" color={colors.phonix.dark} />
-          <Text className="font-poppins-semibold text-base text-phonix-dark">
+          <ActivityIndicator size="large" color={colors.primary} />
+          <AppText variant="sub" className="text-primary">
             Listening carefully...
-          </Text>
+          </AppText>
           {slowUploadNotice ? (
-            <Text className="text-center font-poppins text-xs leading-5 text-ink">
+            <AppText className="text-center text-base leading-6 text-ink">
               Still waiting—the server may be waking up. Thanks for your
               patience.
-            </Text>
+            </AppText>
           ) : null}
         </Card>
       ) : null}
@@ -428,12 +429,12 @@ export default function PracticeScreen() {
                 icon={
                   isPlaying ? (
                     <Square
-                      color={colors.phonix.dark}
-                      fill={colors.phonix.dark}
+                      color={colors.primary}
+                      fill={colors.primary}
                       size={14}
                     />
                   ) : (
-                    <Play color={colors.phonix.dark} size={16} />
+                    <Play color={colors.primary} size={16} />
                   )
                 }
                 variant="secondary"

@@ -13,10 +13,10 @@ export function Screen({
   refreshControl,
 }: ScreenProps) {
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-bg">
       <ScrollView
         className="flex-1"
-        contentContainerClassName={`flex-grow gap-5 px-6 py-6 ${className}`}
+        contentContainerClassName={`flex-grow gap-5 px-5 py-5 pb-28 ${className}`}
         keyboardShouldPersistTaps="handled"
         refreshControl={refreshControl}
       >

@@ -1,10 +1,15 @@
 import "../../global.css";
+import { Poppins_600SemiBold, Poppins_700Bold } from "@expo-google-fonts/poppins";
 import {
-  Poppins_400Regular,
-  Poppins_500Medium,
-  Poppins_600SemiBold,
-  Poppins_700Bold,
-} from "@expo-google-fonts/poppins";
+  Montserrat_600SemiBold,
+  Montserrat_700Bold,
+  Montserrat_800ExtraBold,
+} from "@expo-google-fonts/montserrat";
+import {
+  Inter_300Light,
+  Inter_400Regular,
+  Inter_500Medium,
+} from "@expo-google-fonts/inter";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -22,10 +27,14 @@ void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    Poppins_400Regular,
-    Poppins_500Medium,
     Poppins_600SemiBold,
     Poppins_700Bold,
+    Montserrat_600SemiBold,
+    Montserrat_700Bold,
+    Montserrat_800ExtraBold,
+    Inter_300Light,
+    Inter_400Regular,
+    Inter_500Medium,
   });
 
   const user = useAuthStore((state) => state.user);
@@ -63,10 +72,7 @@ export default function RootLayout() {
     };
   }, [profile, user?.uid]);
 
-  const isReady =
-    (fontsLoaded || Boolean(fontError)) &&
-    !initializing &&
-    hasOnboarded !== null;
+  const isReady = fontsLoaded && !initializing && hasOnboarded !== null;
 
   useEffect(() => {
     if (isReady) {
@@ -74,11 +80,15 @@ export default function RootLayout() {
     }
   }, [isReady]);
 
+  if (fontError) {
+    throw fontError;
+  }
+
   if (!isReady) {
     return (
-      <View className="flex-1 items-center justify-center bg-white">
+      <View className="flex-1 items-center justify-center bg-bg">
         <StatusBar style="dark" />
-        <ActivityIndicator size="large" color={colors.phonix.DEFAULT} />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -90,13 +100,13 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView
-      style={{ flex: 1, backgroundColor: colors.white }}
+      style={{ flex: 1, backgroundColor: colors.bg }}
     >
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: colors.white },
+          contentStyle: { backgroundColor: colors.bg },
         }}
       >
         <Stack.Screen name="index" />

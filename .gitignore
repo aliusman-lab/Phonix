@@ -45,3 +45,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Local font files; verify redistribution licenses before committing
+/mobile/assets/fonts/

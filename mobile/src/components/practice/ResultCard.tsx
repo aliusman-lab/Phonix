@@ -1,5 +1,6 @@
 import { AlertCircle, CheckCircle2, RotateCcw } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Card } from "@/components/ui/Card";
 import { colors } from "@/constants/colors";
 import type { ScoreLabel, ScoreResult } from "@/types";
@@ -18,19 +19,19 @@ type LabelStyle = {
 const LABEL_CONFIG: Record<ScoreLabel, LabelStyle> = {
   correct: {
     title: "Correct",
-    containerClass: "border-2 border-correct bg-green-50",
+    containerClass: "border-[1.5px] border-correct/40 bg-transparent",
     iconColor: colors.correct,
     Icon: CheckCircle2,
   },
   close: {
     title: "Close",
-    containerClass: "border-2 border-close bg-amber-50",
+    containerClass: "border-[1.5px] border-close/40 bg-transparent",
     iconColor: colors.close,
     Icon: AlertCircle,
   },
   try_again: {
     title: "Try again",
-    containerClass: "border-2 border-error bg-red-50",
+    containerClass: "border-[1.5px] border-error/40 bg-transparent",
     iconColor: colors.error,
     Icon: RotateCcw,
   },
@@ -45,29 +46,29 @@ export function ResultCard({ result }: ResultCardProps) {
       <View className="flex-row items-center justify-between gap-3">
         <View className="flex-row items-center gap-3">
           <Icon color={config.iconColor} size={32} />
-          <Text className="font-poppins-bold text-2xl text-ink">
+          <AppText variant="heading" className="text-ink">
             {config.title}
-          </Text>
+          </AppText>
         </View>
 
         <View className="items-end">
-          <Text
+          <AppText
+            variant="heading"
             style={{ fontVariant: ["tabular-nums"] }}
-            className="font-poppins-bold text-3xl text-ink"
+            className="text-3xl text-ink"
           >
             {result.score}
-          </Text>
-          <Text className="font-poppins text-xs text-muted">out of 100</Text>
+          </AppText>
+          <AppText variant="caption" className="text-ink">
+            out of 100
+          </AppText>
         </View>
       </View>
 
-      <View className="border-t border-grey pt-3">
-        <Text className="font-poppins text-xs uppercase text-muted">
-          Target word
-        </Text>
-        <Text className="font-poppins-bold text-2xl text-ink">
+      <View className="border-t border-soft/40 pt-3">
+        <AppText variant="heading" className="text-ink">
           {result.word}
-        </Text>
+        </AppText>
       </View>
     </Card>
   );

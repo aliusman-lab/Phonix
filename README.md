@@ -6,12 +6,12 @@
 
 Say a word, get instant sound-level feedback, fix it, repeat.
 
-![React Native](https://img.shields.io/badge/React_Native-Expo-14B8A6?style=flat-square)
-![FastAPI](https://img.shields.io/badge/Backend-FastAPI-0F766E?style=flat-square)
-![Whisper](https://img.shields.io/badge/AI-Whisper_+_wav2vec2-14B8A6?style=flat-square)
-![Firebase](https://img.shields.io/badge/Auth_&_DB-Firebase-0F766E?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-Android-14B8A6?style=flat-square)
-![Cost](https://img.shields.io/badge/Cost-100%25_free_tools-0F766E?style=flat-square)
+![React Native](https://img.shields.io/badge/React_Native-Expo-6A51FF?style=flat-square)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-6A51FF?style=flat-square)
+![Whisper](https://img.shields.io/badge/AI-Whisper_+_wav2vec2-6A51FF?style=flat-square)
+![Firebase](https://img.shields.io/badge/Auth_&_DB-Firebase-6A51FF?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Android-6A51FF?style=flat-square)
+![Cost](https://img.shields.io/badge/Cost-100%25_free_tools-6A51FF?style=flat-square)
 
 </div>
 
@@ -74,7 +74,7 @@ Phonix was built as a university project (Mobile Application Development) using 
 | **Dashboard (2 screens)** | Overview and sound-by-sound breakdown for parents or therapists |
 | **Reminders** | Local daily practice notifications |
 | **Offline support** | Lessons and history work offline; only scoring needs internet |
-| **Animations** | Reanimated and Lottie (GSAP-style motion for mobile) |
+| **Animations** | React Native Reanimated |
 
 ---
 
@@ -110,12 +110,12 @@ Because the target word is known, the task is a **match check**, not open speech
 | Styling | NativeWind (Tailwind CSS for React Native) |
 | Navigation | Expo Router |
 | Audio | `expo-audio`, `expo-speech` (text-to-speech) |
-| Animation | React Native Reanimated, Lottie |
+| Animation | React Native Reanimated |
 | Charts | `react-native-chart-kit` |
 | State | Zustand |
 | Local storage | AsyncStorage, `expo-sqlite` |
 | Notifications | `expo-notifications` |
-| Icons and fonts | `lucide-react-native`, Poppins |
+| Icons and fonts | `lucide-react-native`, Garet, Poppins, Dafora |
 
 ### Backend
 | Purpose | Tool |
@@ -161,7 +161,7 @@ phonix/
 │   │   ├── store/               # Zustand stores
 │   │   ├── types/
 │   │   └── utils/
-│   ├── assets/                  # images, lottie, audio
+│   ├── assets/                  # images, fonts, audio
 │   ├── global.css
 │   ├── tailwind.config.js
 │   ├── babel.config.js
@@ -232,7 +232,7 @@ npx expo install expo-audio expo-speech expo-notifications expo-device expo-cons
 npx expo install expo-sqlite expo-file-system expo-haptics expo-font expo-linear-gradient
 npx expo install @react-native-async-storage/async-storage
 npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler
-npx expo install react-native-svg lottie-react-native react-native-safe-area-context
+npx expo install react-native-svg react-native-safe-area-context
 npm install firebase zustand axios react-native-chart-kit lucide-react-native
 npm install @expo-google-fonts/poppins nativewind
 npm install -D tailwindcss@^3.4.17 prettier-plugin-tailwindcss
@@ -493,33 +493,36 @@ service cloud.firestore {
 
 ## Design System
 
-Simple and clean: white background, black text, one teal accent.
+The current palette supersedes earlier Part B or phase instructions that mention teal.
 
-| Token | Hex | Use |
+| Token | Hex / value | Use |
 |---|---|---|
-| Background | `#FFFFFF` | Screens |
-| Ink | `#111111` | Text |
-| Phonix teal | `#14B8A6` | Buttons, icons, waveform |
-| Deep teal | `#0F766E` | Teal text on white (better contrast) |
-| Mint | `#CCFBF1` | Cards, selected states |
-| Grey | `#F3F4F6` | Inputs, dividers |
-| Correct | `#22C55E` | Correct result |
-| Close | `#F59E0B` | Close result |
-| Try again | `#EF4444` | Try again result |
+| `bg` | `#E6FDED` | Screen, splash, status and root backgrounds |
+| `primary` | `#6A51FF` | Primary actions, links, charts and progress |
+| `ink` | `#000000` | Essential text and icons |
+| `soft` | `#6A51FF` at 40% opacity | Decorative borders, dividers, inactive states and tracks |
+| `onPrimary` | `#FFFFFF` | Text/icons on primary fills; change this token to update them together |
+| `correct` | `#15803D` | Correct result and its icon |
+| `close` | `#B45309` | Close result and its icon |
+| `error` | `#B91C1C` | Try again result and its icon |
 
-Guidelines:
+`soft` is `primary` with Tailwind opacity modifiers (for example `border-soft/40`). Where alpha is unavailable, the flat equivalent is `#B4B8F4`. Result colours have at least 4.5:1 contrast on `bg`; each result always has an icon and text.
 
-- Font: Poppins. Rounded corners (16 to 24 px). Touch targets at least 48 px.
-- Results are never shown by colour alone; each has an icon and a label.
-- GSAP is web-only, so motion is built with **Reanimated** and **Lottie**.
+| Font | Use |
+|---|---|
+| Garet Book (`Garet`) | Default for body, titles, buttons, inputs, navigation, charts and status/error text. One weight only; do not set `fontWeight`. |
+| Poppins SemiBold (`Poppins_600SemiBold`) | Subheadings only: section, card and list-item titles. |
+| Dafora (`Dafora`) | Display text only, 32 px or larger: active onboarding headline, session-summary headline and one friendly empty-state headline. |
 
-Tailwind tokens live in `mobile/tailwind.config.js`:
+Body text is at least 15 px, captions at least 14 px, with comfortable line height. `DAFORA_FAUX_BOLD` in `AppText.tsx` is `false`; set it to `true` only to compare faux-bold Dafora on-device. There is at most one Dafora display on each screen.
 
-```js
-colors: { phonix: { DEFAULT: "#14B8A6", dark: "#0F766E", mint: "#CCFBF1" } }
-```
+Cards use a transparent fill, a 1.5 px `soft/40` border and a 20–24 px radius without shadows. Primary buttons use `primary` / `onPrimary`; secondary buttons use a transparent fill and `primary/40` border. Inputs use a soft border and primary focus border. Touch targets are at least 48 px. Dark mode is disabled.
 
-Usage: `className="bg-phonix text-white rounded-2xl p-4"`.
+No eyebrows, pagination/status/bullet dots, bullet separators, Lottie animations, gradients or shadows. Use icons plus text for status and result states. Existing Reanimated animations and reduce-motion handling remain.
+
+Fonts are loaded from `mobile/assets/fonts/`; the font directory is ignored by Git pending redistribution rights. The supplied Garet Book files had no licence text or source URL, so confirm permission with the original Garet vendor before use or redistribution; install the appropriately licensed file as `mobile/assets/fonts/Garet-Book.ttf`. Dafora's included demo licence is personal-use only; obtain an appropriate license from [Slideshootype's Dafora page](https://slideshootype.com/dafora-sans-serif-font/) before redistribution or commercial use, then place `Dafora.ttf` at `mobile/assets/fonts/Dafora.ttf`.
+
+Font credits: Garet (Garet Book) and Dafora by Slideshootype. Check both font licences before distribution or commercial use.
 
 ---
 

@@ -1,7 +1,8 @@
 import { Eye, EyeOff } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, TextInput, View } from "react-native";
 import type { TextInputProps } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { colors } from "@/constants/colors";
 
 type InputProps = Omit<TextInputProps, "className"> & {
@@ -15,25 +16,43 @@ export function Input({
   error,
   secureTextEntry,
   className = "",
+  onFocus,
+  onBlur,
+  style: inputStyle,
   ...props
 }: InputProps) {
   const [hidden, setHidden] = useState(Boolean(secureTextEntry));
+  const [focused, setFocused] = useState(false);
   const isPasswordField = Boolean(secureTextEntry);
 
   return (
     <View className={`gap-2 ${className}`}>
-      <Text className="font-poppins-medium text-sm text-ink">{label}</Text>
+      <AppText variant="caption" className="text-ink">
+        {label}
+      </AppText>
       <View
-        className={`min-h-12 flex-row items-center rounded-2xl border bg-grey ${
-          error ? "border-error" : "border-grey"
+        className={`min-h-12 flex-row items-center rounded-2xl border-[1.5px] bg-transparent ${
+          focused || error ? "border-primary" : "border-primary/40"
         }`}
       >
         <TextInput
-          className="flex-1 px-4 py-3 font-poppins text-base text-ink"
-          placeholderTextColor={colors.muted}
+          {...props}
+          className="flex-1 px-4 py-3 text-base text-ink"
+          style={[
+            inputStyle,
+            { fontFamily: "Inter_400Regular", fontSize: 16, lineHeight: 24 },
+          ]}
+          placeholderTextColor={colors.ink}
           accessibilityLabel={label}
           secureTextEntry={isPasswordField ? hidden : false}
-          {...props}
+          onFocus={(event) => {
+            setFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
         />
         {isPasswordField ? (
           <Pressable
@@ -43,15 +62,17 @@ export function Input({
             className="min-h-12 min-w-12 items-center justify-center rounded-2xl"
           >
             {hidden ? (
-              <Eye color={colors.muted} size={20} />
+              <Eye color={colors.ink} size={20} />
             ) : (
-              <EyeOff color={colors.phonix.dark} size={20} />
+              <EyeOff color={colors.primary} size={20} />
             )}
           </Pressable>
         ) : null}
       </View>
       {error ? (
-        <Text className="font-poppins text-sm text-error">{error}</Text>
+        <AppText variant="caption" className="text-ink">
+          {error}
+        </AppText>
       ) : null}
     </View>
   );

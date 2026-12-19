@@ -1,4 +1,5 @@
-import { Text, useWindowDimensions } from "react-native";
+import { useWindowDimensions } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { LineChart } from "react-native-chart-kit";
 import { Card } from "@/components/ui/Card";
 import { colors } from "@/constants/colors";
@@ -32,9 +33,9 @@ export function AccuracyChart({ daily, days }: AccuracyChartProps) {
   if (values.length === 0) {
     return (
       <Card variant="outline" className="items-center py-8">
-        <Text className="font-poppins-medium text-sm text-muted">
+        <AppText className=" text-sm text-ink">
           No daily practice data in the last {days} days yet.
-        </Text>
+        </AppText>
       </Card>
     );
   }
@@ -58,18 +59,26 @@ export function AccuracyChart({ daily, days }: AccuracyChartProps) {
         yAxisSuffix="%"
         fromZero
         chartConfig={{
-          backgroundColor: colors.white,
-          backgroundGradientFrom: colors.white,
-          backgroundGradientTo: colors.white,
+          backgroundColor: colors.bg,
+          backgroundGradientFrom: colors.bg,
+          backgroundGradientTo: colors.bg,
           decimalPlaces: 0,
-          color: () => colors.phonix.DEFAULT,
-          labelColor: () => colors.muted,
+          color: () => colors.primary,
+          labelColor: () => colors.ink,
+          propsForBackgroundLines: {
+            stroke: colors.soft,
+          },
+          propsForLabels: {
+            fontFamily: "Inter_500Medium",
+            fontSize: 14,
+          },
           propsForDots: {
             r: "4",
             strokeWidth: "2",
-            stroke: colors.phonix.dark,
+            stroke: colors.primary,
           },
         }}
+        withShadow={false}
         bezier
       />
     </Card>

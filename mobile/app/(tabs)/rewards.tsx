@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { BadgeCard } from "@/components/game/BadgeCard";
 import { StreakBadge } from "@/components/game/StreakBadge";
 import { Card } from "@/components/ui/Card";
@@ -23,42 +24,44 @@ export default function RewardsScreen() {
   return (
     <Screen>
       <View className="gap-1">
-        <Text className="font-poppins-bold text-3xl text-ink">Rewards</Text>
-        <Text className="font-poppins text-base text-muted">
+        <AppText variant="title" className="text-ink">
+          Rewards
+        </AppText>
+        <AppText className=" text-base text-ink">
           Your points, streaks, and earned badges.
-        </Text>
+        </AppText>
       </View>
 
       <Card variant="mint" className="gap-3">
         <View className="flex-row items-center justify-between">
           <View>
-            <Text className="font-poppins-bold text-2xl text-phonix-dark">
+            <AppText variant="sub" className="text-primary">
               Level {lvlInfo.level}
-            </Text>
-            <Text className="font-poppins text-sm text-ink">
+            </AppText>
+            <AppText className=" text-sm text-ink">
               {points} total points
-            </Text>
+            </AppText>
           </View>
           <StreakBadge streak={streak} />
         </View>
 
-        <View className="h-3 w-full overflow-hidden rounded-full bg-white">
+        <View className="h-3 w-full overflow-hidden rounded-full bg-bg">
           <View
             style={{ width: `${Math.round(lvlInfo.progress * 100)}%` }}
-            className="h-full rounded-full bg-phonix"
+            className="h-full rounded-full bg-primary"
           />
         </View>
 
-        <Text className="font-poppins text-xs text-phonix-dark">
+        <AppText variant="caption" className="text-primary">
           {Math.max(0, lvlInfo.nextLevelPoints - points)} pts to Level{" "}
-          {lvlInfo.level + 1} · Best streak: {bestStreak} days
-        </Text>
+          {lvlInfo.level + 1} / Best streak: {bestStreak} days
+        </AppText>
       </Card>
 
       <View className="gap-3">
-        <Text className="font-poppins-semibold text-base text-ink">
+        <AppText variant="sub" className="text-ink">
           Badges ({Object.keys(earnedBadges).length} / {ALL_BADGES.length})
-        </Text>
+        </AppText>
         {badgeRows.map((row, idx) => (
           <View key={idx} className="flex-row gap-3">
             {row.map((badge) => (

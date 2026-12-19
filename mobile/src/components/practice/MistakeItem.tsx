@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Card } from "@/components/ui/Card";
 import { colors } from "@/constants/colors";
 import type { Mistake } from "@/types";
@@ -14,23 +15,23 @@ export function MistakeItem({ mistake }: MistakeItemProps) {
     <Card variant="outline" className="gap-3">
       <View className="flex-row items-center justify-between gap-2">
         <View className="flex-row items-center gap-2">
-          <View className="rounded-xl bg-phonix-mint px-3 py-1">
-            <Text className="font-poppins-semibold text-xs text-phonix-dark">
+          <View className="rounded-xl bg-primary/[0.02] px-3 py-1">
+            <AppText variant="caption" className="text-primary">
               Expected: {formatPhonemeLabel(mistake.expected)}
-            </Text>
+            </AppText>
           </View>
-          <ArrowRight color={colors.muted} size={16} />
-          <View className="rounded-xl bg-amber-50 px-3 py-1">
-            <Text className="font-poppins-semibold text-xs text-ink">
+          <ArrowRight color={colors.ink} size={16} />
+          <View className="rounded-xl border border-soft/40 px-3 py-1">
+            <AppText variant="caption" className="text-ink">
               Heard: {formatPhonemeLabel(mistake.spoken)}
-            </Text>
+            </AppText>
           </View>
         </View>
       </View>
 
-      <Text className="font-poppins text-sm leading-5 text-ink">
+      <AppText className="text-base leading-6 text-ink">
         {mistake.tip}
-      </Text>
+      </AppText>
     </Card>
   );
 }

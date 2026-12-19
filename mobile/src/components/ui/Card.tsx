@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react";
-import { View } from "react-native";
+import Animated, { FadeInDown } from "react-native-reanimated";
 
 export type CardVariant = "default" | "mint" | "outline";
 
@@ -9,9 +9,9 @@ type CardProps = PropsWithChildren<{
 }>;
 
 const variantClasses: Record<CardVariant, string> = {
-  default: "bg-grey",
-  mint: "bg-phonix-mint",
-  outline: "border border-grey bg-white",
+  default: "border border-white/80 bg-white",
+  mint: "border border-white/80 bg-white",
+  outline: "border border-white/80 bg-white",
 };
 
 export function Card({
@@ -20,8 +20,18 @@ export function Card({
   className = "",
 }: CardProps) {
   return (
-    <View className={`rounded-2xl p-5 ${variantClasses[variant]} ${className}`}>
+    <Animated.View
+      entering={FadeInDown.duration(320).springify()}
+      className={`rounded-[22px] p-5 ${variantClasses[variant]} ${className}`}
+      style={{
+        shadowColor: "#002D72",
+        shadowOpacity: 0.08,
+        shadowRadius: 16,
+        shadowOffset: { width: 0, height: 8 },
+        elevation: 3,
+      }}
+    >
       {children}
-    </View>
+    </Animated.View>
   );
 }

@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Lock } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { ProgressRing } from "@/components/game/ProgressRing";
 import { Card } from "@/components/ui/Card";
 import { Screen } from "@/components/ui/Screen";
@@ -21,10 +22,10 @@ export default function LessonsScreen() {
   return (
     <Screen>
       <View className="gap-1">
-        <Text className="font-poppins-bold text-3xl text-ink">Lessons</Text>
-        <Text className="font-poppins text-base text-muted">
+        <AppText variant="title" className="text-ink">Lessons</AppText>
+        <AppText className="text-base text-ink">
           Choose a target sound to practise.
-        </Text>
+        </AppText>
       </View>
 
       <View className="gap-3">
@@ -50,24 +51,24 @@ export default function LessonsScreen() {
             >
               <Card
                 variant="outline"
-                className="flex-row items-center gap-4 active:bg-grey"
+                className="flex-row items-center gap-4 active:bg-primary/10"
               >
                 <ProgressRing percent={accuracy} />
                 <View className="flex-1 gap-1">
-                  <Text className="font-poppins-bold text-base text-ink">
+                  <AppText variant="sub" className="text-ink">
                     {tipTitle}
-                  </Text>
-                  <Text className="font-poppins text-xs text-muted">
+                  </AppText>
+                  <AppText variant="caption" className="text-ink">
                     {attempts} {attempts === 1 ? "attempt" : "attempts"}
-                  </Text>
+                  </AppText>
                   {!mediumStatus.unlocked || !hardStatus.unlocked ? (
                     <View className="flex-row items-center gap-1">
-                      <Lock color={colors.muted} size={12} />
-                      <Text className="font-poppins text-xs text-muted">
+                      <Lock color={colors.ink} size={12} />
+                      <AppText variant="caption" className="text-ink">
                         {!mediumStatus.unlocked
                           ? "Medium & Hard locked"
                           : "Hard locked"}
-                      </Text>
+                      </AppText>
                     </View>
                   ) : null}
                 </View>

@@ -8,7 +8,8 @@ import {
   Volume2,
 } from "lucide-react-native";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Alert, Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { MistakeItem } from "@/components/practice/MistakeItem";
 import { ResultCard } from "@/components/practice/ResultCard";
 import { Badge } from "@/components/ui/Badge";
@@ -83,13 +84,13 @@ export default function ResultScreen() {
     return (
       <Screen>
         <View className="gap-2">
-          <Text className="font-poppins-bold text-3xl text-ink">
+          <AppText variant="title" className="text-ink">
             Practice result
-          </Text>
-          <Text className="font-poppins text-base leading-6 text-muted">
+          </AppText>
+          <AppText className=" text-base leading-6 text-ink">
             This practice result is no longer available. Start a new word from
             Home to try again.
-          </Text>
+          </AppText>
         </View>
         <Button
           label="Back to Home"
@@ -172,24 +173,29 @@ export default function ResultScreen() {
           accessibilityRole="button"
           accessibilityLabel="Back to Home"
           onPress={() => void handleDone()}
-          className="min-h-12 flex-row items-center gap-2 rounded-2xl pr-4 active:bg-grey"
+          className="min-h-12 flex-row items-center gap-2 rounded-2xl pr-4 active:bg-primary/10"
         >
           <ArrowLeft color={colors.ink} size={20} />
-          <Text className="font-poppins-medium text-base text-ink">Back</Text>
+          <AppText className=" text-base text-ink">Back</AppText>
         </Pressable>
 
-        {lastResult.mock ? <Badge label="Demo scoring" variant="close" /> : null}
+        {lastResult.mock ? (
+          <Badge
+            label="Demo scoring"
+            icon={<Info color={colors.primary} size={18} />}
+          />
+        ) : null}
       </View>
 
       <ResultCard result={lastResult} />
 
       {lastResult.mock ? (
         <Card variant="outline" className="flex-row items-center gap-3 p-4">
-          <Info color={colors.phonix.dark} size={18} />
-          <Text className="flex-1 font-poppins text-xs leading-5 text-muted">
+          <Info color={colors.primary} size={18} />
+          <AppText className="flex-1  text-xs leading-5 text-ink">
             Scoring is in demo mode. Real AI sound analysis arrives in a later
             update.
-          </Text>
+          </AppText>
         </Card>
       ) : null}
 
@@ -204,9 +210,9 @@ export default function ResultScreen() {
               too_short: "The recording was too short. Say the whole word clearly.",
             };
             return (
-              <Text key={warning} className="font-poppins text-sm leading-5 text-ink">
+              <AppText key={warning} className=" text-sm leading-5 text-ink">
                 {messages[warning] ?? warning}
-              </Text>
+              </AppText>
             );
           })}
         </Card>
@@ -218,48 +224,48 @@ export default function ResultScreen() {
             accessibilityRole="button"
             accessibilityLabel={detailsOpen ? "Hide details" : "Show details"}
             onPress={() => setDetailsOpen((open) => !open)}
-            className="min-h-12 justify-center rounded-2xl border border-grey px-4 active:bg-grey"
+            className="min-h-12 justify-center rounded-2xl border border-soft/40 px-4 active:bg-primary/10"
           >
-            <Text className="font-poppins-medium text-sm text-ink">
+            <AppText className=" text-sm text-ink">
               {detailsOpen ? "Hide details" : "Details"}
-            </Text>
+            </AppText>
           </Pressable>
           {detailsOpen ? (
             <Card variant="outline" className="gap-3 p-4">
-              <Text className="font-poppins text-sm text-ink">
+              <AppText className=" text-sm text-ink">
                 We heard: {lastResult.transcript || "Nothing clear"}
-              </Text>
-              <Text className="font-poppins text-sm text-ink">
+              </AppText>
+              <AppText className=" text-sm text-ink">
                 Expected sounds: {lastResult.details?.expectedIpa.join(" ") || "-"}
-              </Text>
-              <Text className="font-poppins text-sm text-ink">
+              </AppText>
+              <AppText className=" text-sm text-ink">
                 Heard sounds: {lastResult.details?.spokenIpa.join(" ") || "-"}
-              </Text>
-              <Text className="font-poppins text-sm text-ink">
+              </AppText>
+              <AppText className=" text-sm text-ink">
                 Score: {lastResult.score}/100
-              </Text>
+              </AppText>
             </Card>
           ) : null}
         </View>
       ) : null}
 
       {attemptSaveNotice ? (
-        <Card variant="outline" className="border-close bg-amber-50 p-4">
-          <Text className="font-poppins text-xs leading-5 text-ink">
+        <Card variant="outline" className="border-soft/40 p-4">
+          <AppText variant="caption" className="text-ink">
             {attemptSaveNotice}
-          </Text>
+          </AppText>
         </Card>
       ) : null}
 
       <View className="gap-3">
-        <Text className="font-poppins-semibold text-base text-ink">
+        <AppText variant="sub" className="text-ink">
           Listen and compare
-        </Text>
+        </AppText>
         <View className="flex-row gap-3">
           <View className="flex-1">
             <Button
               label={isSpeaking ? "Speaking..." : "Correct pronunciation"}
-              icon={<Volume2 color={colors.phonix.dark} size={16} />}
+              icon={<Volume2 color={colors.primary} size={16} />}
               variant="secondary"
               size="small"
               className="px-3"
@@ -272,12 +278,12 @@ export default function ResultScreen() {
               icon={
                 isPlaying ? (
                   <Square
-                    color={colors.phonix.dark}
-                    fill={colors.phonix.dark}
+                    color={colors.primary}
+                    fill={colors.primary}
                     size={14}
                   />
                 ) : (
-                  <Play color={colors.phonix.dark} size={16} />
+                  <Play color={colors.primary} size={16} />
                 )
               }
               variant="secondary"
@@ -290,16 +296,16 @@ export default function ResultScreen() {
       </View>
 
       <View className="gap-3">
-        <Text className="font-poppins-semibold text-base text-ink">
+        <AppText variant="sub" className="text-ink">
           Sound feedback
-        </Text>
+        </AppText>
         {lastResult.mistakes.length === 0 ? (
           <Card variant="mint" className="flex-row items-center gap-3">
-            <CheckCircle2 color={colors.phonix.dark} size={22} />
-            <Text className="flex-1 font-poppins-medium text-sm leading-5 text-phonix-dark">
+            <CheckCircle2 color={colors.correct} size={22} />
+            <AppText className="flex-1 text-base leading-6 text-correct">
               Great job! Every sound in &ldquo;{lastResult.word}&rdquo; matched
               clearly.
-            </Text>
+            </AppText>
           </Card>
         ) : (
           lastResult.mistakes.map((mistake, index) => (

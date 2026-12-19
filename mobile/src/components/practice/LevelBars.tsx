@@ -23,7 +23,7 @@ export function LevelBars({ level, active }: LevelBarsProps) {
             key={index}
             style={{ transform: [{ scaleY }] }}
             className={`h-10 w-2 rounded-full ${
-              active ? "bg-phonix" : "bg-grey"
+              active ? "bg-primary" : "bg-primary/10"
             }`}
           />
         );

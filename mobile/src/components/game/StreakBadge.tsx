@@ -1,5 +1,6 @@
 import { Flame } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { colors } from "@/constants/colors";
 
 type StreakBadgeProps = {
@@ -12,17 +13,17 @@ export function StreakBadge({ streak }: StreakBadgeProps) {
   return (
     <View
       className={`flex-row items-center gap-1.5 rounded-2xl px-3 py-1.5 ${
-        active ? "bg-amber-50" : "bg-grey"
+        "bg-primary/10"
       }`}
     >
       <Flame
-        color={active ? colors.close : colors.muted}
-        fill={active ? colors.close : "none"}
+        color={colors.primary}
+        fill={active ? colors.primary : "none"}
         size={18}
       />
-      <Text className="font-poppins-semibold text-sm text-ink">
+      <AppText variant="caption" className="text-ink">
         {streak} {streak === 1 ? "day" : "days"}
-      </Text>
+      </AppText>
     </View>
   );
 }

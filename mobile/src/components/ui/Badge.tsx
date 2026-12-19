@@ -1,4 +1,12 @@
-import { Text, View } from "react-native";
+import {
+  AlertCircle,
+  CheckCircle2,
+  RotateCcw,
+} from "lucide-react-native";
+import type { ReactNode } from "react";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
+import { colors } from "@/constants/colors";
 
 export type BadgeVariant = "default" | "correct" | "close" | "error";
 
@@ -6,31 +14,35 @@ type BadgeProps = {
   label: string;
   variant?: BadgeVariant;
   className?: string;
+  icon?: ReactNode;
 };
 
 const variantClasses: Record<
   BadgeVariant,
-  { container: string; dot: string; text: string }
+  { container: string; text: string; Icon?: typeof CheckCircle2; color: string }
 > = {
   default: {
-    container: "bg-phonix-mint border-phonix",
-    dot: "bg-phonix",
-    text: "text-phonix-dark",
+    container: "border-soft/40 bg-transparent",
+    text: "text-primary",
+    color: colors.primary,
   },
   correct: {
-    container: "bg-green-50 border-correct",
-    dot: "bg-correct",
-    text: "text-ink",
+    container: "border-correct/40 bg-transparent",
+    text: "text-correct",
+    Icon: CheckCircle2,
+    color: colors.correct,
   },
   close: {
-    container: "bg-amber-50 border-close",
-    dot: "bg-close",
-    text: "text-ink",
+    container: "border-close/40 bg-transparent",
+    text: "text-close",
+    Icon: AlertCircle,
+    color: colors.close,
   },
   error: {
-    container: "bg-red-50 border-error",
-    dot: "bg-error",
-    text: "text-ink",
+    container: "border-error/40 bg-transparent",
+    text: "text-error",
+    Icon: RotateCcw,
+    color: colors.error,
   },
 };
 
@@ -38,17 +50,22 @@ export function Badge({
   label,
   variant = "default",
   className = "",
+  icon,
 }: BadgeProps) {
   const styles = variantClasses[variant];
+  const StateIcon = styles.Icon;
 
   return (
     <View
-      className={`flex-row items-center gap-2 self-start rounded-2xl border px-3 py-2 ${styles.container} ${className}`}
+      className={`min-h-12 flex-row items-center gap-2 self-start rounded-2xl border px-3 py-2 ${styles.container} ${className}`}
     >
-      <View className={`h-2.5 w-2.5 rounded-full ${styles.dot}`} />
-      <Text className={`font-poppins-semibold text-sm ${styles.text}`}>
+      {icon}
+      {!icon && StateIcon ? (
+        <StateIcon color={styles.color} size={18} />
+      ) : null}
+      <AppText variant="caption" className={styles.text}>
         {label}
-      </Text>
+      </AppText>
     </View>
   );
 }

@@ -1,6 +1,7 @@
 import { X } from "lucide-react-native";
 import { useState } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -50,17 +51,17 @@ export function ForgotPasswordModal({
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <View className="flex-1 items-center justify-center bg-black/50 px-6">
-        <View className="w-full max-w-md rounded-2xl bg-white p-6">
+      <View className="flex-1 items-center justify-center bg-ink/50 px-6">
+        <View className="w-full max-w-md rounded-[22px] border-[1.5px] border-soft/40 bg-bg p-6">
           <View className="mb-4 flex-row items-center justify-between">
-            <Text className="font-poppins-bold text-xl text-ink">
+            <AppText variant="sub" className="text-ink">
               Reset password
-            </Text>
+            </AppText>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Close reset password modal"
               onPress={onClose}
-              className="h-12 w-12 items-center justify-center rounded-2xl active:bg-grey"
+              className="h-12 w-12 items-center justify-center rounded-2xl active:bg-primary/10"
             >
               <X color={colors.ink} size={20} />
             </Pressable>
@@ -69,19 +70,19 @@ export function ForgotPasswordModal({
           {sent ? (
             <View className="gap-4">
               <Card variant="mint">
-                <Text className="font-poppins-medium text-sm leading-5 text-phonix-dark">
+                <AppText className="text-base leading-6 text-primary">
                   Password reset link sent to {email.trim().toLowerCase()}. Check
                   your inbox and spam folder.
-                </Text>
+                </AppText>
               </Card>
               <Button label="Done" onPress={onClose} />
             </View>
           ) : (
             <View className="gap-4">
-              <Text className="font-poppins text-sm leading-5 text-muted">
+              <AppText className="text-base leading-6 text-ink">
                 Enter your account email and we will send you a password reset
                 link.
-              </Text>
+              </AppText>
 
               <Input
                 label="Email"
@@ -98,10 +99,10 @@ export function ForgotPasswordModal({
               />
 
               {submitError ? (
-                <Card variant="outline" className="border-error bg-red-50 p-4">
-                  <Text className="font-poppins text-sm text-error">
+                <Card variant="outline" className="border-soft/40 p-4">
+                  <AppText className="text-base text-ink">
                     {submitError}
-                  </Text>
+                  </AppText>
                 </Card>
               ) : null}
 

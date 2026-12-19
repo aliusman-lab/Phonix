@@ -46,7 +46,7 @@ export function simplifyPhoneme(arpabet: string): string {
 }
 
 export function formatWordPhonemes(phonemes: string[]): string {
-  return phonemes.map(simplifyPhoneme).join(" · ");
+  return phonemes.map(simplifyPhoneme).join(" / ");
 }
 
 export function formatPhonemeLabel(arpabet: string): string {

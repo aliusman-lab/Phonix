@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -56,40 +57,42 @@ export default function ProfileScreen() {
   return (
     <Screen>
       <View className="gap-2">
-        <Text className="font-poppins-bold text-3xl text-ink">Profile</Text>
-        <Text className="font-poppins text-base leading-6 text-muted">
+        <AppText variant="title" className="text-ink">
+          Profile
+        </AppText>
+        <AppText className=" text-base leading-6 text-ink">
           Your account details and family settings.
-        </Text>
+        </AppText>
       </View>
 
       <Card variant="outline" className="gap-4">
         <View className="flex-row items-start justify-between gap-3">
           <View className="flex-1 gap-1">
-            <Text className="font-poppins-bold text-xl text-ink">
+            <AppText variant="sub" className="text-ink">
               {displayName}
-            </Text>
+            </AppText>
             {displayEmail ? (
-              <Text className="font-poppins text-sm text-muted">
+              <AppText variant="caption" className="text-ink">
                 {displayEmail}
-              </Text>
+              </AppText>
             ) : null}
           </View>
           <Badge label={roleLabel} />
         </View>
 
-        <View className="flex-row items-center justify-between border-t border-grey pt-3">
-          <Text className="font-poppins-medium text-sm text-muted">
+        <View className="flex-row items-center justify-between border-t border-soft/40 pt-3">
+          <AppText variant="caption" className="text-ink">
             Current level
-          </Text>
-          <Text className="font-poppins-semibold text-base text-phonix-dark">
+          </AppText>
+          <AppText variant="sub" className="text-primary">
             Level {level}
-          </Text>
+          </AppText>
         </View>
       </Card>
 
       {error && !profile ? (
-        <Card variant="outline" className="gap-3 border-error bg-red-50">
-          <Text className="font-poppins text-sm text-error">{error}</Text>
+        <Card variant="outline" className="gap-3 border-soft/40">
+          <AppText className="text-base text-ink">{error}</AppText>
           <Button
             label="Retry loading profile"
             variant="secondary"

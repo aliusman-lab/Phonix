@@ -1,10 +1,13 @@
 import { router } from "expo-router";
-import { Text, View } from "react-native";
+import { AlertCircle, CheckCircle2, RotateCcw } from "lucide-react-native";
+import { View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { BadgeCard } from "@/components/game/BadgeCard";
 import { StreakBadge } from "@/components/game/StreakBadge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Screen } from "@/components/ui/Screen";
+import { colors } from "@/constants/colors";
 import tipsJson from "@/data/tips.json";
 import { useAuth } from "@/hooks/useAuth";
 import { useProgressStore } from "@/store/useProgressStore";
@@ -70,63 +73,72 @@ export default function SessionSummaryScreen() {
   return (
     <Screen>
       <View className="flex-row items-center justify-between">
-        <Text className="font-poppins-bold text-3xl text-ink">
+        <AppText variant="display" className="text-ink">
           Session complete
-        </Text>
+        </AppText>
         <StreakBadge streak={profile?.streak ?? 0} />
       </View>
 
-      <Card variant="mint" className="gap-3">
+      <Card variant="mint" className="gap-3 border-primary bg-primary">
         <View className="flex-row items-baseline justify-between">
-          <Text className="font-poppins-semibold text-base text-phonix-dark">
+          <AppText variant="sub" className="text-onPrimary">
             Average score
-          </Text>
-          <Text className="font-poppins-bold text-4xl text-phonix-dark">
+          </AppText>
+          <AppText variant="title" className="text-4xl text-onPrimary">
             {summary.averageScore}%
-          </Text>
+          </AppText>
         </View>
-        <Text className="font-poppins-medium text-sm text-ink">
+        <AppText className="text-base text-onPrimary">
           +{summary.pointsEarned} points earned across {summary.totalWords} words
-        </Text>
+        </AppText>
       </Card>
 
       <View className="flex-row gap-3">
         <Card variant="outline" className="flex-1 items-center p-3">
-          <Text className="font-poppins-bold text-xl text-correct">
-            {summary.correctCount}
-          </Text>
-          <Text className="font-poppins text-xs text-muted">Correct</Text>
+          <View className="flex-row items-center gap-1">
+            <CheckCircle2 color={colors.correct} size={18} />
+            <AppText className="text-xl text-correct">
+              {summary.correctCount}
+            </AppText>
+          </View>
+          <AppText variant="caption" className="text-ink">Correct</AppText>
         </Card>
         <Card variant="outline" className="flex-1 items-center p-3">
-          <Text className="font-poppins-bold text-xl text-close">
-            {summary.closeCount}
-          </Text>
-          <Text className="font-poppins text-xs text-muted">Close</Text>
+          <View className="flex-row items-center gap-1">
+            <AlertCircle color={colors.close} size={18} />
+            <AppText className="text-xl text-close">
+              {summary.closeCount}
+            </AppText>
+          </View>
+          <AppText variant="caption" className="text-ink">Close</AppText>
         </Card>
         <Card variant="outline" className="flex-1 items-center p-3">
-          <Text className="font-poppins-bold text-xl text-error">
-            {summary.tryAgainCount}
-          </Text>
-          <Text className="font-poppins text-xs text-muted">Try again</Text>
+          <View className="flex-row items-center gap-1">
+            <RotateCcw color={colors.error} size={18} />
+            <AppText className="text-xl text-error">
+              {summary.tryAgainCount}
+            </AppText>
+          </View>
+          <AppText variant="caption" className="text-ink">Try again</AppText>
         </Card>
       </View>
 
       {weakestTip && summary.weakestSound ? (
         <Card variant="outline" className="gap-2">
-          <Text className="font-poppins-semibold text-sm text-ink">
+          <AppText variant="sub" className="text-ink">
             Focus next: {weakestTip.title} ({summary.weakestSound.toUpperCase()})
-          </Text>
-          <Text className="font-poppins text-sm leading-5 text-muted">
+          </AppText>
+          <AppText className="text-base leading-6 text-ink">
             {weakestTip.instruction}
-          </Text>
+          </AppText>
         </Card>
       ) : null}
 
       {earnedBadges.length > 0 ? (
         <View className="gap-3">
-          <Text className="font-poppins-semibold text-base text-ink">
+          <AppText variant="sub" className="text-ink">
             New badges earned
-          </Text>
+          </AppText>
           <View className="flex-row flex-wrap gap-3">
             {earnedBadges.map((badge) => (
               <BadgeCard

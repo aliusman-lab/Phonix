@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { ForgotPasswordModal } from "@/components/auth/ForgotPasswordModal";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -62,15 +63,12 @@ export default function LoginScreen() {
   return (
     <Screen className="justify-center">
       <View className="gap-2">
-        <Text className="font-poppins-semibold text-sm uppercase text-phonix-dark">
-          {APP_NAME}
-        </Text>
-        <Text className="font-poppins-bold text-3xl text-ink">
-          Welcome back
-        </Text>
-        <Text className="font-poppins text-base leading-6 text-muted">
+        <AppText variant="title" className="text-ink">
+          Welcome back to {APP_NAME}
+        </AppText>
+        <AppText className=" text-base leading-6 text-ink">
           Log in to continue your pronunciation practice.
-        </Text>
+        </AppText>
       </View>
 
       <View className="gap-4">
@@ -109,17 +107,17 @@ export default function LoginScreen() {
         <Pressable
           accessibilityRole="button"
           onPress={() => setResetVisible(true)}
-          className="min-h-12 justify-center self-end rounded-2xl px-2 active:bg-grey"
+          className="min-h-12 justify-center self-end rounded-2xl px-2 active:bg-primary/10"
         >
-          <Text className="font-poppins-medium text-sm text-phonix-dark">
+          <AppText variant="caption" className="text-primary">
             Forgot password?
-          </Text>
+          </AppText>
         </Pressable>
       </View>
 
       {formError ? (
-        <Card variant="outline" className="border-error bg-red-50 p-4">
-          <Text className="font-poppins text-sm text-error">{formError}</Text>
+        <Card variant="outline" className="border-soft/40 p-4">
+          <AppText className="text-base text-ink">{formError}</AppText>
         </Card>
       ) : null}
 

@@ -1,15 +1,8 @@
 import { router } from "expo-router";
 import { AudioLines, Mic, Target } from "lucide-react-native";
 import { useRef, useState } from "react";
-import {
-  FlatList,
-  Pressable,
-  Text,
-  useWindowDimensions,
-  View,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-} from "react-native";
+import { FlatList, Pressable, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -87,18 +80,18 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-bg">
       <View className="flex-row items-center justify-between px-6 pt-3">
-        <Text className="font-poppins-bold text-lg text-phonix-dark">
+        <AppText variant="heading" className="text-primary">
           {APP_NAME}
-        </Text>
+        </AppText>
         {!isLastSlide ? (
           <Pressable
             accessibilityRole="button"
             onPress={() => void handleFinish()}
-            className="min-h-12 justify-center rounded-2xl px-3 active:bg-grey"
+            className="min-h-12 justify-center rounded-2xl px-3 active:bg-primary/10"
           >
-            <Text className="font-poppins-medium text-sm text-muted">Skip</Text>
+            <AppText className=" text-sm text-ink">Skip</AppText>
           </Pressable>
         ) : (
           <View className="min-h-12" />
@@ -127,27 +120,29 @@ export default function OnboardingScreen() {
               style={{ width }}
               className="flex-1 justify-center gap-6 px-6 py-4"
             >
-              <View className="h-20 w-20 items-center justify-center rounded-2xl bg-phonix-mint">
-                <Icon color={colors.phonix.dark} size={36} />
+              <View className="h-20 w-20 items-center justify-center rounded-2xl bg-primary/10">
+                <Icon color={colors.primary} size={36} />
               </View>
 
               <View className="gap-3">
-                <Text className="font-poppins-bold text-3xl leading-10 text-ink">
+                <AppText
+                  variant={
+                    SLIDES[activeIndex]?.id === item.id ? "display" : "title"
+                  }
+                  className="text-ink"
+                >
                   {item.title}
-                </Text>
-                <Text className="font-poppins text-base leading-6 text-muted">
+                </AppText>
+                <AppText className="text-base leading-6 text-ink">
                   {item.body}
-                </Text>
+                </AppText>
               </View>
 
               {item.showDisclaimer ? (
                 <Card variant="outline">
-                  <Text className="font-poppins-semibold text-xs uppercase text-phonix-dark">
-                    Important note
-                  </Text>
-                  <Text className="mt-1 font-poppins text-sm leading-5 text-ink">
-                    {DISCLAIMER}
-                  </Text>
+                  <AppText className="text-base leading-6 text-ink">
+                    Important: {DISCLAIMER}
+                  </AppText>
                 </Card>
               ) : null}
             </View>
@@ -156,15 +151,10 @@ export default function OnboardingScreen() {
       />
 
       <View className="gap-5 px-6 pb-6">
-        <View className="flex-row items-center justify-center gap-2">
-          {SLIDES.map((slide, index) => (
-            <View
-              key={slide.id}
-              className={`h-2.5 rounded-full ${
-                index === activeIndex ? "w-7 bg-phonix" : "w-2.5 bg-grey"
-              }`}
-            />
-          ))}
+        <View className="items-center">
+          <AppText variant="caption" className="text-ink">
+            {activeIndex + 1} / {SLIDES.length}
+          </AppText>
         </View>
 
         <Button
