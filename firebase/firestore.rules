@@ -2,36 +2,33 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Returns true when the request comes from an authenticated Firebase user.
+    // True when the request comes from a signed-in Firebase user.
     function isSignedIn() {
       return request.auth != null;
     }
 
-    // Returns true when the authenticated user owns the target document ID.
+    // True when the signed-in user owns the target document UID.
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
     }
 
-    // Returns true when the signed-in parent/therapist has an approved link
-    // document "{parentUid}_{learnerUid}" for the given learner UID.
+    // True when the signed-in parent/therapist has an approved link doc "{parentUid}_{learnerUid}".
     function isApprovedLinkedParent(learnerUid) {
       return isSignedIn()
         && exists(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid))
         && get(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid)).data.status == "approved";
     }
 
-    // Returns true when the signed-in user is an approved linked therapist.
+    // True when the signed-in user is an approved linked therapist for learnerUid.
     function isApprovedLinkedTherapist(learnerUid) {
       return isApprovedLinkedParent(learnerUid)
         && get(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid)).data.parentRole == "therapist";
     }
 
-    // Validates that a user's role is one of the three supported Phonix roles.
     function isValidRole(role) {
       return role in ["learner", "parent", "therapist"];
     }
 
-    // Checks numeric game counters on user documents.
     function hasValidGameFields(data) {
       return data.points is number
         && data.streak is number
@@ -39,7 +36,7 @@ service cloud.firestore {
         && data.level is number;
     }
 
-    // User profile documents: readable by owner or approved linked parent/therapist.
+    // User profiles: readable by owner or approved linked parent/therapist.
     // role, uid, and email are immutable after creation.
     match /users/{uid} {
       allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
@@ -55,7 +52,8 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
-    // Attempts: created only by the learner; readable by owner or approved linked parent/therapist.
+    // Attempts (single words and tongue twisters with kind == "twister").
+    // List queries must filter with where("uid", "==", learnerUid).
     match /attempts/{attemptId} {
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid;
@@ -65,8 +63,8 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Progress summaries: readable by owner or approved linked parent/therapist;
-    // writable only by the owner with expected top-level keys.
+    // Learner progress summaries: readable by owner or approved linked parent/therapist;
+    // writable only by the owner with the expected top-level keys.
     match /progress/{uid} {
       allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
       allow create, update: if isOwner(uid)
@@ -75,8 +73,8 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Invite codes: single-document get allowed for signed-in users, NO list queries.
-    // Only the owning learner can create or delete their invite code.
+    // Invite codes: single-doc get allowed for signed-in users, NO list queries.
+    // Only the owning learner can create or delete their code.
     match /inviteCodes/{code} {
       allow get: if isSignedIn();
       allow list: if false;
@@ -89,7 +87,8 @@ service cloud.firestore {
     }
 
     // Links keyed as "{parentUid}_{learnerUid}".
-    // Parent/therapist creates pending link; learner approves/rejects; either party can delete.
+    // Allows checking a non-existent link doc by ID (resource == null) for the two parties
+    // so duplicate-link checks never fail with permission-denied.
     match /links/{linkId} {
       allow create: if isSignedIn()
         && request.resource.data.parentUid == request.auth.uid
@@ -99,7 +98,17 @@ service cloud.firestore {
         && request.resource.data.parentRole in ["parent", "therapist"]
         && linkId == request.resource.data.parentUid + "_" + request.resource.data.learnerUid;
 
-      allow read: if isSignedIn()
+      allow get: if isSignedIn()
+        && (
+          (resource == null
+            && (linkId.matches("^" + request.auth.uid + "_[^_]+$")
+              || linkId.matches("^[^_]+_" + request.auth.uid + "$")))
+          || (resource != null
+            && (resource.data.parentUid == request.auth.uid
+              || resource.data.learnerUid == request.auth.uid))
+        );
+
+      allow list: if isSignedIn()
         && (resource.data.parentUid == request.auth.uid
           || resource.data.learnerUid == request.auth.uid);
 
@@ -122,7 +131,7 @@ service cloud.firestore {
       allow delete: if isOwner(learnerUid) || isApprovedLinkedTherapist(learnerUid);
     }
 
-    // Private therapist coach notes keyed as "{learnerUid}_{therapistUid}".
+    // Private therapist notes keyed as "{learnerUid}_{therapistUid}".
     match /coachNotes/{noteId} {
       allow read, create, update, delete: if isSignedIn()
         && noteId.matches("^[^_]+_" + request.auth.uid + "$")
@@ -130,7 +139,7 @@ service cloud.firestore {
         && (request.resource == null || request.resource.data.therapistUid == request.auth.uid);
     }
 
-    // Deny access to all other collections by default.
+    // Default deny for everything else.
     match /{document=**} {
       allow read, write: if false;
     }

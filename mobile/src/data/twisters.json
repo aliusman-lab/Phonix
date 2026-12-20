@@ -1,0 +1,22 @@
+[
+  { "id": "tw_01", "text": "Three thin thumbs think.", "level": "easy", "targetSounds": ["th"] },
+  { "id": "tw_02", "text": "Red rabbits run rapidly.", "level": "easy", "targetSounds": ["r"] },
+  { "id": "tw_03", "text": "Six silly snakes slide.", "level": "easy", "targetSounds": ["s"] },
+  { "id": "tw_04", "text": "She sells shiny shells.", "level": "easy", "targetSounds": ["sh", "s"] },
+  { "id": "tw_05", "text": "Cheeky chicks chew cheese.", "level": "easy", "targetSounds": ["ch"] },
+  { "id": "tw_06", "text": "Very vivid violets wave.", "level": "easy", "targetSounds": ["v", "w"] },
+  { "id": "tw_07", "text": "Warm winds wake waves.", "level": "easy", "targetSounds": ["w"] },
+  { "id": "tw_08", "text": "Cool cats keep keys.", "level": "easy", "targetSounds": ["k"] },
+  { "id": "tw_09", "text": "Green geese gobble grapes.", "level": "easy", "targetSounds": ["g"] },
+  { "id": "tw_10", "text": "Thirty-three thirsty thieves think.", "level": "medium", "targetSounds": ["th"] },
+  { "id": "tw_11", "text": "Fresh fried fish for Friday.", "level": "medium", "targetSounds": ["r", "sh"] },
+  { "id": "tw_12", "text": "Sam sees seven silver spoons.", "level": "medium", "targetSounds": ["s", "v"] },
+  { "id": "tw_13", "text": "Charles chose cherry chocolate cake.", "level": "medium", "targetSounds": ["ch", "k"] },
+  { "id": "tw_14", "text": "Seven brave wolves watch wolves.", "level": "medium", "targetSounds": ["v", "w"] },
+  { "id": "tw_15", "text": "Quick grey goats guard golden gates.", "level": "medium", "targetSounds": ["k", "g"] },
+  { "id": "tw_16", "text": "The thoughtful mother gathers feathers together.", "level": "hard", "targetSounds": ["th"] },
+  { "id": "tw_17", "text": "Round the rugged rock the rascal ran.", "level": "hard", "targetSounds": ["r", "k"] },
+  { "id": "tw_18", "text": "Six shy sheep share fresh sunshine.", "level": "hard", "targetSounds": ["s", "sh"] },
+  { "id": "tw_19", "text": "Which wristwatch is a Swiss wristwatch?", "level": "hard", "targetSounds": ["w", "s", "r"] },
+  { "id": "tw_20", "text": "Crisp green cucumbers crunch cleanly.", "level": "hard", "targetSounds": ["k", "g", "r"] }
+]

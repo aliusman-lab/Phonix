@@ -135,6 +135,8 @@ export default function RootLayout() {
           <Stack.Screen name="result/[attemptId]" />
           <Stack.Screen name="session-summary" />
           <Stack.Screen name="share-code" />
+          <Stack.Screen name="twisters/index" />
+          <Stack.Screen name="twisters/[id]" />
         </Stack.Protected>
 
         <Stack.Protected

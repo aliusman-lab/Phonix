@@ -159,11 +159,18 @@ export default function HomeScreen() {
       ) : null}
 
       {!isSupervisorRole ? (
-        <Button
-          label="Share with parent or therapist"
-          variant="secondary"
-          onPress={() => router.push("/share-code")}
-        />
+        <>
+          <Button
+            label="Tongue twisters"
+            variant="secondary"
+            onPress={() => router.push("/twisters")}
+          />
+          <Button
+            label="Share with parent or therapist"
+            variant="secondary"
+            onPress={() => router.push("/share-code")}
+          />
+        </>
       ) : null}
 
       {isSupervisorRole ? (
