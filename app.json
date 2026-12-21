@@ -18,7 +18,10 @@
     "android": {
       "package": "com.phonix.app",
       "permissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#DDF5E8",
@@ -57,6 +60,17 @@
       ],
       "expo-asset",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "root": "mobile/app",
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "33388005-ea6c-4c5d-880e-4a0f119a181f"
+      }
+    }
   }
 }
