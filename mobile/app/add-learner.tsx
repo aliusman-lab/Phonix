@@ -27,7 +27,24 @@ export default function AddLearnerModal() {
       });
       router.back();
     } catch (err) {
-      setError(mapLinkingError(err));
+      const firestoreCode =
+        err instanceof Error &&
+        "code" in err &&
+        typeof (err as { code?: unknown }).code === "string"
+          ? (err as { code: string }).code
+          : null;
+      console.error("[linking] requestLinkWithCode", {
+        operation: "requestLinkWithCode",
+        code: firestoreCode,
+        uid: user.uid,
+        role: profile.role,
+        payload: { inviteCode: code.toUpperCase() },
+      });
+      setError(
+        __DEV__ && firestoreCode
+          ? `${mapLinkingError(err)} (${firestoreCode})`
+          : mapLinkingError(err),
+      );
     } finally {
       setLoading(false);
     }

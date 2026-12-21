@@ -38,7 +38,9 @@ export function levelFromPoints(points: number): number {
 export function levelProgress(points: number): {
   level: number;
   currentLevelFloor: number;
+  currentLevelMinPoints: number;
   nextLevelPoints: number;
+  pointsIntoLevel: number;
   progress: number;
 } {
   const safePoints = Math.max(0, points);
@@ -54,7 +56,9 @@ export function levelProgress(points: number): {
   return {
     level,
     currentLevelFloor,
+    currentLevelMinPoints: currentLevelFloor,
     nextLevelPoints,
+    pointsIntoLevel: safePoints - currentLevelFloor,
     progress,
   };
 }
@@ -125,6 +129,9 @@ export function dailyGoalProgress(
   remaining: number;
   ratio: number;
   reached: boolean;
+  completed: number;
+  progressFraction: number;
+  isReached: boolean;
 } {
   const safeGoal = Math.max(1, goal);
   const attempts = Math.max(0, dailyStats?.attempts ?? 0);
@@ -137,5 +144,8 @@ export function dailyGoalProgress(
     remaining,
     ratio,
     reached: attempts >= safeGoal,
+    completed: attempts,
+    progressFraction: ratio,
+    isReached: attempts >= safeGoal,
   };
 }
