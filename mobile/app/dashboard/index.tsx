@@ -14,8 +14,8 @@ import {
   setFocusSound,
   subscribeFocusSound,
 } from "@/services/linking";
-import { getProgress } from "@/services/progress";
-import type { SoundId, UserProgress } from "@/types";
+import { fetchLearnerAttempts, getProgress } from "@/services/progress";
+import type { Attempt, SoundId, UserProgress } from "@/types";
 import { ALL_SOUNDS } from "@/utils/adaptive";
 import { buildWeeklyShareText, computeWeeklyReport } from "@/utils/roles";
 
@@ -28,6 +28,7 @@ export default function DashboardScreen() {
   const isTherapist = profile?.role === "therapist";
 
   const [progress, setProgress] = useState<UserProgress | null>(null);
+  const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [focusSound, setFocusSoundState] = useState<SoundId | null>(null);
   const [note, setNote] = useState("");
@@ -50,6 +51,16 @@ export default function DashboardScreen() {
         if (!cancelled) {
           const msg = err instanceof Error ? err.message : "Could not load progress.";
           setError(__DEV__ ? msg : "Could not load learner progress right now.");
+        }
+      });
+    fetchLearnerAttempts(learnerUid, 10)
+      .then((items) => {
+        if (!cancelled) setAttempts(items.filter((item) => item.word));
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          const msg = err instanceof Error ? err.message : "Could not load attempts.";
+          setError(__DEV__ ? msg : "Could not load learner attempts right now.");
         }
       });
 
@@ -164,6 +175,27 @@ export default function DashboardScreen() {
           })
         }
       />
+
+      {attempts.length > 0 ? (
+        <Card variant="outline" className="gap-2">
+          <AppText variant="sub" className="text-ink">
+            Recent attempts
+          </AppText>
+          {attempts.slice(0, 5).map((attempt) => (
+            <View
+              key={attempt.id}
+              className="flex-row items-center justify-between border-b border-soft/20 py-2"
+            >
+              <AppText className="text-sm text-ink">
+                {attempt.word ?? "Practice"}
+              </AppText>
+              <AppText variant="caption" className="text-ink">
+                {attempt.result.score}% · {attempt.result.label.replace("_", " ")}
+              </AppText>
+            </View>
+          ))}
+        </Card>
+      ) : null}
 
       {isTherapist && learnerUid ? (
         <>

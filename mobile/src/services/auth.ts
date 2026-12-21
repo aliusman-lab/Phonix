@@ -132,6 +132,16 @@ export function parseProfileData(
     dailyGoal: typeof data.dailyGoal === "number" ? data.dailyGoal : 10,
     badges: parseBadgesMap(data.badges),
     createdAt: parseTimestampString(data.createdAt),
+    activeInviteCode:
+      typeof data.activeInviteCode === "string" ? data.activeInviteCode : null,
+    inviteCodeExpiresAt:
+      typeof data.inviteCodeExpiresAt === "string"
+        ? data.inviteCodeExpiresAt
+        : null,
+    twisterPoints:
+      typeof data.twisterPoints === "number" ? data.twisterPoints : 0,
+    twisterCount:
+      typeof data.twisterCount === "number" ? data.twisterCount : 0,
   };
 }
 
@@ -245,6 +255,8 @@ async function writeProfileWithRetry(
     dailyGoal: 10,
     badges: {},
     createdAt: new Date().toISOString(),
+    activeInviteCode: null,
+    inviteCodeExpiresAt: null,
   };
   await saveCachedUserProfile(uid, profile);
   return profile;

@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { PlaceholderScreen } from "@/components/ui/PlaceholderScreen";
 import { useAuth } from "@/hooks/useAuth";
-import { requestLinkWithCode } from "@/services/linking";
+import { mapLinkingError, requestLinkWithCode } from "@/services/linking";
 
 export default function AddLearnerModal() {
   const { user, profile } = useAuth();
@@ -27,11 +27,7 @@ export default function AddLearnerModal() {
       });
       router.back();
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not send link request. Please try again.",
-      );
+      setError(mapLinkingError(err));
     } finally {
       setLoading(false);
     }

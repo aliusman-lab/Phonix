@@ -1,10 +1,13 @@
 import { router } from "expo-router";
+import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { PlaceholderScreen } from "@/components/ui/PlaceholderScreen";
 import twistersJson from "@/data/twisters.json";
+import { useAuth } from "@/hooks/useAuth";
+import { fetchTwisterBests } from "@/services/progress";
 import type { SoundId, WordLevel } from "@/types";
 
 type TwisterItem = {
@@ -18,6 +21,20 @@ const TWISTERS = twistersJson as TwisterItem[];
 const LEVELS: readonly WordLevel[] = ["easy", "medium", "hard"];
 
 export default function TwistersScreen() {
+  const { user } = useAuth();
+  const [bests, setBests] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    if (!user?.uid) return;
+    let active = true;
+    void fetchTwisterBests(user.uid).then((values) => {
+      if (active) setBests(values);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user?.uid]);
+
   return (
     <PlaceholderScreen
       title="Tongue twisters"
@@ -44,6 +61,11 @@ export default function TwistersScreen() {
                       <Badge key={sound} label={sound.toUpperCase()} />
                     ))}
                   </View>
+                  {bests[item.id] !== undefined ? (
+                    <AppText variant="caption" className="text-primary">
+                      Best: {bests[item.id]}%
+                    </AppText>
+                  ) : null}
                 </Card>
               </Pressable>
             ))}

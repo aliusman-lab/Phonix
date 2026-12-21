@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Mic, WifiOff } from "lucide-react-native";
+import { useState } from "react";
 import { View } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import { StreakBadge } from "@/components/game/StreakBadge";
@@ -29,6 +30,7 @@ export default function HomeScreen() {
   const progress = useProgressStore((state) => state.progress);
   const offline = useProgressStore((state) => state.offline);
   const startSession = useSessionStore((state) => state.startSession);
+  const [showPracticeOptions, setShowPracticeOptions] = useState(false);
 
   const rawName = profile?.name || user?.displayName || "";
   const firstName = getFirstName(rawName);
@@ -137,7 +139,20 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <Button label="Start practice" onPress={handleStartPractice} />
+        <Button
+          label="Start practice"
+          onPress={() => setShowPracticeOptions((current) => !current)}
+        />
+        {showPracticeOptions ? (
+          <View className="gap-2">
+            <Button label="Words" onPress={handleStartPractice} />
+            <Button
+              label="Tongue twisters"
+              variant="secondary"
+              onPress={() => router.push("/twisters")}
+            />
+          </View>
+        ) : null}
       </Card>
 
       {weakestSound ? (
@@ -159,18 +174,11 @@ export default function HomeScreen() {
       ) : null}
 
       {!isSupervisorRole ? (
-        <>
-          <Button
-            label="Tongue twisters"
-            variant="secondary"
-            onPress={() => router.push("/twisters")}
-          />
-          <Button
-            label="Share with parent or therapist"
-            variant="secondary"
-            onPress={() => router.push("/share-code")}
-          />
-        </>
+        <Button
+          label="Share with parent or therapist"
+          variant="secondary"
+          onPress={() => router.push("/share-code")}
+        />
       ) : null}
 
       {isSupervisorRole ? (

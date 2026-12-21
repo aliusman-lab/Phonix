@@ -7,11 +7,13 @@ import { PlaceholderScreen } from "@/components/ui/PlaceholderScreen";
 import { useAuth } from "@/hooks/useAuth";
 import {
   createOrRotateInviteCode,
+  deleteInviteCode,
   removeLink,
   respondToLinkRequest,
   subscribeLearnerLinks,
   type LearnerLink,
 } from "@/services/linking";
+import { isInviteCodeExpired } from "@/utils/roles";
 
 export default function ShareCodeScreen() {
   const { user, profile } = useAuth();
@@ -26,6 +28,20 @@ export default function ShareCodeScreen() {
     return unsub;
   }, [user?.uid]);
 
+  useEffect(() => {
+    if (!profile) return;
+    if (
+      profile.activeInviteCode &&
+      !isInviteCodeExpired(profile.inviteCodeExpiresAt)
+    ) {
+      setCode(profile.activeInviteCode);
+      setExpiresAt(profile.inviteCodeExpiresAt ?? null);
+      return;
+    }
+    setCode(null);
+    setExpiresAt(null);
+  }, [profile]);
+
   async function handleGenerate() {
     if (!user?.uid) return;
     setGenerating(true);
@@ -37,6 +53,18 @@ export default function ShareCodeScreen() {
       );
       setCode(res.code);
       setExpiresAt(res.expiresAt);
+    } finally {
+      setGenerating(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (!user?.uid) return;
+    setGenerating(true);
+    try {
+      await deleteInviteCode(user.uid, code);
+      setCode(null);
+      setExpiresAt(null);
     } finally {
       setGenerating(false);
     }
@@ -70,6 +98,16 @@ export default function ShareCodeScreen() {
             onPress={() => void handleGenerate()}
           />
         </View>
+        {code ? (
+          <View className="w-full">
+            <Button
+              label="Delete code"
+              variant="ghost"
+              disabled={generating}
+              onPress={() => void handleDelete()}
+            />
+          </View>
+        ) : null}
       </Card>
 
       <View className="gap-2">

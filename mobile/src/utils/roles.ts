@@ -15,6 +15,15 @@ export function generateInviteCode(
   return code;
 }
 
+export function normalizeInviteCode(value: string): string {
+  return value
+    .trim()
+    .toUpperCase()
+    .replace(/[\s-]/g, "")
+    .replace(/[01]/g, (character) => (character === "0" ? "D" : "L"))
+    .replace(/[OI]/g, (character) => (character === "O" ? "D" : "L"));
+}
+
 export function isInviteCodeExpired(
   expiresAtIso: string | null | undefined,
   nowMs: number = Date.now(),

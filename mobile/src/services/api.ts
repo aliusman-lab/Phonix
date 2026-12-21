@@ -6,6 +6,7 @@ import type {
   ScoreLabel,
   ScoreResult,
   SoundId,
+  TwisterScoreResult,
   WordLevel,
   WordListResult,
 } from "@/types";
@@ -205,6 +206,59 @@ export async function scoreAttempt(
       },
     });
     return mapScoreResponse(response.data);
+  } catch (error) {
+    throw toFriendlyApiError(error);
+  }
+}
+
+type RawTwisterWordResult = {
+  word: string;
+  status: "clear" | "unclear" | "missing";
+  wrong_sounds?: string[];
+};
+
+type RawTwisterScoreResponse = {
+  twister_id: string;
+  transcript: string;
+  score: number;
+  label: ScoreLabel;
+  words: RawTwisterWordResult[];
+  processing_ms: number;
+  mock: boolean;
+  warnings?: string[];
+};
+
+export async function scoreTwister(
+  audioUri: string,
+  twisterId: string,
+  options?: { timeoutMs?: number },
+): Promise<TwisterScoreResult> {
+  try {
+    const formData = new FormData();
+    formData.append("audio", buildAudioFilePart(audioUri) as unknown as Blob);
+    formData.append("twister_id", twisterId);
+    const response = await apiClient.post<RawTwisterScoreResponse>(
+      "/score/twister",
+      formData,
+      {
+        timeout: options?.timeoutMs ?? 30000,
+        headers: { "Content-Type": "multipart/form-data" },
+      },
+    );
+    return {
+      twisterId: response.data.twister_id,
+      transcript: response.data.transcript,
+      score: response.data.score,
+      label: response.data.label,
+      words: response.data.words.map((word) => ({
+        word: word.word,
+        status: word.status,
+        wrongSounds: word.wrong_sounds ?? [],
+      })),
+      processingMs: response.data.processing_ms,
+      mock: response.data.mock,
+      warnings: response.data.warnings ?? [],
+    };
   } catch (error) {
     throw toFriendlyApiError(error);
   }

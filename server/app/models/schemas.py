@@ -63,6 +63,27 @@ class ScoreResponse(BaseModel):
     details: ScoreDetails = Field(default_factory=ScoreDetails)
 
 
+class TwisterWordResult(BaseModel):
+    """Per-word tongue-twister result."""
+
+    word: str
+    status: Literal["clear", "unclear", "missing"]
+    wrong_sounds: list[str] = Field(default_factory=list)
+
+
+class TwisterScoreResponse(BaseModel):
+    """Tongue-twister scoring response while preserving normal score fields."""
+
+    twister_id: str
+    transcript: str
+    score: int = Field(ge=0, le=100)
+    label: ScoreLabel
+    words: list[TwisterWordResult]
+    processing_ms: int = Field(ge=0)
+    mock: bool
+    warnings: list[str] = Field(default_factory=list)
+
+
 class ErrorDetail(BaseModel):
     """Structured API error payload."""
 

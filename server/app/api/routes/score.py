@@ -11,13 +11,21 @@ from fastapi import APIRouter, File, Form, UploadFile
 
 from app.config import get_settings
 from app.errors import ApiError
-from app.models.schemas import Mistake, ScoreDetails, ScoreResponse
+from app.models.schemas import (
+    Mistake,
+    ScoreDetails,
+    ScoreResponse,
+    TwisterScoreResponse,
+    TwisterWordResult,
+)
 from app.services.audio import ConvertedAudio, convert_upload, verify_duration
 from app.services.phonemes import arpabet_to_ipa, recognise_phonemes
 from app.services.scoring import score_pronunciation
 from app.services.tips import get_tip
 from app.services.transcribe import transcribe
 from app.services.words import get_word_by_id
+from app.services.twisters import get_twister
+from app.services.transcribe import normalise_transcript
 
 router = APIRouter(tags=["score"])
 
@@ -251,6 +259,104 @@ async def score_pronunciation_endpoint(
         finally:
             if acquired:
                 semaphore.release()
+    finally:
+        if raw_temp is not None:
+            raw_temp.unlink(missing_ok=True)
+
+
+@router.post("/score/twister", response_model=TwisterScoreResponse)
+async def score_twister_endpoint(
+    audio: UploadFile | None = File(default=None),
+    twister_id: str = Form(...),
+) -> TwisterScoreResponse:
+    """Score a tongue twister with lenient whole-line and per-word results."""
+    start = time.perf_counter()
+    twister = get_twister(twister_id.strip())
+    if twister is None:
+        raise ApiError(404, "twister_not_found", f"Twister '{twister_id}' was not found.")
+    if audio is None:
+        raise ApiError(400, "missing_audio", "An audio file is required.")
+    _validate_audio_type(audio)
+    raw_bytes = await audio.read()
+    if not raw_bytes:
+        raise ApiError(400, "empty_audio", "The uploaded audio file is empty.")
+
+    text = str(twister["text"])
+    expected_words = normalise_transcript(text).split()
+    settings = get_settings()
+    if settings.SCORING_MODE == "mock":
+        words = [
+            TwisterWordResult(word=word, status="clear", wrong_sounds=[])
+            for word in text.split()
+        ]
+        return TwisterScoreResponse(
+            twister_id=str(twister["id"]),
+            transcript=text,
+            score=94,
+            label="correct",
+            words=words,
+            processing_ms=1,
+            mock=True,
+            warnings=[],
+        )
+
+    suffix = Path(audio.filename or "").suffix.lower() or ".wav"
+    raw_temp: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            suffix=suffix, prefix="phonix_twister_", delete=False
+        ) as temp:
+            temp.write(raw_bytes)
+            raw_temp = Path(temp.name)
+        try:
+            duration_seconds = verify_duration(raw_temp)
+            if duration_seconds > 12 + 1:
+                raise ApiError(400, "audio_too_long", "Audio must be no longer than 12 seconds.")
+            converted = convert_upload(raw_temp)
+        except subprocess.TimeoutExpired:
+            raise ApiError(504, "audio_timeout", "Audio conversion timed out.")
+        except ValueError as exc:
+            raise ApiError(400, "invalid_audio", str(exc))
+
+        transcript = await asyncio.to_thread(transcribe, converted.samples)
+        await asyncio.to_thread(recognise_phonemes, converted.samples)
+        spoken_words = normalise_transcript(transcript.text).split()
+        word_results: list[TwisterWordResult] = []
+        for index, expected_word in enumerate(expected_words):
+            spoken_word = spoken_words[index] if index < len(spoken_words) else None
+            if spoken_word is None:
+                status = "missing"
+                wrong_sounds = list(twister.get("targetSounds", []))
+            elif spoken_word == expected_word:
+                status = "clear"
+                wrong_sounds = []
+            else:
+                status = "unclear"
+                wrong_sounds = list(twister.get("targetSounds", []))
+            word_results.append(
+                TwisterWordResult(
+                    word=expected_word,
+                    status=status,
+                    wrong_sounds=wrong_sounds,
+                )
+            )
+
+        clear_count = sum(result.status == "clear" for result in word_results)
+        score = round((clear_count / max(1, len(word_results))) * 100)
+        label = "correct" if score >= 80 else "close" if score >= 55 else "try_again"
+        warnings = list(converted.warnings)
+        if len(spoken_words) < max(1, len(expected_words) * 0.55):
+            warnings.append("audio_may_be_cut_short")
+        return TwisterScoreResponse(
+            twister_id=str(twister["id"]),
+            transcript=transcript.text,
+            score=score,
+            label=label,
+            words=word_results,
+            processing_ms=max(1, int((time.perf_counter() - start) * 1000)),
+            mock=False,
+            warnings=warnings,
+        )
     finally:
         if raw_temp is not None:
             raw_temp.unlink(missing_ok=True)

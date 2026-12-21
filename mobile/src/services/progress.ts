@@ -3,6 +3,7 @@ import {
   collection,
   doc,
   getDoc,
+  getDocs,
   increment,
   limit,
   onSnapshot,
@@ -522,7 +523,6 @@ export async function fetchRecentAttempts(
     );
     const snap = await getDoc(doc(db, "users", uid));
     void snap;
-    const { getDocs } = await import("firebase/firestore");
     const querySnap = await getDocs(q);
     const items: Attempt[] = querySnap.docs.map((d) => {
       const data = d.data() as Record<string, unknown>;
@@ -554,4 +554,94 @@ export async function fetchRecentAttempts(
   } catch {
     return getCachedRecentAttempts(uid);
   }
+}
+
+export async function fetchLearnerAttempts(
+  uid: string,
+  maxItems = 20,
+): Promise<Attempt[]> {
+  const q = query(
+    collection(db, "attempts"),
+    where("uid", "==", uid),
+    orderBy("createdAt", "desc"),
+    limit(maxItems),
+  );
+  const snap = await getDocs(q);
+  const items: Attempt[] = snap.docs.map((d) => {
+    const data = d.data() as Record<string, unknown>;
+    return {
+      id: d.id,
+      wordId: String(data.wordId ?? ""),
+      word: typeof data.word === "string" ? data.word : undefined,
+      targetSound: data.targetSound as SoundId | undefined,
+      userId: String(data.uid ?? uid),
+      result: {
+        word: String(data.word ?? ""),
+        transcript: String(data.word ?? ""),
+        targetPhonemes: [],
+        spokenPhonemes: [],
+        score: Number(data.score ?? 0),
+        label: (data.label as ScoreLabel) ?? "try_again",
+        mistakes: [],
+        processingMs: 0,
+        mock: Boolean(data.mock),
+      },
+      createdAt: parseTimestamp(data.createdAt) ?? new Date().toISOString(),
+    };
+  });
+  await AsyncStorage.setItem(
+    `${ATTEMPTS_CACHE_PREFIX}${uid}`,
+    JSON.stringify(items),
+  );
+  return items;
+}
+
+export async function saveTwisterResult(params: {
+  uid: string;
+  twisterId: string;
+  score: number;
+  label: ScoreLabel;
+  words: Array<{ word: string; status: string; wrongSounds: string[] }>;
+}): Promise<void> {
+  const attemptRef = doc(db, "attempts", `${params.uid}_${params.twisterId}_${Date.now()}`);
+  const userRef = doc(db, "users", params.uid);
+  const batch = writeBatch(db);
+  const points = params.label === "correct" ? 10 : params.label === "close" ? 6 : 3;
+  batch.set(attemptRef, {
+    uid: params.uid,
+    kind: "twister",
+    twisterId: params.twisterId,
+    score: params.score,
+    label: params.label,
+    words: params.words,
+    createdAt: serverTimestamp(),
+  });
+  batch.set(
+    userRef,
+    {
+      twisterPoints: increment(points),
+      twisterCount: increment(1),
+    },
+    { merge: true },
+  );
+  await batch.commit();
+}
+
+export async function fetchTwisterBests(
+  uid: string,
+): Promise<Record<string, number>> {
+  const q = query(
+    collection(db, "attempts"),
+    where("uid", "==", uid),
+    where("kind", "==", "twister"),
+  );
+  const snap = await getDocs(q);
+  const bests: Record<string, number> = {};
+  for (const attempt of snap.docs) {
+    const data = attempt.data();
+    const twisterId = typeof data.twisterId === "string" ? data.twisterId : "";
+    const score = typeof data.score === "number" ? data.score : 0;
+    if (twisterId) bests[twisterId] = Math.max(bests[twisterId] ?? 0, score);
+  }
+  return bests;
 }

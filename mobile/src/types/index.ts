@@ -13,6 +13,10 @@ export type UserProfile = {
   badges: Record<string, string>;
   lastPracticeDate: string | null;
   createdAt: string | null;
+  activeInviteCode?: string | null;
+  inviteCodeExpiresAt?: string | null;
+  twisterPoints?: number;
+  twisterCount?: number;
 };
 
 export type SignUpPayload = {
@@ -48,6 +52,23 @@ export type Word = {
 export type WordListResult = {
   words: Word[];
   total: number;
+};
+
+export type TwisterWordResult = {
+  word: string;
+  status: "clear" | "unclear" | "missing";
+  wrongSounds: string[];
+};
+
+export type TwisterScoreResult = {
+  twisterId: string;
+  transcript: string;
+  score: number;
+  label: ScoreLabel;
+  words: TwisterWordResult[];
+  processingMs: number;
+  mock: boolean;
+  warnings: string[];
 };
 
 export type ScoreLabel = "correct" | "close" | "try_again";

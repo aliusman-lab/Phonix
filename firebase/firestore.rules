@@ -2,103 +2,107 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // True when the request comes from a signed-in Firebase user.
-    function isSignedIn() {
+    // Authentication is required for every Phonix data access.
+    function signedIn() {
       return request.auth != null;
     }
 
-    // True when the signed-in user owns the target document UID.
+    // An owner is the authenticated user whose uid matches the document id.
     function isOwner(uid) {
-      return isSignedIn() && request.auth.uid == uid;
+      return signedIn() && request.auth.uid == uid;
     }
 
-    // True when the signed-in parent/therapist has an approved link doc "{parentUid}_{learnerUid}".
-    function isApprovedLinkedParent(learnerUid) {
-      return isSignedIn()
-        && exists(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid))
+    // An approved link doc is the deterministic parent/therapist-to-learner link.
+    function approvedLink(learnerUid) {
+      return exists(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid))
         && get(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid)).data.status == "approved";
     }
 
-    // True when the signed-in user is an approved linked therapist for learnerUid.
-    function isApprovedLinkedTherapist(learnerUid) {
-      return isApprovedLinkedParent(learnerUid)
+    // Therapist access additionally requires the approved link role.
+    function approvedTherapist(learnerUid) {
+      return approvedLink(learnerUid)
         && get(/databases/$(database)/documents/links/$(request.auth.uid + "_" + learnerUid)).data.parentRole == "therapist";
     }
 
-    function isValidRole(role) {
+    // Supported account roles.
+    function validRole(role) {
       return role in ["learner", "parent", "therapist"];
     }
 
-    function hasValidGameFields(data) {
+    // Required game counters at signup and for owner updates.
+    function validGameFields(data) {
       return data.points is number
         && data.streak is number
         && data.bestStreak is number
         && data.level is number;
     }
 
-    // User profiles: readable by owner or approved linked parent/therapist.
-    // role, uid, and email are immutable after creation.
+    // Profiles are private to their owner and to approved linked supervisors.
     match /users/{uid} {
-      allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
+      allow read: if isOwner(uid) || (signedIn() && approvedLink(uid));
       allow create: if isOwner(uid)
         && request.resource.data.uid == uid
-        && isValidRole(request.resource.data.role)
-        && hasValidGameFields(request.resource.data);
+        && validRole(request.resource.data.role)
+        && request.resource.data.email is string
+        && validGameFields(request.resource.data);
       allow update: if isOwner(uid)
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.email == resource.data.email
         && request.resource.data.role == resource.data.role
-        && hasValidGameFields(request.resource.data);
+        && validGameFields(request.resource.data);
       allow delete: if isOwner(uid);
     }
 
-    // Attempts (single words and tongue twisters with kind == "twister").
-    // List queries must filter with where("uid", "==", learnerUid).
+    // Learner attempts may be created only by the learner.
+    // Read a single attempt or query attempts/where uid == learnerUid only:
+    // supervisors need an approved link and queries must include that uid constraint.
     match /attempts/{attemptId} {
-      allow create: if isSignedIn()
+      allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid;
-      allow read: if isSignedIn()
+      allow read: if signedIn()
         && (resource.data.uid == request.auth.uid
-          || isApprovedLinkedParent(resource.data.uid));
+          || approvedLink(resource.data.uid));
       allow update, delete: if false;
     }
 
-    // Learner progress summaries: readable by owner or approved linked parent/therapist;
-    // writable only by the owner with the expected top-level keys.
+    // Progress documents are owned by the learner and visible to approved supervisors.
     match /progress/{uid} {
-      allow read: if isOwner(uid) || isApprovedLinkedParent(uid);
+      allow read: if isOwner(uid) || (signedIn() && approvedLink(uid));
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasAll(["totals", "sounds", "words", "daily", "updatedAt"])
         && request.resource.data.keys().hasOnly(["totals", "sounds", "words", "daily", "updatedAt"]);
       allow delete: if false;
     }
 
-    // Invite codes: single-doc get allowed for signed-in users, NO list queries.
-    // Only the owning learner can create or delete their code.
+    // Invite codes support direct document gets only; collection listing is denied.
+    // The owning learner creates/deletes codes, and code use is by a direct get.
     match /inviteCodes/{code} {
-      allow get: if isSignedIn();
+      allow get: if signedIn();
       allow list: if false;
-      allow create: if isSignedIn()
+      allow create: if signedIn()
         && request.resource.data.learnerUid == request.auth.uid
+        && request.resource.data.learnerName is string
         && code.size() == 6;
-      allow delete: if isSignedIn()
-        && resource.data.learnerUid == request.auth.uid;
       allow update: if false;
+      allow delete: if signedIn()
+        && resource.data.learnerUid == request.auth.uid;
     }
 
-    // Links keyed as "{parentUid}_{learnerUid}".
-    // Allows checking a non-existent link doc by ID (resource == null) for the two parties
-    // so duplicate-link checks never fail with permission-denied.
+    // Links use deterministic "{parentUid}_{learnerUid}" ids.
     match /links/{linkId} {
-      allow create: if isSignedIn()
+      // A supervisor may create only a pending link for themselves.
+      allow create: if signedIn()
         && request.resource.data.parentUid == request.auth.uid
         && request.resource.data.learnerUid is string
         && request.resource.data.learnerUid != request.auth.uid
         && request.resource.data.status == "pending"
         && request.resource.data.parentRole in ["parent", "therapist"]
+        && request.resource.data.parentName is string
+        && request.resource.data.learnerName is string
         && linkId == request.resource.data.parentUid + "_" + request.resource.data.learnerUid;
 
-      allow get: if isSignedIn()
+      // Direct gets are allowed to either party; nonexistent ids are allowed for duplicate checks.
+      allow get: if signedIn()
         && (
           (resource == null
             && (linkId.matches("^" + request.auth.uid + "_[^_]+$")
@@ -108,38 +112,51 @@ service cloud.firestore {
               || resource.data.learnerUid == request.auth.uid))
         );
 
-      allow list: if isSignedIn()
-        && (resource.data.parentUid == request.auth.uid
-          || resource.data.learnerUid == request.auth.uid);
+      // Queries must constrain parentUid == me or learnerUid == me.
+      allow list: if signedIn()
+        && (
+          resource.data.parentUid == request.auth.uid
+          || resource.data.learnerUid == request.auth.uid
+        );
 
-      allow update: if isSignedIn()
+      // Only the learner may approve or decline, and no fields other than status may change.
+      allow update: if signedIn()
         && resource.data.learnerUid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])
         && request.resource.data.status in ["approved", "rejected"];
 
-      allow delete: if isSignedIn()
+      // Either party may remove the relationship.
+      allow delete: if signedIn()
         && (resource.data.parentUid == request.auth.uid
           || resource.data.learnerUid == request.auth.uid);
     }
 
-    // Therapist-suggested focus sound: readable by learner and approved therapists;
-    // writable only by approved therapists.
+    // Focus is readable by the learner and approved therapists.
     match /focus/{learnerUid} {
-      allow read: if isOwner(learnerUid) || isApprovedLinkedTherapist(learnerUid);
-      allow create, update: if isApprovedLinkedTherapist(learnerUid)
-        && request.resource.data.soundId in ["th", "r", "s", "sh", "ch", "v", "w", "k", "g"];
-      allow delete: if isOwner(learnerUid) || isApprovedLinkedTherapist(learnerUid);
+      allow read: if isOwner(learnerUid) || (signedIn() && approvedTherapist(learnerUid));
+      allow create, update: if signedIn()
+        && approvedTherapist(learnerUid)
+        && request.resource.data.soundId in ["th", "r", "s", "sh", "ch", "v", "w", "k", "g"]
+        && request.resource.data.setByUid == request.auth.uid;
+      allow delete: if signedIn()
+        && (isOwner(learnerUid) || approvedTherapist(learnerUid));
     }
 
-    // Private therapist notes keyed as "{learnerUid}_{therapistUid}".
+    // Coach notes are private to the therapist named in the deterministic note id.
     match /coachNotes/{noteId} {
-      allow read, create, update, delete: if isSignedIn()
+      allow read: if signedIn()
         && noteId.matches("^[^_]+_" + request.auth.uid + "$")
-        && (resource == null || resource.data.therapistUid == request.auth.uid)
-        && (request.resource == null || request.resource.data.therapistUid == request.auth.uid);
+        && resource.data.therapistUid == request.auth.uid;
+      allow create, update: if signedIn()
+        && noteId.matches("^[^_]+_" + request.auth.uid + "$")
+        && request.resource.data.therapistUid == request.auth.uid
+        && request.resource.data.learnerUid is string;
+      allow delete: if signedIn()
+        && noteId.matches("^[^_]+_" + request.auth.uid + "$")
+        && resource.data.therapistUid == request.auth.uid;
     }
 
-    // Default deny for everything else.
+    // Deny unspecified collections and documents.
     match /{document=**} {
       allow read, write: if false;
     }

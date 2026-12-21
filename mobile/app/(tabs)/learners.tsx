@@ -14,11 +14,18 @@ import {
   subscribeSupervisorLinks,
   type LearnerLink,
 } from "@/services/linking";
+import { getProgress } from "@/services/progress";
+import type { UserProgress } from "@/types";
+import { needsAttention } from "@/utils/roles";
 
 export default function LearnersScreen() {
   const { user, profile } = useAuth();
   const [links, setLinks] = useState<LearnerLink[]>([]);
   const [search, setSearch] = useState("");
+  const [sortMode, setSortMode] = useState<"name" | "needsAttention">("name");
+  const [progressByLearner, setProgressByLearner] = useState<
+    Record<string, UserProgress>
+  >({});
   const isTherapist = profile?.role === "therapist";
 
   useEffect(() => {
@@ -30,12 +37,57 @@ export default function LearnersScreen() {
   const approved = links.filter((l) => l.status === "approved");
   const pending = links.filter((l) => l.status === "pending");
 
-  const filteredApproved = approved.filter((l) => {
-    if (!isTherapist || !search.trim()) return true;
-    return (l.learnerName ?? "Learner")
-      .toLowerCase()
-      .includes(search.trim().toLowerCase());
-  });
+  useEffect(() => {
+    if (!isTherapist) return;
+    let active = true;
+    void Promise.all(
+      approved.map(
+        async (link) =>
+          [link.learnerUid, await getProgress(link.learnerUid)] as const,
+      ),
+    ).then((entries) => {
+      if (active) setProgressByLearner(Object.fromEntries(entries));
+    });
+    return () => {
+      active = false;
+    };
+  }, [approved.map((link) => link.id).join("|"), isTherapist]);
+
+  function learnerNeedsAttention(learnerUid: string): boolean {
+    const progress = progressByLearner[learnerUid];
+    if (!progress) return false;
+    const today = new Date();
+    const cutoff = new Date(today);
+    cutoff.setDate(today.getDate() - 7);
+    let attempts = 0;
+    let correct = 0;
+    for (const [date, daily] of Object.entries(progress.daily)) {
+      if (new Date(`${date}T00:00:00`) >= cutoff) {
+        attempts += daily.attempts;
+        correct += daily.correct;
+      }
+    }
+    const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
+    return needsAttention(
+      accuracy,
+      attempts,
+      progress.updatedAt ? progress.updatedAt.slice(0, 10) : null,
+    );
+  }
+
+  const filteredApproved = approved
+    .filter((l) => {
+      if (!isTherapist || !search.trim()) return true;
+      return (l.learnerName ?? "Learner")
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
+    })
+    .sort((a, b) =>
+      sortMode === "name"
+        ? (a.learnerName ?? "").localeCompare(b.learnerName ?? "")
+        : Number(learnerNeedsAttention(b.learnerUid)) -
+          Number(learnerNeedsAttention(a.learnerUid)),
+    );
 
   return (
     <Screen>
@@ -57,12 +109,28 @@ export default function LearnersScreen() {
       />
 
       {isTherapist && approved.length > 0 ? (
-        <Input
-          label="Search learners"
-          placeholder="Search by name..."
-          value={search}
-          onChangeText={setSearch}
-        />
+        <View className="gap-2">
+          <Input
+            label="Search learners"
+            placeholder="Search by name..."
+            value={search}
+            onChangeText={setSearch}
+          />
+          <View className="flex-row gap-2">
+            <Button
+              label="Name"
+              variant={sortMode === "name" ? "primary" : "secondary"}
+              size="small"
+              onPress={() => setSortMode("name")}
+            />
+            <Button
+              label="Needs attention"
+              variant={sortMode === "needsAttention" ? "primary" : "secondary"}
+              size="small"
+              onPress={() => setSortMode("needsAttention")}
+            />
+          </View>
+        </View>
       ) : null}
 
       {pending.length > 0 ? (

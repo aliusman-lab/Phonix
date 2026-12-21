@@ -3,11 +3,11 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  updateDoc,
   onSnapshot,
   query,
   serverTimestamp,
   setDoc,
-  updateDoc,
   where,
   type Unsubscribe,
 } from "firebase/firestore";
@@ -17,6 +17,7 @@ import {
   generateInviteCode,
   INVITE_CODE_TTL_MS,
   isInviteCodeExpired,
+  normalizeInviteCode,
 } from "@/utils/roles";
 
 export type LinkStatus = "pending" | "approved" | "rejected";
@@ -53,7 +54,24 @@ export async function createOrRotateInviteCode(
     expiresAt,
     createdAt: serverTimestamp(),
   });
+  await updateDoc(doc(db, "users", learnerUid), {
+    activeInviteCode: code,
+    inviteCodeExpiresAt: expiresAt,
+  });
   return { code, expiresAt };
+}
+
+export async function deleteInviteCode(
+  learnerUid: string,
+  code: string | null,
+): Promise<void> {
+  if (code) {
+    await deleteDoc(doc(db, "inviteCodes", code)).catch(() => undefined);
+  }
+  await updateDoc(doc(db, "users", learnerUid), {
+    activeInviteCode: null,
+    inviteCodeExpiresAt: null,
+  });
 }
 
 export async function requestLinkWithCode(params: {
@@ -66,7 +84,7 @@ export async function requestLinkWithCode(params: {
     throw new Error("Only parents or therapists can link to a learner.");
   }
 
-  const normalized = params.code.trim().toUpperCase();
+  const normalized = normalizeInviteCode(params.code);
   if (normalized.length !== 6) {
     throw new Error("Please enter a valid 6-character invite code.");
   }
@@ -106,6 +124,22 @@ export async function requestLinkWithCode(params: {
     status: "pending",
     createdAt: serverTimestamp(),
   });
+}
+
+export function mapLinkingError(error: unknown): string {
+  if (error instanceof Error) {
+    const code = "code" in error && typeof error.code === "string" ? error.code : "";
+    if (code.includes("permission-denied")) {
+      return "You are not allowed to do that.";
+    }
+    if (code.includes("unavailable") || code.includes("network-request-failed")) {
+      return "You appear to be offline. Check your connection and try again.";
+    }
+    if (code.includes("failed-precondition") || code.includes("index")) {
+      return `${error.message}${__DEV__ ? " (Firestore index required)" : ""}`;
+    }
+  }
+  return error instanceof Error ? error.message : "Could not complete the request.";
 }
 
 export async function respondToLinkRequest(

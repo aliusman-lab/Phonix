@@ -65,7 +65,7 @@ function normalizeMetering(
   return 0.35 + 0.35 * Math.abs(Math.sin(elapsedMs / 180));
 }
 
-export function useRecorder() {
+export function useRecorder(maxRecordingMs: number = MAX_RECORDING_MS) {
   const recorder = useAudioRecorder(SPEECH_RECORDING_OPTIONS);
   const recorderState = useAudioRecorderState(recorder, 80);
 
@@ -153,12 +153,12 @@ export function useRecorder() {
       return null;
     }
 
-    const clampedDuration = Math.min(MAX_RECORDING_MS, measuredMs);
+    const clampedDuration = Math.min(maxRecordingMs, measuredMs);
     setUri(recordedUri);
     setDurationMs(clampedDuration);
     setError(null);
     return { uri: recordedUri, durationMs: clampedDuration };
-  }, [clearMaxTimer, recorder]);
+  }, [clearMaxTimer, maxRecordingMs, recorder]);
 
   const stopRef = useRef(stop);
   useEffect(() => {
@@ -227,22 +227,22 @@ export function useRecorder() {
     setUri(null);
     setDurationMs(0);
 
-    recorder.record({ forDuration: MAX_RECORDING_MS / 1000 });
+    recorder.record({ forDuration: maxRecordingMs / 1000 });
 
     clearMaxTimer();
     maxTimerRef.current = setTimeout(() => {
       void stopRef.current();
-    }, MAX_RECORDING_MS);
+    }, maxRecordingMs);
 
     return true;
-  }, [clearMaxTimer, recorder, requestPermission]);
+  }, [clearMaxTimer, maxRecordingMs, recorder, requestPermission]);
 
   // Auto-stop if native duration reaches 5 seconds slightly before the JS timer.
   useEffect(() => {
-    if (isRecording && recorderState.durationMillis >= MAX_RECORDING_MS) {
+    if (isRecording && recorderState.durationMillis >= maxRecordingMs) {
       void stopRef.current();
     }
-  }, [isRecording, recorderState.durationMillis]);
+  }, [isRecording, maxRecordingMs, recorderState.durationMillis]);
 
   // Cancel active recording if the app moves to the background or unmounts.
   useEffect(() => {
@@ -263,7 +263,7 @@ export function useRecorder() {
   }, [cancel, clearMaxTimer, recorder]);
 
   const elapsedMs = isRecording
-    ? Math.min(MAX_RECORDING_MS, recorderState.durationMillis)
+    ? Math.min(maxRecordingMs, recorderState.durationMillis)
     : durationMs;
   const level = normalizeMetering(
     recorderState.metering,
